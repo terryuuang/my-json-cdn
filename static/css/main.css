@@ -3,7 +3,7 @@
    僅新增變數層，不更動既有 class/id 名稱與 HTML 結構。
    ======================================== */
 
-:root {
+:root{
   /* 品牌強調色（沿用既有藍色系） */
   --color-accent: #3b82f6;
   --color-accent-hover: #2563eb;
@@ -88,7 +88,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root{
     --color-danger: #f87171;
     --color-danger-hover: #ef4444;
     --color-danger-fill: rgba(248, 113, 113, 0.16);
@@ -121,7 +121,7 @@
    基礎樣式與原生 APP 體驗優化
    ======================================== */
 
-html, body, #map {
+html,body,#map{
   height: 100%; 
   margin: 0; 
   padding: 0;
@@ -135,13 +135,13 @@ html, body, #map {
 }
 
 /* iOS 原生 APP 體驗 */
-html {
+html{
   /* 防止雙擊縮放 */
   touch-action: manipulation;
   /* 移除 padding，改用其他方式處理 safe area */
 }
 
-body {
+body{
   /* 防止 iOS 過度捲動 */
   -webkit-overflow-scrolling: touch;
   /* 防止文字選取（更像原生 APP） */
@@ -160,14 +160,14 @@ body {
 }
 
 /* 允許輸入框選取文字 */
-input, textarea, [contenteditable="true"] {
+input,textarea,[contenteditable="true"]{
   -webkit-user-select: text;
   user-select: text;
 }
 
 /* 獨立模式（已安裝為 APP）時的特殊處理 */
 @media (display-mode: standalone) {
-  #map {
+  #map{
     /* 地圖佔滿全螢幕 */
     height: 100% !important;
     width: 100% !important;
@@ -180,7 +180,7 @@ input, textarea, [contenteditable="true"] {
 /* iOS 狀態欄背景（standalone 模式）- 適應系統深淺色 */
 @supports (padding-top: env(safe-area-inset-top)) {
   @media (display-mode: standalone) {
-    body::before {
+    body::before{
       content: '';
       position: fixed;
       top: 0;
@@ -196,14 +196,14 @@ input, textarea, [contenteditable="true"] {
   
   /* 深色模式下的狀態欄背景 */
   @media (display-mode: standalone) and (prefers-color-scheme: dark) {
-    body::before {
+    body::before{
       background: rgba(26, 26, 46, 0.85);
     }
   }
 }
 
 /* 頂部提醒樣式（RWD） */
-.top-notice {
+.top-notice{
     position: fixed;
     /* 搜尋動態島固定佔用頂部置中位置，提示需往下錯開避免重疊 */
     top: calc(env(safe-area-inset-top, 0px) + 62px);
@@ -227,19 +227,19 @@ input, textarea, [contenteditable="true"] {
     -webkit-backdrop-filter: blur(8px);
 }
 
-.top-notice.show {
+.top-notice.show{
     transform: translate(-50%, 0); /* 自頂部滑下 */
     opacity: 1;
 }
 
-.top-notice.hide {
+.top-notice.hide{
     opacity: 0;
     transform: translate(-50%, -10px);
     pointer-events: none;
 }
 
 @media (max-width: 768px) {
-  .top-notice {
+  .top-notice{
     font-size: 13px;
     padding: 10px 12px;
     border-radius: var(--radius-md);
@@ -247,7 +247,7 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 優化 Popup 樣式 */
-.leaflet-popup-content-wrapper {
+.leaflet-popup-content-wrapper{
     background: var(--color-surface);
     backdrop-filter: blur(var(--blur-panel)) saturate(180%);
     -webkit-backdrop-filter: blur(var(--blur-panel)) saturate(180%);
@@ -256,7 +256,7 @@ input, textarea, [contenteditable="true"] {
     border: 1px solid var(--color-panel-border);
 }
 
-.leaflet-popup-pane {
+.leaflet-popup-pane{
     z-index: 10050;
 }
 
@@ -265,14 +265,14 @@ input, textarea, [contenteditable="true"] {
    .leaflet-map-pane 因平移時套用 CSS transform 而自成堆疊上下文，
    popup-pane 內部再高的 z-index 也無法穿透到 #map 外部的兄弟元素之上，
    因此需要讓 #map 本身取得夠高的 z-index 才能讓 popup 顯示在最上層。 */
-.leaflet-container.popup-elevated {
+.leaflet-container.popup-elevated{
     z-index: 3600;
 }
 
 /* The transformed map pane must sit above the control corners as well. */
-.popup-elevated .leaflet-map-pane { z-index: 1100; }
+.popup-elevated .leaflet-map-pane{ z-index: 1100; }
 
-.leaflet-popup-content {
+.leaflet-popup-content{
     font-size: 14px;
     line-height: 1.5;
     margin: 16px 20px;
@@ -283,32 +283,32 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 桌面版滾動條樣式 */
-.leaflet-popup-content::-webkit-scrollbar {
+.leaflet-popup-content::-webkit-scrollbar{
     width: 6px;
 }
 
-.leaflet-popup-content::-webkit-scrollbar-track {
+.leaflet-popup-content::-webkit-scrollbar-track{
     background: var(--color-fill-tertiary);
     border-radius: var(--radius-xs);
 }
 
-.leaflet-popup-content::-webkit-scrollbar-thumb {
+.leaflet-popup-content::-webkit-scrollbar-thumb{
     background: var(--color-scroll-thumb);
     border-radius: var(--radius-xs);
     transition: background 0.2s ease;
 }
 
-.leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+.leaflet-popup-content::-webkit-scrollbar-thumb:hover{
     background: var(--color-scroll-thumb-hover);
 }
 
-.leaflet-popup-tip {
+.leaflet-popup-tip{
     background: var(--color-surface-solid);
     border: 1px solid var(--color-panel-border);
     box-shadow: var(--shadow-sm);
 }
 
-.popup-header {
+.popup-header{
     display: flex;
     align-items: center;
     margin-bottom: 12px;
@@ -316,27 +316,27 @@ input, textarea, [contenteditable="true"] {
     border-bottom: 2px solid var(--color-separator);
 }
 
-.popup-icon {
+.popup-icon{
     width: 24px;
     height: 24px;
     margin-right: 10px;
     flex-shrink: 0;
 }
 
-.popup-title {
+.popup-title{
     font-weight: 600;
     font-size: 16px;
     color: var(--color-label);
     margin: 0;
 }
 
-.shape-popup-header {
+.shape-popup-header{
     margin-bottom: 12px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--color-separator);
 }
 
-.shape-popup-kicker {
+.shape-popup-kicker{
     margin-bottom: 4px;
     font-size: 11px;
     font-weight: 700;
@@ -345,14 +345,14 @@ input, textarea, [contenteditable="true"] {
     text-transform: uppercase;
 }
 
-.shape-popup-subtitle {
+.shape-popup-subtitle{
     margin-top: 6px;
     font-size: 13px;
     font-weight: 600;
     color: var(--color-label-secondary);
 }
 
-.popup-field {
+.popup-field{
     display: grid;
     grid-template-columns: fit-content(72px) minmax(0, 1fr);
     gap: 8px 10px;
@@ -361,7 +361,7 @@ input, textarea, [contenteditable="true"] {
     padding: 0;
 }
 
-.popup-field-label {
+.popup-field-label{
     color: var(--color-label-secondary);
     font-size: 12px;
     font-weight: 700;
@@ -370,7 +370,7 @@ input, textarea, [contenteditable="true"] {
     white-space: nowrap;
 }
 
-.popup-field-value {
+.popup-field-value{
     color: var(--color-label);
     min-width: 0;
     line-height: 1.65;
@@ -378,7 +378,7 @@ input, textarea, [contenteditable="true"] {
     word-break: break-word;
 }
 
-.popup-field-multiline {
+.popup-field-multiline{
     grid-template-columns: 1fr;
     gap: 6px;
     margin-top: 12px;
@@ -388,15 +388,15 @@ input, textarea, [contenteditable="true"] {
     border-radius: var(--radius-md);
 }
 
-.popup-field-multiline .popup-field-label {
+.popup-field-multiline .popup-field-label{
     color: var(--color-label-secondary);
 }
 
-.popup-field-multiline .popup-field-value {
+.popup-field-multiline .popup-field-value{
     white-space: pre-line;
 }
 
-.popup-field-badge {
+.popup-field-badge{
     display: inline-flex;
     align-items: center;
     width: fit-content;
@@ -410,17 +410,17 @@ input, textarea, [contenteditable="true"] {
 }
 
 @media (prefers-color-scheme: dark) {
-    .popup-field-badge {
+    .popup-field-badge{
         color: var(--field-accent-dark, var(--color-label));
     }
 }
 
-.ais-vessel-marker {
+.ais-vessel-marker{
     background: transparent;
     border: 0;
 }
 
-.ais-vessel-symbol {
+.ais-vessel-symbol{
     position: relative;
     width: 18px;
     height: 18px;
@@ -428,19 +428,19 @@ input, textarea, [contenteditable="true"] {
     transform-origin: 50% 50%;
 }
 
-.ais-vessel-ship {
+.ais-vessel-ship{
     display: block;
     width: 18px;
     height: 18px;
     overflow: visible;
 }
 
-.ais-vessel-shadow {
+.ais-vessel-shadow{
     fill: rgba(15, 23, 42, 0.35);
     transform: translate(1.4px, 1.6px);
 }
 
-.ais-vessel-arrow {
+.ais-vessel-arrow{
     fill: var(--ais-color);
     stroke: #ffffff;
     stroke-width: 1.6;
@@ -448,7 +448,7 @@ input, textarea, [contenteditable="true"] {
     stroke-linejoin: round;
 }
 
-.ais-popup-icon {
+.ais-popup-icon{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -462,7 +462,7 @@ input, textarea, [contenteditable="true"] {
     flex-shrink: 0;
 }
 
-.popup-distance {
+.popup-distance{
     background: var(--color-accent-fill);
     padding: 8px 12px;
     border-radius: var(--radius-sm);
@@ -471,25 +471,25 @@ input, textarea, [contenteditable="true"] {
     color: var(--color-label);
 }
 
-.popup-distance-alert {
+.popup-distance-alert{
     background: var(--color-danger-fill);
     border: 2px solid var(--color-danger);
     border-left: 4px solid var(--color-danger);
     animation: subtle-pulse 2s infinite;
 }
 
-.popup-distance-alert-value {
+.popup-distance-alert-value{
     color: var(--color-danger);
     font-weight: 700;
 }
 
-.popup-links {
+.popup-links{
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--color-separator);
 }
 
-.popup-links-title {
+.popup-links-title{
     font-size: 12px;
     color: var(--color-label-secondary);
     font-weight: 600;
@@ -498,7 +498,7 @@ input, textarea, [contenteditable="true"] {
     letter-spacing: 0.5px;
 }
 
-.popup-actions {
+.popup-actions{
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--color-separator);
@@ -508,7 +508,7 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 裝備資訊樣式 */
-.equipment-info {
+.equipment-info{
     margin: 15px 0;
     padding: 12px;
     background: var(--color-fill-tertiary);
@@ -516,7 +516,7 @@ input, textarea, [contenteditable="true"] {
     border: 1px solid var(--color-separator);
 }
 
-.equipment-info h4 {
+.equipment-info h4{
     margin: 0 0 12px 0;
     color: var(--color-label);
     font-size: 16px;
@@ -525,9 +525,9 @@ input, textarea, [contenteditable="true"] {
     align-items: center;
 }
 
-.equipment-info h4:before { content: ""; }
+.equipment-info h4:before{ content: ""; }
 
-.equipment-item {
+.equipment-item{
     margin-bottom: 12px;
     padding: 10px;
     background: var(--color-surface-solid);
@@ -537,40 +537,40 @@ input, textarea, [contenteditable="true"] {
     transition: all 0.2s ease;
 }
 
-.equipment-item:hover {
+.equipment-item:hover{
     box-shadow: var(--shadow-md);
     transform: translateY(-1px);
 }
 
-.equipment-item:last-child {
+.equipment-item:last-child{
     margin-bottom: 0;
 }
 
-.equipment-item h5 {
+.equipment-item h5{
     margin: 0 0 6px 0;
     font-size: 14px;
     font-weight: 600;
 }
 
-.equipment-item h5 a {
+.equipment-item h5 a{
     color: var(--color-accent);
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-.equipment-item h5 a:hover {
+.equipment-item h5 a:hover{
     color: var(--color-accent-active);
     text-decoration: underline;
 }
 
-.equipment-item p {
+.equipment-item p{
     margin: 6px 0;
     font-size: 12px;
     color: var(--color-label-secondary);
     line-height: 1.4;
 }
 
-.equipment-images img {
+.equipment-images img{
     max-width: 180px;
     height: auto;
     cursor: pointer;
@@ -579,25 +579,25 @@ input, textarea, [contenteditable="true"] {
     transition: all 0.2s ease;
 }
 
-.equipment-images img:hover {
+.equipment-images img:hover{
     transform: scale(1.05);
     box-shadow: var(--shadow-md);
 }
 
-.equipment-fallback-note {
+.equipment-fallback-note{
     color: var(--color-label-secondary);
     font-size: 12px;
 }
 
-.equipment-fallback-warning {
+.equipment-fallback-warning{
     color: var(--color-danger-hover);
 }
 
-.equipment-fallback-success {
+.equipment-fallback-success{
     color: var(--color-success);
 }
 
-.equipment-loading {
+.equipment-loading{
     text-align: center;
     padding: 20px;
     color: var(--color-label-secondary);
@@ -605,7 +605,7 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 裝備圖片 Lightbox（桌面版點擊圖片放大檢視） */
-.image-lightbox-overlay {
+.image-lightbox-overlay{
     position: fixed;
     top: 0;
     left: 0;
@@ -621,7 +621,7 @@ input, textarea, [contenteditable="true"] {
     animation: fadeIn 0.2s ease;
 }
 
-.image-lightbox-img {
+.image-lightbox-img{
     max-width: 90%;
     max-height: 90%;
     object-fit: contain;
@@ -630,7 +630,7 @@ input, textarea, [contenteditable="true"] {
     cursor: default;
 }
 
-.image-lightbox-close {
+.image-lightbox-close{
     position: absolute;
     top: 20px;
     right: 20px;
@@ -651,15 +651,15 @@ input, textarea, [contenteditable="true"] {
     transition: transform 0.15s var(--ease-spring), background-color 0.2s ease;
 }
 
-.image-lightbox-close:hover {
+.image-lightbox-close:hover{
     background: var(--color-fill-primary);
 }
 
-.image-lightbox-close:active {
+.image-lightbox-close:active{
     transform: scale(0.9);
 }
 
-.link-btn {
+.link-btn{
     display: inline-block;
     margin: 4px 6px 4px 0;
     padding: 4px 8px;
@@ -673,7 +673,7 @@ input, textarea, [contenteditable="true"] {
     border: 1px solid var(--color-separator);
     white-space: nowrap;
 }
-.link-btn:hover {
+.link-btn:hover{
     background: var(--color-fill-secondary);
     transform: translateY(-1px);
     box-shadow: var(--shadow-md);
@@ -681,7 +681,7 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 背景遮罩 */
-.panel-backdrop {
+.panel-backdrop{
     display: none;
     position: fixed;
     top: 0;
@@ -696,13 +696,13 @@ input, textarea, [contenteditable="true"] {
     transition: opacity 0.3s ease;
 }
 
-.panel-backdrop.show {
+.panel-backdrop.show{
     display: block;
     opacity: 1;
 }
 
 /* 控制面板樣式 */
-.control-panel {
+.control-panel{
     position: absolute;
     top: 10px;
     left: 10px;
@@ -727,38 +727,38 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* 桌面版控制面板滾動條樣式 */
-.control-panel::-webkit-scrollbar {
+.control-panel::-webkit-scrollbar{
     width: 6px;
 }
 
-.control-panel::-webkit-scrollbar-track {
+.control-panel::-webkit-scrollbar-track{
     background: var(--color-fill-tertiary);
     border-radius: var(--radius-xs);
 }
 
-.control-panel::-webkit-scrollbar-thumb {
+.control-panel::-webkit-scrollbar-thumb{
     background: var(--color-scroll-thumb);
     border-radius: var(--radius-xs);
     transition: background 0.2s ease;
 }
 
-.control-panel::-webkit-scrollbar-thumb:hover {
+.control-panel::-webkit-scrollbar-thumb:hover{
     background: var(--color-scroll-thumb-hover);
 }
 
-.control-title {
+.control-title{
     font-weight: 600;
     margin-bottom: 10px;
     color: var(--color-label);
     font-size: 16px;
 }
 
-.input-group {
+.input-group{
     margin-bottom: 12px;
     position: relative;
 }
 
-.input-label {
+.input-label{
     display: block;
     font-size: 12px;
     color: var(--color-label-secondary);
@@ -767,30 +767,30 @@ input, textarea, [contenteditable="true"] {
 }
 
 /* v0.6.0 面板重排小工具 */
-.field-row-2 {
+.field-row-2{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-.field-row-2 .input-label {
+.field-row-2 .input-label{
     white-space: nowrap;
 }
 
 @media (max-width: 360px) {
-    .field-row-2 {
+    .field-row-2{
         grid-template-columns: 1fr;
     }
 }
 
-.btn-block {
+.btn-block{
     display: block;
     width: 100%;
     margin: 0;
 }
 
 /* 群組內「標題 + 開關」同一行（例：軍事單位 + 顯示切換） */
-.panel-inline-head {
+.panel-inline-head{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -798,18 +798,18 @@ input, textarea, [contenteditable="true"] {
     margin-bottom: 6px;
 }
 
-.panel-inline-head .input-label {
+.panel-inline-head .input-label{
     margin-bottom: 0;
 }
 
 /* ========================================
    控制面板分組（iOS 設定 App 風格的「分組列表」）
    ======================================== */
-.settings-section {
+.settings-section{
     margin-bottom: 16px;
 }
 
-.settings-section-title {
+.settings-section-title{
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -818,23 +818,23 @@ input, textarea, [contenteditable="true"] {
     margin: 0 0 8px 2px;
 }
 
-.settings-group {
+.settings-group{
     background: var(--color-fill-tertiary);
     border-radius: var(--radius-md);
     overflow: hidden;
 }
 
-.settings-group > .input-group {
+.settings-group > .input-group{
     padding: 10px 12px;
     margin-bottom: 0;
     border-bottom: 1px solid var(--color-separator);
 }
 
-.settings-group > .input-group:last-child {
+.settings-group > .input-group:last-child{
     border-bottom: none;
 }
 
-.settings-row {
+.settings-row{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -843,11 +843,11 @@ input, textarea, [contenteditable="true"] {
     border-bottom: 1px solid var(--color-separator);
 }
 
-.settings-row:last-child {
+.settings-row:last-child{
     border-bottom: none;
 }
 
-.settings-row-label {
+.settings-row-label{
     font-size: 14px;
     color: var(--color-label);
 }
@@ -855,7 +855,7 @@ input, textarea, [contenteditable="true"] {
 /* iOS 風格開關
    v0.6.0：滑塊改用 --ease-liquid（先微幅回拉再 overshoot）＝彈性液滴手感；
    其餘外觀不變。 */
-.ios-switch {
+.ios-switch{
     position: relative;
     flex-shrink: 0;
     width: 46px;
@@ -868,7 +868,7 @@ input, textarea, [contenteditable="true"] {
     transition: background-color var(--motion-base) var(--ease-standard);
 }
 
-.ios-switch::before {
+.ios-switch::before{
     content: '';
     position: absolute;
     top: 2px;
@@ -881,19 +881,19 @@ input, textarea, [contenteditable="true"] {
     transition: transform var(--motion-base) var(--ease-liquid);
 }
 
-.ios-switch.active {
+.ios-switch.active{
     background: var(--color-accent);
 }
 
-.ios-switch.active::before {
+.ios-switch.active::before{
     transform: translateX(20px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ios-switch::before { transition: none; }
+    .ios-switch::before{ transition: none; }
 }
 
-.input-field {
+.input-field{
     width: 100%;
     padding: 8px 12px;
     border: 1px solid var(--color-separator);
@@ -905,14 +905,14 @@ input, textarea, [contenteditable="true"] {
     box-sizing: border-box;
 }
 
-.input-field:focus {
+.input-field:focus{
     outline: none;
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px var(--color-accent-fill);
 }
 
 /* 優化下拉選單樣式 */
-select.input-field {
+select.input-field{
     background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
     cursor: pointer;
     appearance: none;
@@ -923,12 +923,12 @@ select.input-field {
     padding-right: 40px;
 }
 
-select.input-field:hover {
+select.input-field:hover{
     border-color: #3b82f6;
 }
 
 /* 自定義軍事標記樣式 */
-.custom-military-marker {
+.custom-military-marker{
     background: none !important;
     border: none !important;
 }
@@ -938,15 +938,14 @@ select.input-field:hover {
    注意：CSS 的 stroke 會蓋過 Leaflet 寫在 SVG 上的 stroke 屬性，因此任何需要
    自訂顏色的圖層都必須用 className 從這條規則排除（adiz / theater /
    submarine-cable / nfz-shape 皆是），否則 setStyle({color}) 不會生效 */
-.leaflet-overlay-pane svg path.leaflet-interactive:not(.adiz-path):not(.theater-path):not(.submarine-cable-path):not(.nfz-shape-path):not(.mnd-area-path) {
+.leaflet-overlay-pane svg path.leaflet-interactive:not(.adiz-path):not(.theater-path):not(.submarine-cable-path):not(.nfz-shape-path){
   stroke: #ef4444;
 }
-.leaflet-overlay-pane svg path.leaflet-interactive + path:not(.adiz-path):not(.theater-path):not(.submarine-cable-path):not(.nfz-shape-path):not(.mnd-area-path) {
+.leaflet-overlay-pane svg path.leaflet-interactive + path:not(.adiz-path):not(.theater-path):not(.submarine-cable-path):not(.nfz-shape-path){
   stroke: #ef4444;
 }
 /* 編輯控制點顏色（若外掛使用此類名） */
-.leaflet-div-icon.leaflet-editing-icon,
-.leaflet-vertex-icon {
+.leaflet-div-icon.leaflet-editing-icon,.leaflet-vertex-icon{
   border-color: #ef4444 !important;
   background: #ef4444 !important;
 }
@@ -978,7 +977,7 @@ select.input-field:hover {
     }
 }
 
-.zero-distance-marker {
+.zero-distance-marker{
     z-index: 1000 !important;
 }
 
@@ -994,7 +993,7 @@ select.input-field:hover {
     }
 }
 
-.btn {
+.btn{
     padding: 8px 16px;
     border: none;
     border-radius: var(--radius-sm);
@@ -1006,46 +1005,46 @@ select.input-field:hover {
     margin-bottom: 8px;
 }
 
-.btn:active {
+.btn:active{
     transform: scale(0.96);
 }
 
-.btn-primary {
+.btn-primary{
     background: var(--color-accent);
     color: white;
     border: none;
 }
 
-.btn-primary:hover {
+.btn-primary:hover{
     background: var(--color-accent-hover);
 }
 
-.btn-primary:active {
+.btn-primary:active{
     background: var(--color-accent-active);
 }
 
-.btn-secondary {
+.btn-secondary{
     background: var(--color-fill-secondary);
     color: var(--color-label);
     border: none;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover{
     background: var(--color-fill-primary);
 }
 
-.btn-danger {
+.btn-danger{
     background: var(--color-danger-fill);
     color: var(--color-danger-hover);
     border: none;
 }
 
-.btn-danger:hover {
+.btn-danger:hover{
     background: var(--color-danger);
     color: white;
 }
 
-.info-panel {
+.info-panel{
     background: var(--color-fill-tertiary);
     padding: 8px 12px;
     border-radius: var(--radius-sm);
@@ -1058,7 +1057,7 @@ select.input-field:hover {
 /* ========================================
    地圖右鍵／長按選單（map_context_menu.js）
    ======================================== */
-.map-context-menu {
+.map-context-menu{
     position: fixed;
     /* 高於控制面板（2600）與動態島（2500）：選單一定是使用者當下正在操作的東西 */
     z-index: 2700;
@@ -1075,16 +1074,16 @@ select.input-field:hover {
     transition: opacity 0.14s ease, transform 0.14s var(--ease-decelerate);
 }
 
-.map-context-menu.is-open {
+.map-context-menu.is-open{
     opacity: 1;
     transform: none;
 }
 
-.map-context-menu[hidden] {
+.map-context-menu[hidden]{
     display: none;
 }
 
-.map-context-menu-coords {
+.map-context-menu-coords{
     padding: 6px 10px 8px;
     font-size: 11px;
     font-variant-numeric: tabular-nums;
@@ -1093,7 +1092,7 @@ select.input-field:hover {
     margin-bottom: 4px;
 }
 
-.map-context-menu-item {
+.map-context-menu-item{
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1111,19 +1110,19 @@ select.input-field:hover {
     transition: background-color 0.15s ease;
 }
 
-.map-context-menu-item:hover {
+.map-context-menu-item:hover{
     background: var(--color-fill-secondary);
 }
 
 @media (max-width: 768px) {
-    .map-context-menu-item { min-height: 44px; font-size: 15px; }
+    .map-context-menu-item{ min-height: 44px; font-size: 15px; }
 }
 
 /* ========================================
    搜尋動態島（.search-island）
    固定深色毛玻璃、不隨淺色/深色模式切換——比照真實 iOS 動態島恆定深色的觀感
    ======================================== */
-.search-island {
+.search-island{
     position: fixed;
     /* --vv-offset-top 由 location_search.js 依 visualViewport 同步：iOS 開鍵盤平移可視區時島仍貼齊可見頂端 */
     top: calc(10px + env(safe-area-inset-top, 0px) + var(--vv-offset-top, 0px));
@@ -1150,7 +1149,7 @@ select.input-field:hover {
 
 /* 展開時的寬度：calc(100vw - 20px) 這段是手機安全網——螢幕比目標寬度窄時自動改用「螢幕寬度減
    20px 邊界」，min() 會取兩者較小值，所以手機版永遠不會超出螢幕，不需要另外寫 media query */
-.search-island.expanded {
+.search-island.expanded{
     border-radius: var(--radius-lg);
     width: min(460px, calc(100vw - 20px));
 }
@@ -1158,7 +1157,7 @@ select.input-field:hover {
 /* 內容比較多時（目前是查到百科摘要卡片，未來可能還有其他附加資訊）再進一步加寬，
    讓縮圖/摘要文字有更多空間，避免每次都固定佔用最大寬度顯得笨重；
    由 location_search.js 依內容動態加上/移除 .island-wide */
-.search-island.expanded.island-wide {
+.search-island.expanded.island-wide{
     width: min(560px, calc(100vw - 20px));
 }
 
@@ -1166,7 +1165,7 @@ select.input-field:hover {
    在 150ms hover 展開延遲觸發前先給一點「快要展開了」的提示；
    只在有滑鼠的裝置生效，避免觸控裝置長按誤觸發樣式殘留 */
 @media (hover: hover) and (pointer: fine) {
-    .search-island:not(.expanded):hover {
+    .search-island:not(.expanded):hover{
         background: rgba(40, 40, 55, 0.92);
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
@@ -1178,7 +1177,7 @@ select.input-field:hover {
    上限必須跟著島本身的 max-width（min(560px, 100vw - 20px)）走：扣掉 .search-island-compact
    的左右 padding 20px×2、放大鏡 18px 與 gap 8px 共 66px，還有一點餘裕。原本寫死 200px 時，
    島明明還有三百多 px 的空間，文字卻先被裁掉並開始跑馬燈，看起來就是「字無緣無故被切掉」 */
-.search-island-compact-label {
+.search-island-compact-label{
     display: inline-block;
     overflow: hidden;
     max-width: min(470px, calc(100vw - 86px));
@@ -1186,19 +1185,19 @@ select.input-field:hover {
     transition: opacity 0.18s ease;
 }
 
-.search-island-compact-label.island-label-fade {
+.search-island-compact-label.island-label-fade{
     opacity: 0;
 }
 
 /* 跑馬燈捲動時兩端淡出，文字不會被裁切框硬生生切成半個字 */
-.search-island-compact-label:has(.marquee) {
+.search-island-compact-label:has(.marquee){
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
             mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 10px), transparent);
 }
 
 /* 內層實際文字：靜態時原地顯示；.marquee 時由 JS 依文字長度算好距離/時間，
    用 --marquee-distance 這個 CSS 變數驅動同一條動畫，滑動速度固定，不會因為文字長短而變快變慢 */
-.island-label-text {
+.island-label-text{
     display: inline-block;
     white-space: nowrap;
     will-change: transform;
@@ -1207,7 +1206,7 @@ select.input-field:hover {
 /* 開頭/結尾停頓改用 animation-delay + JS 端的 onSettled setTimeout 控制（見 osint_weather.js），
    不寫死在 keyframe 百分比裡——因為總時長會依文字長度變動，若停頓用固定百分比表示，
    算出來的絕對毫秒數會跟著總時長跑掉，達不到「頭尾都停頓固定時間」的效果 */
-.island-label-text.marquee {
+.island-label-text.marquee{
     animation-name: islandLabelMarquee;
     animation-timing-function: linear;
     animation-fill-mode: forwards;
@@ -1222,10 +1221,7 @@ select.input-field:hover {
    動態島活動指示器（island_activity.js）
    在收合態左側顯示小型狀態圈：loading 旋轉、success/error/warning 靜態色圈
    ======================================== */
-.search-island.island-activity-loading .search-island-compact::before,
-.search-island.island-activity-success .search-island-compact::before,
-.search-island.island-activity-error .search-island-compact::before,
-.search-island.island-activity-warning .search-island-compact::before {
+.search-island.island-activity-loading .search-island-compact::before,.search-island.island-activity-success .search-island-compact::before,.search-island.island-activity-error .search-island-compact::before,.search-island.island-activity-warning .search-island-compact::before{
     content: '';
     display: inline-block;
     width: 8px;
@@ -1236,7 +1232,7 @@ select.input-field:hover {
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.search-island.island-activity-loading .search-island-compact::before {
+.search-island.island-activity-loading .search-island-compact::before{
     width: 8px;
     height: 8px;
     border: none;
@@ -1245,23 +1241,23 @@ select.input-field:hover {
     animation: islandActivityPulse 1.1s var(--ease-standard) infinite;
 }
 
-.search-island.island-activity-success .search-island-compact::before {
+.search-island.island-activity-success .search-island-compact::before{
     background: #34d399;
     box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
 }
 
-.search-island.island-activity-error .search-island-compact::before {
+.search-island.island-activity-error .search-island-compact::before{
     background: #f87171;
     box-shadow: 0 0 6px rgba(248, 113, 113, 0.5);
 }
 
-.search-island.island-activity-warning .search-island-compact::before {
+.search-island.island-activity-warning .search-island-compact::before{
     background: #fbbf24;
     box-shadow: 0 0 6px rgba(251, 191, 36, 0.5);
 }
 
 /* 展開態不顯示活動指示器（搜尋輸入中不需要干擾） */
-.search-island.expanded .search-island-compact::before {
+.search-island.expanded .search-island-compact::before{
     display: none !important;
 }
 
@@ -1274,7 +1270,7 @@ select.input-field:hover {
     45%      { opacity: 1;    transform: scale(1); }
 }
 
-.search-island-compact {
+.search-island-compact{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1288,25 +1284,24 @@ select.input-field:hover {
     width: 100%;
 }
 
-.search-island-expanded {
+.search-island-expanded{
     display: none;
     flex-direction: column;
     width: 100%;
 }
 
-.search-island.expanded .search-island-compact {
+.search-island.expanded .search-island-compact{
     display: none;
 }
 
-.search-island.expanded .search-island-expanded {
+.search-island.expanded .search-island-expanded{
     display: flex;
 }
 
 /* v0.6.4 形變時的內容交叉模糊（參考 liquid-gooey Morph 的 contentBlur）：
    外框在跑寬度/圓角的彈簧動畫時，內容先帶一點模糊淡入、隨形變落定而清晰，
    取代「外框還在變形、裡面的字已經硬切換好」的割裂感。只動 opacity/filter/transform，不影響版面與點擊區。 */
-.search-island.expanded .search-island-expanded,
-.search-island:not(.expanded) .search-island-compact {
+.search-island.expanded .search-island-expanded,.search-island:not(.expanded) .search-island-compact{
     animation: islandContentSettle 0.34s var(--ease-decelerate) both;
 }
 
@@ -1315,7 +1310,7 @@ select.input-field:hover {
     to   { opacity: 1; filter: blur(0);   transform: none; }
 }
 
-.search-island-input-row {
+.search-island-input-row{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1323,7 +1318,7 @@ select.input-field:hover {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.search-island-input {
+.search-island-input{
     flex: 1;
     background: transparent;
     border: none;
@@ -1333,11 +1328,11 @@ select.input-field:hover {
     min-width: 0;
 }
 
-.search-island-input::placeholder {
+.search-island-input::placeholder{
     color: rgba(255, 255, 255, 0.5);
 }
 
-.search-results {
+.search-results{
     border-top: 1px solid transparent;
     max-height: 0;
     opacity: 0;
@@ -1347,84 +1342,62 @@ select.input-field:hover {
     transition: max-height 0.35s var(--ease-spring), opacity 0.25s ease, border-color 0.25s ease;
 }
 
-.search-results.show {
+.search-results.show{
     border-top-color: rgba(255, 255, 255, 0.12);
     max-height: min(50vh, 320px);
     opacity: 1;
 }
 
-.search-results::-webkit-scrollbar {
+.search-results::-webkit-scrollbar{
     width: 6px;
 }
 
-.search-results::-webkit-scrollbar-track {
+.search-results::-webkit-scrollbar-track{
     background: transparent;
 }
 
-.search-results::-webkit-scrollbar-thumb {
+.search-results::-webkit-scrollbar-thumb{
     background: rgba(255, 255, 255, 0.2);
     border-radius: var(--radius-xs);
 }
 
-.search-results::-webkit-scrollbar-thumb:hover {
+.search-results::-webkit-scrollbar-thumb:hover{
     background: rgba(255, 255, 255, 0.3);
 }
 
-.search-result-item {
+.search-result-item{
     padding: 10px 16px;
     cursor: pointer;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: background 0.2s ease;
 }
 
-.search-result-item:last-child {
+.search-result-item:last-child{
     border-bottom: none;
 }
 
-.search-result-item:hover,
-.search-result-item.selected {
+.search-result-item:hover,.search-result-item.selected{
     background: rgba(255, 255, 255, 0.08);
 }
 
-.search-result-item.selected {
+.search-result-item.selected{
     border-left: 3px solid var(--color-accent);
 }
 
-.search-result-item.nominatim-result {
-    border-left: 2px solid #fbbf24;
-}
-
-.search-result-item.nominatim-result:hover,
-.search-result-item.nominatim-result.selected {
-    background: rgba(251, 191, 36, 0.12);
-}
-
-.search-source-badge {
-    font-size: 10px;
-    margin-left: 4px;
-    opacity: 0.8;
-}
-
-.search-result-name {
+.search-result-name{
     font-weight: 600;
     color: #f1f5f9;
     font-size: 13px;
     margin-bottom: 4px;
 }
 
-.search-result-layer {
+.search-result-layer{
     font-size: 11px;
     color: rgba(255, 255, 255, 0.6);
     margin-bottom: 2px;
 }
 
-.search-result-coords {
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.45);
-    font-family: monospace;
-}
-
-.search-highlight {
+.search-highlight{
     background: rgba(251, 191, 36, 0.35);
     color: #fef3c7;
     font-weight: 600;
@@ -1432,7 +1405,7 @@ select.input-field:hover {
     border-radius: var(--radius-xs);
 }
 
-.search-no-results {
+.search-no-results{
     padding: 20px;
     text-align: center;
     color: rgba(255, 255, 255, 0.5);
@@ -1440,37 +1413,16 @@ select.input-field:hover {
     line-height: 1.6;
 }
 
-.search-loading {
-    padding: 20px;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.search-loading::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-top-color: var(--color-accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-}
-
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
 
 /* 搜尋骨架屏：取代純文字「搜尋中...」，展開瞬間先給出結果卡片的輪廓，比純轉圈圈更有內容感 */
-.search-skeleton {
+.search-skeleton{
     padding: 10px 16px;
 }
 
-.search-skeleton-row {
+.search-skeleton-row{
     height: 13px;
     border-radius: var(--radius-xs);
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 25%, rgba(255, 255, 255, 0.15) 37%, rgba(255, 255, 255, 0.06) 63%);
@@ -1479,7 +1431,7 @@ select.input-field:hover {
     margin-bottom: 10px;
 }
 
-.search-skeleton-row:last-child {
+.search-skeleton-row:last-child{
     width: 55%;
     margin-bottom: 0;
 }
@@ -1494,12 +1446,12 @@ select.input-field:hover {
    跟 .osint-wiki-card 用途相同，但改用島本身固定深色的 rgba 調色盤，
    避免直接沿用 var(--color-*) 在淺色模式下配島的深色玻璃背景時對比度不足
    ========================================================== */
-.search-wiki-section {
+.search-wiki-section{
     padding: 10px 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.search-wiki-section-label {
+.search-wiki-section-label{
     font-size: 11px;
     font-weight: 700;
     color: rgba(255, 255, 255, 0.55);
@@ -1508,13 +1460,13 @@ select.input-field:hover {
     margin-bottom: 8px;
 }
 
-.search-wiki-empty {
+.search-wiki-empty{
     padding: 8px 2px;
     color: rgba(255, 255, 255, 0.55);
     font-size: 12.5px;
 }
 
-.search-wiki-loading {
+.search-wiki-loading{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1523,12 +1475,12 @@ select.input-field:hover {
     font-size: 12.5px;
 }
 
-.search-wiki-loading .thinking-orbs {
+.search-wiki-loading .thinking-orbs{
     color: #60a5fa;
     font-size: 14px;
 }
 
-.search-wiki-card {
+.search-wiki-card{
     display: flex;
     gap: 10px;
     align-items: flex-start;
@@ -1540,7 +1492,7 @@ select.input-field:hover {
     animation: osintWikiCardIn 0.28s var(--ease-spring);
 }
 
-.search-wiki-card-media {
+.search-wiki-card-media{
     flex-shrink: 0;
     width: 48px;
     height: 48px;
@@ -1549,7 +1501,7 @@ select.input-field:hover {
     background: rgba(255, 255, 255, 0.08);
 }
 
-.search-wiki-card-media img {
+.search-wiki-card-media img{
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1562,18 +1514,18 @@ select.input-field:hover {
         transform var(--motion-slow) var(--ease-decelerate);
 }
 
-.search-wiki-card-media img.is-loaded {
+.search-wiki-card-media img.is-loaded{
     opacity: 1;
     filter: none;
     transform: none;
 }
 
-.search-wiki-card-body {
+.search-wiki-card-body{
     min-width: 0;
     flex: 1;
 }
 
-.search-wiki-card-title {
+.search-wiki-card-title{
     font-size: 13px;
     font-weight: 600;
     color: #f1f5f9;
@@ -1581,14 +1533,14 @@ select.input-field:hover {
     line-height: 1.35;
 }
 
-.search-wiki-card-subtitle {
+.search-wiki-card-subtitle{
     font-size: 11.5px;
     color: rgba(255, 255, 255, 0.5);
     line-height: 1.35;
     margin-bottom: 4px;
 }
 
-.search-wiki-card-desc {
+.search-wiki-card-desc{
     font-size: 12px;
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.5;
@@ -1599,7 +1551,7 @@ select.input-field:hover {
     overflow: hidden;
 }
 
-.search-wiki-card-link {
+.search-wiki-card-link{
     display: inline-flex;
     align-items: center;
     gap: 2px;
@@ -1608,27 +1560,27 @@ select.input-field:hover {
     color: #60a5fa;
 }
 
-.search-wiki-card-link::after {
+.search-wiki-card-link::after{
     content: '›';
     font-size: 13px;
     line-height: 1;
 }
 
 /* 消歧義候選清單：查太籠統跳出多個同名條目時，直接列前 3 個讓使用者自己選，不盲猜 */
-.search-wiki-disambig {
+.search-wiki-disambig{
     display: flex;
     flex-direction: column;
     gap: 6px;
     animation: osintWikiCardIn 0.28s var(--ease-spring);
 }
 
-.search-wiki-disambig-hint {
+.search-wiki-disambig-hint{
     font-size: 12px;
     color: rgba(255, 255, 255, 0.6);
     padding: 0 2px 2px;
 }
 
-.search-wiki-disambig-item {
+.search-wiki-disambig-item{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1644,12 +1596,11 @@ select.input-field:hover {
     transition: background-color 0.15s ease;
 }
 
-.search-wiki-disambig-item:hover,
-.search-wiki-disambig-item:active {
+.search-wiki-disambig-item:hover,.search-wiki-disambig-item:active{
     background: rgba(255, 255, 255, 0.12);
 }
 
-.search-wiki-disambig-title {
+.search-wiki-disambig-title{
     font-size: 13px;
     font-weight: 600;
     min-width: 0;
@@ -1658,7 +1609,7 @@ select.input-field:hover {
     white-space: nowrap;
 }
 
-.search-wiki-disambig-arrow {
+.search-wiki-disambig-arrow{
     flex-shrink: 0;
     font-size: 15px;
     color: #60a5fa;
@@ -1669,35 +1620,31 @@ select.input-field:hover {
     /* 需要跟 .show 同時出現才會贏過桌面版 .search-results.show 的 50vh（class 數量相同時後宣告者勝出，
        但寫成 .search-results.show 讓意圖更明確，避免未來誤刪 .show 又忘記這裡的依賴關係） */
     /* 鍵盤開啟時以實際可視高度為上限（--vv-height 由 JS 同步），清單底部不會藏在鍵盤後面 */
-    .search-results.show {
+    .search-results.show{
         max-height: min(45vh, calc(var(--vv-height, 100vh) - 96px - env(safe-area-inset-top, 0px)));
     }
 
     /* 16px 是 iOS 不自動放大輸入框的門檻。pwa.css 雖已對 input 設 16px，
        但 .search-island-input 的 class 選擇器權重較高，原本的 15px 會蓋過去 */
-    .search-island-input {
+    .search-island-input{
         font-size: 16px;
     }
 
-    .search-result-item {
+    .search-result-item{
         padding: 8px 10px;
     }
 
-    .search-result-name {
+    .search-result-name{
         font-size: 12px;
     }
 
-    .search-result-layer {
+    .search-result-layer{
         font-size: 10px;
-    }
-
-    .search-result-coords {
-        font-size: 9px;
     }
 }
 
 /* 啟動畫面使用固定尺寸標誌與原生進度條，避免 SVG 無尺寸時放大。 */
-.loading {
+.loading{
     position: fixed;
     inset: 0;
     z-index: 10000;
@@ -1712,16 +1659,16 @@ select.input-field:hover {
     color: var(--color-label, #0f172a);
     text-align: center;
 }
-.loading .app-loading-mark { width: 64px; height: 64px; margin: 0; border-radius: 16px; }
-.loading strong { font-size: 15px; font-weight: 600; letter-spacing: .08em; }
-.loading > div { font-size: 13px; color: var(--color-label-secondary, #64748b); }
-.loading progress { width: 160px; height: 4px; border: 0; border-radius: 4px; overflow: hidden; accent-color: #176f69; }
-.loading progress::-webkit-progress-bar { background: var(--color-separator, #e2e8f0); border-radius: 4px; }
-.loading progress::-webkit-progress-value { background: #176f69; border-radius: 4px; }
-.loading progress::-moz-progress-bar { background: #176f69; border-radius: 4px; }
+.loading .app-loading-mark{ width: 64px; height: 64px; margin: 0; border-radius: 16px; }
+.loading strong{ font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+.loading > div{ font-size: 13px; color: var(--color-label-secondary, #64748b); }
+.loading progress{ width: 160px; height: 4px; border: 0; border-radius: 4px; overflow: hidden; accent-color: #176f69; }
+.loading progress::-webkit-progress-bar{ background: var(--color-separator, #e2e8f0); border-radius: 4px; }
+.loading progress::-webkit-progress-value{ background: #176f69; border-radius: 4px; }
+.loading progress::-moz-progress-bar{ background: #176f69; border-radius: 4px; }
 
 /* 隱藏控制面板的按鈕（統一樣式，與 control-panel 同一套毛玻璃語言） */
-.toggle-panel {
+.toggle-panel{
     position: absolute;
     top: 10px;
     left: 10px;
@@ -1742,23 +1689,23 @@ select.input-field:hover {
     color: var(--color-label);
 }
 
-.toggle-panel i {
+.toggle-panel i{
     font-size: 20px;
     line-height: 1;
     color: var(--color-label);
     transition: color 0.2s ease;
 }
 
-.toggle-panel:hover {
+.toggle-panel:hover{
     box-shadow: var(--shadow-md);
 }
 
-.toggle-panel:active {
+.toggle-panel:active{
     transform: scale(0.94);
 }
 
 /* 當面板展開時，桌面版按鈕立即隱藏避免重疊 */
-.toggle-panel.panel-open {
+.toggle-panel.panel-open{
     opacity: 0;
     pointer-events: none;
     transform: translateX(-10px);
@@ -1766,7 +1713,7 @@ select.input-field:hover {
 
 @media (max-width: 768px) {
     /* 手機版隱藏原本的齒輪按鈕，改用搜尋列內的 */
-    .toggle-panel:not(.toggle-panel-mobile) {
+    .toggle-panel:not(.toggle-panel-mobile){
         display: none;
     }
 }
@@ -1775,12 +1722,12 @@ select.input-field:hover {
    桌面寬度下若不隱藏，會與 .control-panel 同時定位在 top:10/left:10，且 z-index 較高，
    導致展開控制面板時被這顆按鈕壓在上面（蓋住面板標題角落） */
 @media (min-width: 769px) {
-    .toggle-panel.toggle-panel-mobile {
+    .toggle-panel.toggle-panel-mobile{
         display: none;
     }
 }
 
-.control-panel.hidden {
+.control-panel.hidden{
     transform: translateX(-100%);
     opacity: 0;
     pointer-events: none;
@@ -1788,7 +1735,7 @@ select.input-field:hover {
 
 /* 手機版開啟面板按鈕（搜尋已獨立為置頂置中的 .search-island，不再與此按鈕同一個容器） */
 @media (max-width: 768px) {
-    .toggle-panel.toggle-panel-mobile {
+    .toggle-panel.toggle-panel-mobile{
         position: fixed;
         top: 10px;
         left: 10px;
@@ -1812,25 +1759,25 @@ select.input-field:hover {
         color: #f1f5f9;
     }
 
-    .toggle-panel.toggle-panel-mobile i {
+    .toggle-panel.toggle-panel-mobile i{
         font-size: 20px;
         line-height: 1;
         color: #f1f5f9;
         transition: color 0.2s ease;
     }
 
-    .toggle-panel.toggle-panel-mobile:active {
+    .toggle-panel.toggle-panel-mobile:active{
         transform: scale(0.95);
         background: rgba(50, 50, 70, 0.8);
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
-    .toggle-panel.toggle-panel-mobile:active i {
+    .toggle-panel.toggle-panel-mobile:active i{
         color: #ffffff;
     }
 
     /* 手機版按鈕不需要 panel-open 隱藏效果 */
-    .toggle-panel.toggle-panel-mobile.panel-open {
+    .toggle-panel.toggle-panel-mobile.panel-open{
         opacity: 1;
         pointer-events: auto;
         transform: none;
@@ -1838,7 +1785,7 @@ select.input-field:hover {
 
     /* 備用方案：直接隱藏第一個 input-group（如果瀏覽器不支援 :has()） */
     @supports not selector(:has(*)) {
-        .control-panel > .input-group:first-of-type {
+        .control-panel > .input-group:first-of-type{
             display: none !important;
         }
     }
@@ -1846,7 +1793,7 @@ select.input-field:hover {
 
 /* 手機版響應式設計 */
 @media (max-width: 768px) {
-    .control-panel {
+    .control-panel{
     position: fixed;
     /* 調整位置往上，並蓋住搜尋列 */
     top: 5px;
@@ -1881,19 +1828,19 @@ select.input-field:hover {
    Leaflet 控制項：Apple Maps 風格浮動圓角按鈕
    毛玻璃背景、圓角膠囊、精簡間距、圖示化
    ======================================== */
-.leaflet-right .leaflet-control {
+.leaflet-right .leaflet-control{
   margin-right: 10px;
 }
-.leaflet-bottom .leaflet-control {
+.leaflet-bottom .leaflet-control{
   margin-bottom: 10px;
 }
-.leaflet-top .leaflet-control {
+.leaflet-top .leaflet-control{
   margin-top: 8px;
 }
 
 /* 統一 bar 樣式：Apple Maps 圓角膠囊 + 毛玻璃
    預設深色（衛星底圖），切換到道路圖時由 JS 加上 .map-light-controls 改為淺色 */
-.leaflet-bar {
+.leaflet-bar{
   border: none !important;
   border-radius: var(--radius-md) !important;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
@@ -1903,7 +1850,7 @@ select.input-field:hover {
   overflow: hidden;
 }
 
-.leaflet-bar a {
+.leaflet-bar a{
   width: 34px !important;
   height: 34px !important;
   line-height: 34px !important;
@@ -1915,51 +1862,50 @@ select.input-field:hover {
   transition: background-color 0.12s ease;
 }
 
-.leaflet-bar a:hover {
+.leaflet-bar a:hover{
   background-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-.leaflet-bar a:active {
+.leaflet-bar a:active{
   background-color: rgba(255, 255, 255, 0.18) !important;
 }
 
 /* 按鈕之間的細線分隔 */
-.leaflet-bar a + a {
+.leaflet-bar a + a{
   border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 /* 淺色模式（道路底圖）：由 JS switchBaseLayer 加上 .map-light-controls */
-.map-light-controls .leaflet-bar {
+.map-light-controls .leaflet-bar{
   background-color: rgba(255, 255, 255, 0.88) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
 }
 
-.map-light-controls .leaflet-bar a {
+.map-light-controls .leaflet-bar a{
   color: #1c1c1e !important;
 }
 
-.map-light-controls .leaflet-bar a:hover {
+.map-light-controls .leaflet-bar a:hover{
   background-color: rgba(0, 0, 0, 0.06) !important;
 }
 
-.map-light-controls .leaflet-bar a:active {
+.map-light-controls .leaflet-bar a:active{
   background-color: rgba(0, 0, 0, 0.12) !important;
 }
 
-.map-light-controls .leaflet-bar a + a {
+.map-light-controls .leaflet-bar a + a{
   border-top-color: rgba(0, 0, 0, 0.08) !important;
 }
 
 /* Zoom 控制按鈕文字樣式 */
-.leaflet-control-zoom-in,
-.leaflet-control-zoom-out {
+.leaflet-control-zoom-in,.leaflet-control-zoom-out{
   font-weight: 300 !important;
   font-size: 20px !important;
 }
 
 /* Draw 工具列：與 zoom 同樣風格但稍小，不能覆蓋 background-position/size
    （Leaflet.draw 用 sprite sheet 靠 position 切割不同圖示） */
-.leaflet-draw-toolbar a {
+.leaflet-draw-toolbar a{
   width: 32px !important;
   height: 32px !important;
   line-height: 32px !important;
@@ -1967,23 +1913,23 @@ select.input-field:hover {
   filter: invert(1) brightness(1.5);
 }
 
-.map-light-controls .leaflet-draw-toolbar a {
+.map-light-controls .leaflet-draw-toolbar a{
   filter: none;
 }
 
 /* 停用態按鈕 */
-.leaflet-bar a.leaflet-disabled {
+.leaflet-bar a.leaflet-disabled{
   opacity: 0.35 !important;
   cursor: default;
 }
 
 /* Draw section 之間的間距 */
-.leaflet-draw-section + .leaflet-draw-section {
+.leaflet-draw-section + .leaflet-draw-section{
   margin-top: 6px;
 }
 
 /* 觸控裝置（含 Leaflet touch 模式） */
-.leaflet-touch .leaflet-bar a {
+.leaflet-touch .leaflet-bar a{
   width: 34px !important;
   height: 34px !important;
   line-height: 34px !important;
@@ -1991,54 +1937,53 @@ select.input-field:hover {
 
 /* 行動裝置：更精簡 + 位置調整 */
 @media (max-width: 768px) {
-  .leaflet-top.leaflet-right {
+  .leaflet-top.leaflet-right{
     top: 72px;
   }
 
-  .leaflet-bar {
+  .leaflet-bar{
     border-radius: 10px !important;
   }
 
-  .leaflet-bar a {
+  .leaflet-bar a{
     width: 32px !important;
     height: 32px !important;
     line-height: 32px !important;
     font-size: 16px !important;
   }
 
-  .leaflet-touch .leaflet-bar a {
+  .leaflet-touch .leaflet-bar a{
     width: 32px !important;
     height: 32px !important;
     line-height: 32px !important;
   }
 
-  .leaflet-draw-toolbar a {
+  .leaflet-draw-toolbar a{
     width: 30px !important;
     height: 30px !important;
   }
 
-  .leaflet-control-zoom-in,
-  .leaflet-control-zoom-out {
+  .leaflet-control-zoom-in,.leaflet-control-zoom-out{
     font-size: 17px !important;
   }
 
-  .leaflet-right .leaflet-control {
+  .leaflet-right .leaflet-control{
     margin-right: 8px;
   }
 
-  .leaflet-top .leaflet-control {
+  .leaflet-top .leaflet-control{
     margin-top: 6px;
   }
 }
 
 @media (max-width: 768px) {
-    .control-panel.show-mobile {
+    .control-panel.show-mobile{
     transform: translateX(0);
     opacity: 1;
     }
     
     /* 手機版控制面板標題優化 */
-    .control-panel .control-title {
+    .control-panel .control-title{
     font-size: 18px;
     font-weight: 700;
     color: var(--color-label);
@@ -2050,7 +1995,7 @@ select.input-field:hover {
     justify-content: space-between;
     }
 
-    .control-panel .control-title::before {
+    .control-panel .control-title::before{
     content: '';
     display: inline-block;
     width: 4px;
@@ -2061,7 +2006,7 @@ select.input-field:hover {
     }
 
     /* 手機版輸入組優化（.settings-group 內的 .input-group 已有自己的排版，這裡只補色彩 token 化） */
-    .control-panel .input-group {
+    .control-panel .input-group{
     margin-bottom: 16px;
     background: var(--color-surface-solid);
     padding: 12px;
@@ -2070,14 +2015,14 @@ select.input-field:hover {
     box-shadow: var(--shadow-sm);
     }
 
-    .control-panel .settings-group > .input-group {
+    .control-panel .settings-group > .input-group{
     background: transparent;
     border: none;
     box-shadow: none;
     margin-bottom: 0;
     }
 
-    .control-panel .input-label {
+    .control-panel .input-label{
     font-size: 12px;
     font-weight: 600;
     color: var(--color-label-secondary);
@@ -2086,7 +2031,7 @@ select.input-field:hover {
     letter-spacing: 0.5px;
     }
 
-    .control-panel .input-field {
+    .control-panel .input-field{
     background: var(--color-fill-tertiary);
     border: 1px solid var(--color-separator);
     border-radius: var(--radius-sm);
@@ -2096,14 +2041,14 @@ select.input-field:hover {
     transition: all 0.2s ease;
     }
 
-    .control-panel .input-field:focus {
+    .control-panel .input-field:focus{
     background: var(--color-surface-solid);
     border-color: var(--color-accent);
     box-shadow: 0 0 0 3px var(--color-accent-fill);
     }
     
     /* 手機版按鈕組區域 */
-    .control-panel > .btn {
+    .control-panel > .btn{
     width: 100%;
     padding: 12px 16px;
     font-size: 14px;
@@ -2117,7 +2062,7 @@ select.input-field:hover {
     overflow: hidden;
     }
     
-    .control-panel > .btn::before {
+    .control-panel > .btn::before{
     content: '';
     position: absolute;
     top: 0;
@@ -2129,66 +2074,52 @@ select.input-field:hover {
     transition: transform 0.3s ease;
     }
     
-    .control-panel > .btn:active {
+    .control-panel > .btn:active{
     transform: scale(0.97);
     }
     
-    .control-panel > .btn:active::before {
+    .control-panel > .btn:active::before{
     transform: translateX(0);
     }
     
-    .control-panel .btn-primary {
+    .control-panel .btn-primary{
     background: var(--gradient-accent);
     border: none;
     color: white;
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
     }
     
-    .control-panel .btn-secondary {
+    .control-panel .btn-secondary{
     background: white;
     border: 1px solid #e2e8f0;
     color: #475569;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
     }
     
-    .control-panel .btn-secondary:active {
+    .control-panel .btn-secondary:active{
     background: #f8fafc;
     border-color: #cbd5e1;
     }
     
     /* 手機版按鈕區域分隔 */
-    .control-panel > .btn:first-of-type {
+    .control-panel > .btn:first-of-type{
     margin-top: 8px;
     }
     
-    .control-panel > button[onclick*="searchLocation"] {
+    .control-panel > button[onclick*="searchLocation"]{
     border-bottom: 2px solid #1d4ed8;
-    }
-    
-    /* 手機版提示優化 */
-    .mobile-hint {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe);
-    border: 1px solid #93c5fd;
-    border-left: 3px solid #3b82f6;
-    color: #1e40af;
-    font-size: 11px;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    margin-bottom: 12px;
-    text-align: center;
-    font-weight: 500;
     }
 
     /* 桌面版齒輪按鈕在手機版已移到搜尋列內，這裡不需要額外樣式 */
     
     /* 手機版popup優化 */
-    .leaflet-popup-content-wrapper {
+    .leaflet-popup-content-wrapper{
     max-width: calc(100vw - 40px) !important;
     min-width: 280px;
     max-height: calc(100vh - 120px) !important;
     }
     
-    .leaflet-popup-content {
+    .leaflet-popup-content{
     margin: 12px 16px !important;
     font-size: 13px;
     line-height: 1.4;
@@ -2198,48 +2129,48 @@ select.input-field:hover {
     }
     
     /* 手機版控制面板滾動條樣式 */
-    .control-panel::-webkit-scrollbar {
+    .control-panel::-webkit-scrollbar{
     width: 4px;
     }
     
-    .control-panel::-webkit-scrollbar-track {
+    .control-panel::-webkit-scrollbar-track{
     background: transparent;
     }
     
-    .control-panel::-webkit-scrollbar-thumb {
+    .control-panel::-webkit-scrollbar-thumb{
     background: var(--color-scroll-thumb);
     border-radius: var(--radius-xs);
     }
     
-    .control-panel::-webkit-scrollbar-thumb:hover {
+    .control-panel::-webkit-scrollbar-thumb:hover{
     background: var(--color-scroll-thumb-hover);
     }
     
     /* 手機版覆蓋桌面版滾動條樣式 */
-    .leaflet-popup-content::-webkit-scrollbar {
+    .leaflet-popup-content::-webkit-scrollbar{
     width: 4px;
     }
     
-    .leaflet-popup-content::-webkit-scrollbar-track {
+    .leaflet-popup-content::-webkit-scrollbar-track{
     background: var(--color-fill-tertiary);
     border-radius: var(--radius-xs);
     }
 
-    .leaflet-popup-content::-webkit-scrollbar-thumb {
+    .leaflet-popup-content::-webkit-scrollbar-thumb{
     background: var(--color-scroll-thumb);
     border-radius: var(--radius-xs);
     }
 
-    .leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+    .leaflet-popup-content::-webkit-scrollbar-thumb:hover{
     background: var(--color-scroll-thumb-hover);
     }
 
-    .leaflet-popup-pane {
+    .leaflet-popup-pane{
     z-index: 10050;
     }
 
     /* 確保手機版關閉按鈕可見且可點擊 */
-    .leaflet-popup-close-button {
+    .leaflet-popup-close-button{
     background: var(--color-surface-solid) !important;
     border-radius: 50% !important;
     width: 32px !important;
@@ -2253,99 +2184,99 @@ select.input-field:hover {
     margin: -16px -16px 0 0 !important;
     }
 
-    .leaflet-popup-close-button:hover {
+    .leaflet-popup-close-button:hover{
     color: var(--color-danger-hover) !important;
     transform: scale(1.1) !important;
     }
     
-    .popup-title {
+    .popup-title{
     font-size: 14px;
     }
     
-    .popup-icon {
+    .popup-icon{
     width: 20px;
     height: 20px;
     }
     
-    .popup-field {
+    .popup-field{
     grid-template-columns: fit-content(64px) minmax(0, 1fr);
     gap: 6px 8px;
     margin-bottom: 8px;
     }
 
-    .popup-field-label {
+    .popup-field-label{
     font-size: 11px;
     }
     
-    .popup-field-value {
+    .popup-field-value{
     font-size: 13px;
     line-height: 1.6;
     }
 
-    .popup-field-badge {
+    .popup-field-badge{
     padding: 4px 8px;
     font-size: 11px;
     }
 
-    .popup-field-multiline {
+    .popup-field-multiline{
     padding: 10px 12px;
     }
     
-    .popup-distance {
+    .popup-distance{
     padding: 6px 10px;
     margin: 6px 0;
     font-size: 12px;
     }
     
     /* 手機版裝備資訊優化 */
-    .equipment-info {
+    .equipment-info{
     margin: 10px 0 !important;
     padding: 8px !important;
     }
     
-    .equipment-info h4 {
+    .equipment-info h4{
     font-size: 14px !important;
     margin: 0 0 8px 0 !important;
     }
     
-    .equipment-item {
+    .equipment-item{
     margin-bottom: 8px !important;
     padding: 8px !important;
     }
     
-    .equipment-item h5 {
+    .equipment-item h5{
     font-size: 13px !important;
     margin: 0 0 4px 0 !important;
     }
     
-    .equipment-item p {
+    .equipment-item p{
     font-size: 11px !important;
     margin: 4px 0 !important;
     }
     
-    .equipment-images {
+    .equipment-images{
     text-align: center;
     }
     
-    .equipment-images img {
+    .equipment-images img{
     max-width: 150px !important;
     margin: 2px;
     }
     }
     
-    .link-btn {
+    .link-btn{
     padding: 3px 6px;
     font-size: 11px;
     margin: 3px 4px 3px 0;
     }
     
-    .popup-links-title {
+    .popup-links-title{
     font-size: 11px;
     margin-bottom: 6px;
     }
     
     /* 手機版下拉選單按鈕優化 */
-    .control-panel .dropdown-toggle {
+    .control-panel .dropdown-toggle{
     background: var(--color-surface-solid);
     border: 1px solid var(--color-separator);
     border-radius: var(--radius-sm);
@@ -2354,35 +2285,35 @@ select.input-field:hover {
     transition: all 0.2s ease;
     }
 
-    .control-panel .dropdown-toggle:active {
+    .control-panel .dropdown-toggle:active{
     background: var(--color-fill-tertiary);
     border-color: var(--color-scroll-thumb);
     }
 
-    .control-panel .dropdown-option label {
+    .control-panel .dropdown-option label{
     padding: 12px 10px;
     border-radius: var(--radius-sm);
     }
 
-    .control-panel .dropdown-option input[type="checkbox"] {
+    .control-panel .dropdown-option input[type="checkbox"]{
     width: 20px;
     height: 20px;
     }
 
-    .control-panel .dropdown-option span {
+    .control-panel .dropdown-option span{
     font-size: 14px;
     font-weight: 500;
     color: var(--color-label-secondary);
     }
 
-    .control-panel .btn-dropdown-action {
+    .control-panel .btn-dropdown-action{
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 600;
     border-radius: var(--radius-sm);
     }
     
-    .info-panel {
+    .info-panel{
     padding: 10px 14px;
     font-size: 12px;
     margin-top: 12px;
@@ -2393,12 +2324,12 @@ select.input-field:hover {
     
     /* 極小螢幕優化 */
     @media (max-width: 480px) {
-    .leaflet-popup-content-wrapper {
+    .leaflet-popup-content-wrapper{
     max-width: calc(100vw - 20px) !important;
     min-width: 260px;
     }
     
-    .control-panel {
+    .control-panel{
     left: 5px;
     right: auto;
     top: 5px;
@@ -2406,7 +2337,7 @@ select.input-field:hover {
     max-width: 400px;
     }
     
-    .toggle-panel {
+    .toggle-panel{
     left: 5px;
     padding: 10px;
     font-size: 18px;
@@ -2417,12 +2348,12 @@ select.input-field:hover {
    統一下拉選單樣式 (適用於分層篩選和公共設施)
    ======================================== */
 
-.unified-dropdown {
+.unified-dropdown{
   position: relative;
   width: 100%;
 }
 
-.dropdown-toggle {
+.dropdown-toggle{
   width: 100%;
   padding: 10px 12px;
   background: var(--color-surface-solid);
@@ -2437,33 +2368,33 @@ select.input-field:hover {
   transition: border-color 0.2s var(--ease-standard), background 0.2s var(--ease-standard), box-shadow 0.2s var(--ease-standard);
 }
 
-.dropdown-toggle:hover {
+.dropdown-toggle:hover{
   border-color: var(--color-accent);
   background: var(--color-fill-tertiary);
 }
 
-.dropdown-toggle:focus-visible {
+.dropdown-toggle:focus-visible{
   outline: none;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
-.dropdown-toggle:active {
+.dropdown-toggle:active{
   background: var(--color-fill-secondary);
 }
 
-.dropdown-arrow {
+.dropdown-arrow{
   font-size: 12px;
   transition: transform 0.2s ease;
   color: var(--color-label-secondary);
 }
 
-.dropdown-toggle.active .dropdown-arrow {
+.dropdown-toggle.active .dropdown-arrow{
   transform: rotate(180deg);
 }
 
 /* 桌面版：下拉選單使用 fixed 定位，可超出面板 */
-.dropdown-menu {
+.dropdown-menu{
   position: fixed;
   background: var(--color-surface);
   backdrop-filter: blur(var(--blur-menu)) saturate(180%);
@@ -2485,7 +2416,7 @@ select.input-field:hover {
 }
 
 /* 向上顯示的選單 */
-.dropdown-menu.show-above {
+.dropdown-menu.show-above{
   animation: dropdownSlideUp 0.18s var(--ease-decelerate);
 }
 
@@ -2511,35 +2442,35 @@ select.input-field:hover {
   }
 }
 
-.dropdown-content {
+.dropdown-content{
   overflow-y: auto;
   overflow-x: hidden;
   padding: 8px 0;
   flex: 1;
 }
 
-.dropdown-content::-webkit-scrollbar {
+.dropdown-content::-webkit-scrollbar{
   width: 6px;
 }
 
-.dropdown-content::-webkit-scrollbar-track {
+.dropdown-content::-webkit-scrollbar-track{
   background: var(--color-fill-tertiary);
 }
 
-.dropdown-content::-webkit-scrollbar-thumb {
+.dropdown-content::-webkit-scrollbar-thumb{
   background: var(--color-scroll-thumb);
   border-radius: var(--radius-xs);
 }
 
-.dropdown-content::-webkit-scrollbar-thumb:hover {
+.dropdown-content::-webkit-scrollbar-thumb:hover{
   background: var(--color-scroll-thumb-hover);
 }
 
-.dropdown-option {
+.dropdown-option{
   padding: 0 12px;
 }
 
-.dropdown-option label {
+.dropdown-option label{
   display: flex;
   align-items: center;
   padding: 10px 8px;
@@ -2549,12 +2480,12 @@ select.input-field:hover {
   user-select: none;
 }
 
-.dropdown-option label:hover {
+.dropdown-option label:hover{
   background: var(--color-fill-secondary);
   transform: translateX(2px);
 }
 
-.dropdown-option input[type="checkbox"] {
+.dropdown-option input[type="checkbox"]{
   width: 18px;
   height: 18px;
   margin-right: 10px;
@@ -2563,25 +2494,23 @@ select.input-field:hover {
   accent-color: var(--color-accent);
 }
 
-.dropdown-option span {
+.dropdown-option span{
   flex: 1;
   font-size: 14px;
   color: var(--color-label);
 }
 
-.dropdown-option.is-loading label,
-.dropdown-option.is-success label,
-.dropdown-option.is-error label {
+.dropdown-option.is-loading label,.dropdown-option.is-success label,.dropdown-option.is-error label{
   position: relative;
   overflow: hidden;
 }
 
-.dropdown-option.is-loading label {
+.dropdown-option.is-loading label{
   background: var(--color-accent-fill);
   border: 1px solid var(--color-accent);
 }
 
-.dropdown-option.is-loading label::after {
+.dropdown-option.is-loading label::after{
   content: '';
   position: absolute;
   inset: 0;
@@ -2590,21 +2519,21 @@ select.input-field:hover {
   animation: osm-option-sweep 1.2s ease-in-out infinite;
 }
 
-.dropdown-option.is-success label {
+.dropdown-option.is-success label{
   background: rgba(22, 163, 74, 0.14);
   border: 1px solid var(--color-success);
 }
 
-.dropdown-option.is-error label {
+.dropdown-option.is-error label{
   background: var(--color-danger-fill);
   border: 1px solid var(--color-danger);
 }
 
-.dropdown-option[data-detail] label {
+.dropdown-option[data-detail] label{
   padding-bottom: 24px;
 }
 
-.dropdown-option[data-detail] label::before {
+.dropdown-option[data-detail] label::before{
   content: attr(data-detail);
   position: absolute;
   left: 36px;
@@ -2614,15 +2543,15 @@ select.input-field:hover {
   letter-spacing: 0.02em;
 }
 
-.dropdown-option.is-loading label::before {
+.dropdown-option.is-loading label::before{
   color: var(--color-accent-hover);
 }
 
-.dropdown-option.is-success label::before {
+.dropdown-option.is-success label::before{
   color: var(--color-success);
 }
 
-.dropdown-option.is-error label::before {
+.dropdown-option.is-error label::before{
   color: var(--color-danger-hover);
 }
 
@@ -2631,13 +2560,13 @@ select.input-field:hover {
   to { transform: translateX(100%); }
 }
 
-.dropdown-actions {
+.dropdown-actions{
   border-top: 1px solid var(--color-separator);
   padding: 8px 12px;
   background: var(--color-fill-tertiary);
 }
 
-.btn-dropdown-action {
+.btn-dropdown-action{
   width: 100%;
   padding: 8px 12px;
   background: var(--color-surface-solid);
@@ -2650,19 +2579,19 @@ select.input-field:hover {
   transition: all 0.2s ease;
 }
 
-.btn-dropdown-action:hover {
+.btn-dropdown-action:hover{
   background: var(--color-fill-tertiary);
   border-color: var(--color-scroll-thumb);
   color: var(--color-label);
 }
 
-.btn-dropdown-action:active {
+.btn-dropdown-action:active{
   background: var(--color-fill-secondary);
 }
 
 /* 手機版：下拉選單展開為內聯區塊 */
 @media (max-width: 768px) {
-  .dropdown-menu {
+  .dropdown-menu{
     position: relative !important;
     top: 0 !important;
     left: 0 !important;
@@ -2676,73 +2605,10 @@ select.input-field:hover {
     min-width: auto;
   }
 
-  .dropdown-content {
+  .dropdown-content{
     overflow-y: visible;
     overflow-x: visible;
     max-height: none;
-  }
-}
-
-/* OSM 狀態顯示（topNotice 樣式） */
-.osm-notice {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
-  left: 50%;
-  transform: translate(-50%, -20px);
-  background: var(--color-surface);
-  color: var(--color-label);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  padding: 10px 14px;
-  font-size: 14px;
-  line-height: 1.35;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-panel-border);
-  box-shadow: var(--shadow-lg);
-  max-width: min(420px, 90vw);
-  z-index: 3000;
-  opacity: 0;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
-  backdrop-filter: blur(var(--blur-menu)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--blur-menu)) saturate(180%);
-  pointer-events: none;
-}
-
-.osm-notice::before {
-  content: '';
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  flex: 0 0 16px;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--color-separator);
-  border-top-color: var(--color-label);
-  animation: osm-notice-spin 0.9s linear infinite;
-}
-
-.osm-notice:not(.osm-notice-loading)::before {
-  display: none;
-}
-
-.osm-notice.show {
-  transform: translate(-50%, 0);
-  opacity: 1;
-}
-
-.osm-notice.hide {
-  opacity: 0;
-  transform: translate(-50%, -10px);
-}
-
-@media (max-width: 768px) {
-  .osm-notice {
-    font-size: 13px;
-    padding: 8px 12px;
-    border-radius: var(--radius-md);
-    max-width: min(360px, 88vw);
   }
 }
 
@@ -2751,30 +2617,11 @@ select.input-field:hover {
   to { transform: rotate(360deg); }
 }
 
-/* OSM Marker 自定義樣式 */
-.osm-custom-icon {
-  background: transparent !important;
-  border: none !important;
-}
-
-.osm-marker {
+.osm-marker{
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-.osm-marker-icon {
-  transition: transform 0.2s ease;
-}
-
-.osm-marker:hover .osm-marker-icon {
-  transform: scale(1.1);
-}
-
-/* OSM Popup 樣式增強 */
-.osm-feature-popup .leaflet-popup-content-wrapper {
-  border-left: 4px solid var(--color-accent);
-}
-
-.osm-popup h3 {
+.osm-popup h3{
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2782,22 +2629,22 @@ select.input-field:hover {
 
 /* 手機版優化 */
 @media (max-width: 768px) {
-  .dropdown-toggle {
+  .dropdown-toggle{
     padding: 8px 10px;
     font-size: 13px;
   }
 
-  .dropdown-option label {
+  .dropdown-option label{
     padding: 8px 6px;
   }
 
-  .dropdown-option span {
+  .dropdown-option span{
     font-size: 13px;
   }
 }
 
 /* 更新日誌相關樣式 */
-.info-panel-content {
+.info-panel-content{
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2805,10 +2652,9 @@ select.input-field:hover {
   width: 100%;
 }
 
-.info-message {
+.info-message{
   flex: 1;
 }
-
 
 @keyframes fadeIn {
   from {
@@ -2821,7 +2667,7 @@ select.input-field:hover {
 
 /* 手機版樣式調整 */
 @media (max-width: 768px) {
-  .info-panel-content {
+  .info-panel-content{
     gap: 8px;
   }
 }
@@ -2835,36 +2681,35 @@ select.input-field:hover {
 /* 獨立模式（已安裝為 APP）時的調整 */
 @media (display-mode: standalone) {
   /* 頂部提醒位置調整（考慮狀態欄背景，需避開搜尋動態島） */
-  .top-notice {
+  .top-notice{
     top: calc(env(safe-area-inset-top, 0px) + 62px);
   }
 
   /* 搜尋動態島位置調整 */
-  .search-island {
+  .search-island{
     top: calc(env(safe-area-inset-top, 0px) + 10px + var(--vv-offset-top, 0px));
   }
 
   /* Leaflet 控制項調整 */
-  .leaflet-top.leaflet-right {
+  .leaflet-top.leaflet-right{
     top: calc(env(safe-area-inset-top, 0px) + 72px);
   }
 
   /* 控制面板調整 */
-  .control-panel {
+  .control-panel{
     top: calc(env(safe-area-inset-top, 0px) + 10px);
   }
-
 
 }
 
 /* iOS PWA 全螢幕模式特殊處理 */
 @media (display-mode: standalone) and (max-width: 768px) {
   /* 確保手機版 APP 體驗最佳 */
-  .search-island {
+  .search-island{
     top: calc(env(safe-area-inset-top, 0px) + 8px + var(--vv-offset-top, 0px));
   }
 
-  .control-panel {
+  .control-panel{
     top: calc(env(safe-area-inset-top, 0px) + 5px);
     max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
   }
@@ -2875,12 +2720,12 @@ select.input-field:hover {
    ======================================== */
 
 /* 筆記地圖標記 */
-.note-marker-icon {
+.note-marker-icon{
   background: transparent !important;
   border: none !important;
 }
 
-.note-marker {
+.note-marker{
   width: 32px;
   height: 32px;
   display: flex;
@@ -2893,33 +2738,33 @@ select.input-field:hover {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.note-marker svg {
+.note-marker svg{
   transform: rotate(45deg);
   width: 18px;
   height: 18px;
   color: white;
 }
 
-.note-marker:hover {
+.note-marker:hover{
   transform: rotate(-45deg) scale(1.1);
   box-shadow: 0 4px 14px rgba(245, 158, 11, 0.5);
 }
 
 /* 筆記控制按鈕 */
-.notes-control {
+.notes-control{
   margin-bottom: 10px !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-.notes-control-stack {
+.notes-control-stack{
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.notes-control-btn {
+.notes-control-btn{
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -2936,41 +2781,41 @@ select.input-field:hover {
   transition: all 0.2s ease !important;
 }
 
-.notes-control-btn.is-off {
+.notes-control-btn.is-off{
   color: rgba(255, 255, 255, 0.5) !important;
 }
 
 /* 淺色底圖時切回淺色風格 */
-.map-light-controls .notes-control-btn {
+.map-light-controls .notes-control-btn{
   background: rgba(255, 255, 255, 0.9) !important;
   color: #f59e0b !important;
   border: 1px solid rgba(0, 0, 0, 0.1) !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
 }
 
-.map-light-controls .notes-control-btn.is-off {
+.map-light-controls .notes-control-btn.is-off{
   color: #64748b !important;
 }
 
 /* 沒有任何筆記時，隱藏「顯示/隱藏筆記圖層」按鈕（無筆記可切換） */
-.notes-control-btn.is-hidden {
+.notes-control-btn.is-hidden{
   display: none !important;
 }
 
-.notes-control-btn svg {
+.notes-control-btn svg{
   width: 20px;
   height: 20px;
 }
 
 /* 筆記按鈕 hover：預設深色底圖 */
-.notes-control-btn:hover {
+.notes-control-btn:hover{
   background: rgba(245, 158, 11, 0.2) !important;
   color: #fcd34d !important;
   transform: scale(1.05);
   box-shadow: 0 3px 10px rgba(245, 158, 11, 0.3) !important;
 }
 
-.map-light-controls .notes-control-btn:hover {
+.map-light-controls .notes-control-btn:hover{
   background: rgba(245, 158, 11, 0.15) !important;
   color: #d97706 !important;
 }
@@ -2979,20 +2824,20 @@ select.input-field:hover {
    OSINT 工具浮動工具列（分享目前畫面／衛星過境預測／周邊航空動態）
    視覺語言比照 .notes-control-*，但用中性色以區別於筆記的琥珀色
    ======================================== */
-.osint-toolbar {
+.osint-toolbar{
   margin-bottom: 10px !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-.osint-toolbar-stack {
+.osint-toolbar-stack{
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.osint-toolbar-btn {
+.osint-toolbar-btn{
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -3010,37 +2855,37 @@ select.input-field:hover {
 }
 
 /* 淺色底圖時切回淺色風格 */
-.map-light-controls .osint-toolbar-btn {
+.map-light-controls .osint-toolbar-btn{
   background: var(--color-surface) !important;
   color: var(--color-label-secondary) !important;
   border: 1px solid var(--color-panel-border) !important;
   box-shadow: var(--shadow-sm) !important;
 }
 
-.osint-toolbar-btn svg {
+.osint-toolbar-btn svg{
   width: 20px;
   height: 20px;
 }
 
-.osint-toolbar-btn:hover {
+.osint-toolbar-btn:hover{
   background: rgba(255, 255, 255, 0.15) !important;
   color: rgba(255, 255, 255, 1) !important;
   transform: scale(1.05);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3) !important;
 }
 
-.map-light-controls .osint-toolbar-btn:hover {
+.map-light-controls .osint-toolbar-btn:hover{
   background: var(--color-fill-primary) !important;
   color: var(--color-accent) !important;
   box-shadow: var(--shadow-md) !important;
 }
 
-.osint-toolbar-btn:active {
+.osint-toolbar-btn:active{
   transform: scale(0.94);
 }
 
 /* 筆記對話框覆蓋層 */
-.note-dialog-overlay {
+.note-dialog-overlay{
   position: fixed;
   top: 0;
   left: 0;
@@ -3058,7 +2903,7 @@ select.input-field:hover {
 }
 
 /* 筆記對話框 */
-.note-dialog {
+.note-dialog{
   background: var(--color-surface);
   backdrop-filter: blur(var(--blur-panel)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--blur-panel)) saturate(180%);
@@ -3074,7 +2919,7 @@ select.input-field:hover {
   animation: slideUp 0.3s var(--ease-spring);
 }
 
-.note-dialog-large {
+.note-dialog-large{
   max-width: 560px;
 }
 
@@ -3089,7 +2934,7 @@ select.input-field:hover {
   }
 }
 
-.note-dialog-header {
+.note-dialog-header{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3097,14 +2942,14 @@ select.input-field:hover {
   border-bottom: 1px solid var(--color-separator);
 }
 
-.note-dialog-header h3 {
+.note-dialog-header h3{
   margin: 0;
   font-size: 18px;
   font-weight: 600;
   color: var(--color-label);
 }
 
-.note-dialog-close {
+.note-dialog-close{
   width: 32px;
   height: 32px;
   border: none;
@@ -3119,44 +2964,12 @@ select.input-field:hover {
   transition: all 0.2s ease;
 }
 
-.note-dialog-close:hover {
+.note-dialog-close:hover{
   background: var(--color-fill-primary);
   color: var(--color-label);
 }
 
-.note-dialog-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.note-dialog-minimize {
-  width: 32px;
-  height: 32px;
-  border: none;
-  background: var(--color-fill-secondary);
-  border-radius: 50%;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--color-label-secondary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease, transform 0.25s var(--ease-spring);
-}
-
-.note-dialog-minimize:hover {
-  background: var(--color-fill-primary);
-  color: var(--color-label);
-}
-
-.note-dialog.minimized .note-dialog-minimize {
-  transform: rotate(180deg);
-}
-
-.note-dialog-toolbar {
+.note-dialog-toolbar{
   display: flex;
   gap: 8px;
   padding: 12px 20px;
@@ -3164,13 +2977,13 @@ select.input-field:hover {
   flex-wrap: wrap;
 }
 
-.note-dialog-body {
+.note-dialog-body{
   padding: 20px;
   overflow-y: auto;
   flex: 1;
 }
 
-.note-dialog-feature {
+.note-dialog-feature{
   background: var(--color-fill-tertiary);
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -3180,18 +2993,17 @@ select.input-field:hover {
   border: 1px solid var(--color-separator);
 }
 
-.note-dialog-feature-shape {
+.note-dialog-feature-shape{
   background: var(--color-warning-fill);
   border-color: var(--color-warning-border);
   color: var(--color-warning-text);
 }
 
-.note-input-group {
+.note-input-group{
   margin-bottom: 16px;
 }
 
-.note-input-group label,
-.note-input-group-title {
+.note-input-group label,.note-input-group-title{
   display: block;
   font-size: 13px;
   font-weight: 600;
@@ -3199,7 +3011,7 @@ select.input-field:hover {
   margin-bottom: 6px;
 }
 
-.note-input {
+.note-input{
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--color-separator);
@@ -3211,13 +3023,13 @@ select.input-field:hover {
   box-sizing: border-box;
 }
 
-.note-input:focus {
+.note-input:focus{
   outline: none;
   border-color: var(--color-accent-hover);
   box-shadow: 0 0 0 3px var(--color-accent-fill);
 }
 
-.note-textarea {
+.note-textarea{
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--color-separator);
@@ -3232,13 +3044,13 @@ select.input-field:hover {
   box-sizing: border-box;
 }
 
-.note-textarea:focus {
+.note-textarea:focus{
   outline: none;
   border-color: var(--color-accent-hover);
   box-shadow: 0 0 0 3px var(--color-accent-fill);
 }
 
-.note-dialog-info {
+.note-dialog-info{
   font-size: 12px;
   color: var(--color-label-secondary);
   display: flex;
@@ -3246,7 +3058,7 @@ select.input-field:hover {
   flex-wrap: wrap;
 }
 
-.note-dialog-footer {
+.note-dialog-footer{
   display: flex;
   gap: 10px;
   padding: 16px 20px;
@@ -3255,7 +3067,7 @@ select.input-field:hover {
 }
 
 /* 筆記按鈕 */
-.note-btn {
+.note-btn{
   padding: 10px 18px;
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -3269,12 +3081,12 @@ select.input-field:hover {
   gap: 6px;
 }
 
-.note-btn-sm {
+.note-btn-sm{
   padding: 6px 10px;
   font-size: 13px;
 }
 
-.note-btn-primary {
+.note-btn-primary{
   background: var(--color-accent);
   color: #ffffff;
   border-color: var(--color-accent);
@@ -3282,83 +3094,70 @@ select.input-field:hover {
   box-shadow: none;
 }
 
-.note-btn-primary:hover {
+.note-btn-primary:hover{
   background: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
 }
 
-.note-btn-primary-shape {
+.note-btn-primary-shape{
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
 
-.note-btn-primary-shape:hover {
+.note-btn-primary-shape:hover{
   background: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
 }
 
-.note-btn-secondary {
+.note-btn-secondary{
   background: var(--color-fill-secondary);
   color: var(--color-label);
   border: 1px solid transparent;
   flex: 1;
 }
 
-.note-btn-secondary:hover {
+.note-btn-secondary:hover{
   background: var(--color-fill-primary);
 }
 
-.note-btn-secondary:disabled {
+.note-btn-secondary:disabled{
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.note-btn-danger {
+.note-btn-danger{
   background: var(--color-danger-fill);
   color: var(--color-danger-hover);
   border: 1px solid transparent;
 }
 
-.note-btn-danger:hover {
+.note-btn-danger:hover{
   background: var(--color-danger);
   color: white;
 }
 
-/* 雲端同步按鈕 */
-.note-btn-cloud {
-  background: var(--color-accent);
-  color: #ffffff;
-  border-color: var(--color-accent);
-  box-shadow: none;
-}
-
-.note-btn-cloud:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-}
-
 /* 筆記列表 */
-.notes-list-container {
+.notes-list-container{
   max-height: 400px;
   overflow-y: auto;
   padding: 0 20px 20px;
 }
 
-.notes-list-container::-webkit-scrollbar {
+.notes-list-container::-webkit-scrollbar{
   width: 6px;
 }
 
-.notes-list-container::-webkit-scrollbar-track {
+.notes-list-container::-webkit-scrollbar-track{
   background: var(--color-fill-tertiary);
   border-radius: var(--radius-xs);
 }
 
-.notes-list-container::-webkit-scrollbar-thumb {
+.notes-list-container::-webkit-scrollbar-thumb{
   background: var(--color-scroll-thumb);
   border-radius: var(--radius-xs);
 }
 
-.notes-list-item {
+.notes-list-item{
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -3370,16 +3169,16 @@ select.input-field:hover {
   border: 1px solid var(--color-separator);
 }
 
-.notes-list-item:hover {
+.notes-list-item:hover{
   background: var(--color-fill-tertiary);
   border-color: var(--color-scroll-thumb);
 }
 
-.notes-list-item:last-child {
+.notes-list-item:last-child{
   margin-bottom: 0;
 }
 
-.notes-list-item-type {
+.notes-list-item-type{
   font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;
@@ -3393,12 +3192,12 @@ select.input-field:hover {
   border-radius: var(--radius-full);
 }
 
-.notes-list-item-content {
+.notes-list-item-content{
   flex: 1;
   min-width: 0;
 }
 
-.notes-list-item-title {
+.notes-list-item-title{
   font-weight: 600;
   color: var(--color-label);
   font-size: 14px;
@@ -3408,7 +3207,7 @@ select.input-field:hover {
   text-overflow: ellipsis;
 }
 
-.notes-list-item-preview {
+.notes-list-item-preview{
   font-size: 13px;
   color: var(--color-label-secondary);
   margin-bottom: 6px;
@@ -3419,7 +3218,7 @@ select.input-field:hover {
   overflow: hidden;
 }
 
-.notes-list-item-meta {
+.notes-list-item-meta{
   display: flex;
   gap: 10px;
   font-size: 11px;
@@ -3427,7 +3226,7 @@ select.input-field:hover {
   flex-wrap: wrap;
 }
 
-.notes-list-item-visibility {
+.notes-list-item-visibility{
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
@@ -3436,34 +3235,34 @@ select.input-field:hover {
   font-weight: 600;
 }
 
-.notes-list-item-visibility.is-visible {
+.notes-list-item-visibility.is-visible{
   background: var(--color-accent-fill);
   color: var(--color-accent);
 }
 
-.notes-list-item-visibility.is-hidden {
+.notes-list-item-visibility.is-hidden{
   background: var(--color-fill-tertiary);
   color: var(--color-label-secondary);
 }
 
-.notes-list-item-actions {
+.notes-list-item-actions{
   display: flex;
   gap: 6px;
   flex-shrink: 0;
   align-items: center;
 }
 
-.note-dialog-info-block {
+.note-dialog-info-block{
   margin-bottom: 14px;
 }
 
-.note-choice-grid {
+.note-choice-grid{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.note-choice-card {
+.note-choice-card{
   position: relative;
   display: flex;
   flex-direction: column;
@@ -3476,37 +3275,37 @@ select.input-field:hover {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.note-choice-card input {
+.note-choice-card input{
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.note-choice-card:hover {
+.note-choice-card:hover{
   border-color: var(--color-scroll-thumb-hover);
   background: var(--color-fill-secondary);
 }
 
-.note-choice-card.is-selected {
+.note-choice-card.is-selected{
   border-color: var(--color-accent-hover);
   background: var(--color-accent-fill);
   box-shadow: 0 0 0 3px var(--color-accent-fill);
   transform: translateY(-1px);
 }
 
-.note-choice-title {
+.note-choice-title{
   font-size: 14px;
   font-weight: 600;
   color: var(--color-label);
 }
 
-.note-choice-desc {
+.note-choice-desc{
   font-size: 12px;
   line-height: 1.5;
   color: var(--color-label-secondary);
 }
 
-.note-geometry-toolbar {
+.note-geometry-toolbar{
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3514,18 +3313,18 @@ select.input-field:hover {
   margin-bottom: 10px;
 }
 
-.note-geometry-summary {
+.note-geometry-summary{
   font-size: 12px;
   color: var(--color-label-secondary);
 }
 
-.note-geometry-list {
+.note-geometry-list{
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.note-geometry-item {
+.note-geometry-item{
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -3537,45 +3336,45 @@ select.input-field:hover {
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.note-geometry-item.is-selected {
+.note-geometry-item.is-selected{
   border-color: #0891b2;
   background: rgba(8, 145, 178, 0.12);
   box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.14);
 }
 
-.note-geometry-checkbox {
+.note-geometry-checkbox{
   margin-top: 2px;
   accent-color: #0891b2;
 }
 
-.note-geometry-item-main {
+.note-geometry-item-main{
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 }
 
-.note-geometry-item-title {
+.note-geometry-item-title{
   font-size: 13px;
   font-weight: 600;
   color: var(--color-label);
 }
 
-.note-geometry-item-type {
+.note-geometry-item-type{
   font-size: 12px;
   color: var(--color-label-secondary);
 }
 
-.note-choice-card.is-selected .note-choice-title {
+.note-choice-card.is-selected .note-choice-title{
   color: var(--color-accent-hover);
 }
 
-.note-choice-card.is-selected .note-choice-desc {
+.note-choice-card.is-selected .note-choice-desc{
   color: var(--color-accent-hover);
 }
 
 /* 筆記列表圖標按鈕 */
-.note-icon-btn {
+.note-icon-btn{
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3590,27 +3389,27 @@ select.input-field:hover {
   transition: all 0.15s ease;
 }
 
-.note-icon-btn:hover {
+.note-icon-btn:hover{
   background: var(--color-fill-tertiary);
   color: var(--color-label);
   border-color: var(--color-scroll-thumb-hover);
 }
 
-.note-icon-btn:active {
+.note-icon-btn:active{
   transform: scale(0.95);
 }
 
-.note-icon-btn-danger {
+.note-icon-btn-danger{
   color: var(--color-danger);
 }
 
-.note-icon-btn-danger:hover {
+.note-icon-btn-danger:hover{
   background: var(--color-danger-fill);
   border-color: var(--color-danger-fill);
   color: var(--color-danger-hover);
 }
 
-.notes-list-empty {
+.notes-list-empty{
   text-align: center;
   padding: 40px 20px;
   color: var(--color-label-secondary);
@@ -3621,25 +3420,25 @@ select.input-field:hover {
 /* ========================================
    OSINT 對話框的 Apple 風格細滾動軸
    ======================================== */
-.note-dialog-body::-webkit-scrollbar {
+.note-dialog-body::-webkit-scrollbar{
   width: 6px;
 }
 
-.note-dialog-body::-webkit-scrollbar-track {
+.note-dialog-body::-webkit-scrollbar-track{
   background: transparent;
 }
 
-.note-dialog-body::-webkit-scrollbar-thumb {
+.note-dialog-body::-webkit-scrollbar-thumb{
   background: var(--color-scroll-thumb);
   border-radius: var(--radius-full);
   transition: background-color 0.2s ease;
 }
 
-.note-dialog-body::-webkit-scrollbar-thumb:hover {
+.note-dialog-body::-webkit-scrollbar-thumb:hover{
   background: var(--color-scroll-thumb-hover);
 }
 
-.note-dialog-body {
+.note-dialog-body{
   scrollbar-width: thin;
   scrollbar-color: var(--color-scroll-thumb) transparent;
   -webkit-overflow-scrolling: touch;
@@ -3649,13 +3448,13 @@ select.input-field:hover {
    OSINT 維基百科查詢卡片（設施 popup 的相關條目摘要，見 markers_render.js）
    Apple 風格：細分節標籤 + 卡片式圖文並排 + 系統風格活動指示器
    ========================================================== */
-.osint-wiki-section {
+.osint-wiki-section{
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--color-separator);
 }
 
-.osint-wiki-section-label {
+.osint-wiki-section-label{
   font-size: 11px;
   font-weight: 700;
   color: var(--color-label-secondary);
@@ -3664,7 +3463,7 @@ select.input-field:hover {
   margin-bottom: 8px;
 }
 
-.osint-wiki-loading {
+.osint-wiki-loading{
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3673,19 +3472,12 @@ select.input-field:hover {
   font-size: 13px;
 }
 
-.osint-wiki-loading .thinking-orbs {
+.osint-wiki-loading .thinking-orbs{
   color: var(--color-accent);
   font-size: 14px;
 }
 
-.osint-wiki-empty {
-  padding: 8px 2px;
-  color: var(--color-label-secondary);
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-
-.osint-wiki-card {
+.osint-wiki-card{
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -3701,7 +3493,7 @@ select.input-field:hover {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.osint-wiki-card-media {
+.osint-wiki-card-media{
   flex-shrink: 0;
   width: 56px;
   height: 56px;
@@ -3710,19 +3502,19 @@ select.input-field:hover {
   background: var(--color-fill-secondary);
 }
 
-.osint-wiki-card-media img {
+.osint-wiki-card-media img{
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.osint-wiki-card-body {
+.osint-wiki-card-body{
   min-width: 0;
   flex: 1;
 }
 
-.osint-wiki-card-title {
+.osint-wiki-card-title{
   font-size: 13.5px;
   font-weight: 600;
   color: var(--color-label);
@@ -3730,7 +3522,7 @@ select.input-field:hover {
   line-height: 1.35;
 }
 
-.osint-wiki-card-desc {
+.osint-wiki-card-desc{
   font-size: 12px;
   color: var(--color-label-secondary);
   line-height: 1.5;
@@ -3741,7 +3533,7 @@ select.input-field:hover {
   overflow: hidden;
 }
 
-.osint-wiki-card-link {
+.osint-wiki-card-link{
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -3751,31 +3543,31 @@ select.input-field:hover {
   text-decoration: none;
 }
 
-.osint-wiki-card-link:hover {
+.osint-wiki-card-link:hover{
   text-decoration: underline;
 }
 
-.osint-wiki-card-link::after {
+.osint-wiki-card-link::after{
   content: '›';
   font-size: 14px;
   line-height: 1;
 }
 
 /* Popup 內筆記按鈕 - 跟一般 link-btn 樣式一致 */
-.popup-note-btn {
+.popup-note-btn{
   /* 繼承 link-btn 樣式，不需要特別突出 */
 }
 
 /* 筆記 Popup 樣式 */
-.note-popup .leaflet-popup-content-wrapper {
+.note-popup .leaflet-popup-content-wrapper{
   border-left: 4px solid var(--color-accent-hover);
 }
 
-.note-popup-content {
+.note-popup-content{
   min-width: 250px;
 }
 
-.note-popup-header {
+.note-popup-header{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3784,7 +3576,7 @@ select.input-field:hover {
   border-bottom: 1px solid var(--color-separator);
 }
 
-.note-type-badge {
+.note-type-badge{
   font-size: 12px;
   color: var(--color-accent);
   background: var(--color-accent-fill);
@@ -3794,12 +3586,12 @@ select.input-field:hover {
   font-weight: 600;
 }
 
-.note-popup-actions {
+.note-popup-actions{
   display: flex;
   gap: 4px;
 }
 
-.note-popup-actions .note-btn {
+.note-popup-actions .note-btn{
   padding: 4px 8px;
   font-size: 12px;
   background: var(--color-fill-secondary);
@@ -3807,23 +3599,23 @@ select.input-field:hover {
   color: var(--color-label);
 }
 
-.note-popup-actions .note-btn:hover {
+.note-popup-actions .note-btn:hover{
   background: var(--color-fill-primary);
 }
 
-.note-popup-actions .note-btn-delete:hover {
+.note-popup-actions .note-btn-delete:hover{
   background: var(--color-danger-fill);
   color: var(--color-danger-hover);
 }
 
-.note-popup-title {
+.note-popup-title{
   margin: 0 0 8px 0;
   font-size: 16px;
   font-weight: 600;
   color: var(--color-label);
 }
 
-.note-feature-name {
+.note-feature-name{
   font-size: 12px;
   color: var(--color-label-secondary);
   margin-bottom: 10px;
@@ -3833,7 +3625,7 @@ select.input-field:hover {
   border-radius: var(--radius-sm);
 }
 
-.note-popup-body {
+.note-popup-body{
   font-size: 14px;
   color: var(--color-label);
   line-height: 1.6;
@@ -3842,7 +3634,7 @@ select.input-field:hover {
   margin-bottom: 12px;
 }
 
-.note-popup-meta {
+.note-popup-meta{
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -3853,7 +3645,7 @@ select.input-field:hover {
 }
 
 /* 筆記 Toast */
-.note-toast {
+.note-toast{
   position: fixed;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
   left: 50%;
@@ -3871,23 +3663,14 @@ select.input-field:hover {
   backdrop-filter: blur(8px);
 }
 
-.note-toast.show {
+.note-toast.show{
   transform: translateX(-50%) translateY(0);
   opacity: 1;
 }
 
-.note-toast-error {
-  background: rgba(220, 38, 38, 0.95);
-}
-
-.note-toast-warning {
-  background: rgba(245, 158, 11, 0.95);
-  color: #1e293b;
-}
-
 /* 手機版筆記樣式調整 */
 @media (max-width: 768px) {
-  .note-dialog {
+  .note-dialog{
     max-width: none;
     margin: 0;
     border-radius: 16px 16px 0 0;
@@ -3908,46 +3691,46 @@ select.input-field:hover {
     }
   }
 
-  .note-dialog-overlay {
+  .note-dialog-overlay{
     align-items: flex-end;
     padding: 0;
   }
 
-  .note-dialog-large {
+  .note-dialog-large{
     max-width: none;
   }
 
-  .notes-list-container {
+  .notes-list-container{
     max-height: calc(85vh - 180px);
   }
 
-  .note-btn {
+  .note-btn{
     padding: 12px 16px;
   }
 
-  .notes-list-item {
+  .notes-list-item{
     padding: 12px;
   }
 
-  .notes-list-item-actions {
+  .notes-list-item-actions{
     flex-direction: row;
     gap: 8px;
   }
   
-  .note-icon-btn {
+  .note-icon-btn{
     width: 32px;
     height: 32px;
   }
 
-  .note-choice-grid {
+  .note-choice-grid{
     grid-template-columns: 1fr;
   }
 
-  .note-geometry-list {
+  .note-geometry-list{
     grid-template-columns: 1fr;
   }
 
-  .note-toast {
+  .note-toast{
     bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
   }
 }
@@ -3957,30 +3740,16 @@ select.input-field:hover {
    ======================================== */
 
 /* Shape 儲存按鈕 - 繼承 link-btn 樣式 */
-.shape-save-btn {
+.shape-save-btn{
   margin-top: 0 !important;
 }
 
-.shape-export-btn {
+.shape-export-btn{
   margin-top: 0 !important;
 }
 
-.shape-copy-url-btn {
+.shape-copy-url-btn{
   margin-top: 0 !important;
-}
-
-/* Drawing Popup 容器 */
-.drawing-popup {
-  min-width: 180px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.drawing-popup strong {
-  display: block;
-  font-size: 15px;
-  color: var(--color-label);
-  margin-bottom: 6px;
 }
 
 /* ========================================
@@ -3989,37 +3758,35 @@ select.input-field:hover {
 
 /* 確保對話框在 PWA 中正確顯示 */
 @media (display-mode: standalone) {
-  .note-dialog-overlay {
+  .note-dialog-overlay{
     /* 考慮 iOS 安全區域 */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
 
-  .note-dialog {
+  .note-dialog{
     /* PWA 環境下的對話框調整 */
     max-height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 40px);
   }
 
-  .note-toast {
+  .note-toast{
     bottom: calc(env(safe-area-inset-bottom) + 80px);
   }
 
   /* 手機版 PWA */
   @media (max-width: 768px) {
-    .note-dialog {
+    .note-dialog{
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    .note-dialog-footer {
+    .note-dialog-footer{
       padding-bottom: calc(16px + env(safe-area-inset-bottom));
     }
   }
 }
 
 /* 改善觸控體驗 */
-.note-btn,
-.notes-control-btn,
-.osint-toolbar-btn {
+.note-btn,.notes-control-btn,.osint-toolbar-btn{
   /* 增加點擊區域 */
   min-height: 44px;
   /* 移除觸控延遲 */
@@ -4031,10 +3798,8 @@ select.input-field:hover {
   -webkit-tap-highlight-color: transparent;
 }
 
-
 /* 對話框輸入框觸控優化 */
-.note-input,
-.note-textarea {
+.note-input,.note-textarea{
   /* 增加觸控友善性 */
   min-height: 44px;
   font-size: 16px; /* 防止 iOS 自動縮放 */
@@ -4043,32 +3808,32 @@ select.input-field:hover {
 }
 
 /* 列表項目觸控優化 */
-.notes-list-item {
+.notes-list-item{
   min-height: 60px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 /* 按鈕點擊反饋 */
-.note-btn:active {
+.note-btn:active{
   transform: scale(0.97) !important;
   opacity: 0.9;
 }
 
 /* 筆記標記圖標 - 確保在 PWA 中可見 */
-.note-marker {
+.note-marker{
   /* 添加背景以提高可見度 */
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 /* 空狀態優化 */
-.notes-list-empty {
+.notes-list-empty{
   padding: 60px 30px;
   text-align: center;
   color: #9ca3af;
 }
 
-.notes-list-empty svg {
+.notes-list-empty svg{
   width: 48px;
   height: 48px;
   margin-bottom: 16px;
@@ -4077,10 +3842,7 @@ select.input-field:hover {
 
 /* 動畫效果 - 減少 PWA 中的動畫卡頓 */
 @media (prefers-reduced-motion: reduce) {
-  .note-dialog,
-  .note-toast,
-  .note-marker,
-  .notes-control-btn {
+  .note-dialog,.note-toast,.note-marker,.notes-control-btn{
     animation: none !important;
     transition: none !important;
   }
@@ -4094,7 +3856,7 @@ select.input-field:hover {
    v0.6.0：選取藥丸改為單一 ::before 元素，在兩個位置間以帶 overshoot 的
    --ease-liquid 曲線滑動＝液滴流過再回彈的手感。
    :has() 依哪顆按鈕帶 .active 決定藥丸落點，切換邏輯（map_init.js）不需改動。 */
-.layer-toggle-group {
+.layer-toggle-group{
   position: relative;
   display: flex;
   gap: 2px;
@@ -4105,7 +3867,7 @@ select.input-field:hover {
   isolation: isolate;
 }
 
-.layer-toggle-group::before {
+.layer-toggle-group::before{
   content: '';
   position: absolute;
   z-index: 0;
@@ -4121,11 +3883,11 @@ select.input-field:hover {
 }
 
 /* 藥丸落在「空域」那半邊；--ease-liquid 的 overshoot 讓它抵達時輕微回彈＝液滴手感 */
-.layer-toggle-group:has(.layer-toggle-btn[data-layer="air"].active)::before {
+.layer-toggle-group:has(.layer-toggle-btn[data-layer="air"].active)::before{
   transform: translateX(calc(100% + 2px));
 }
 
-.layer-toggle-btn {
+.layer-toggle-btn{
   position: relative;
   z-index: 1;
   flex: 1;
@@ -4141,33 +3903,33 @@ select.input-field:hover {
   box-shadow: none;
 }
 
-.layer-toggle-btn:active {
+.layer-toggle-btn:active{
   transform: scale(0.97);
 }
 
-.layer-toggle-btn.active {
+.layer-toggle-btn.active{
   color: var(--color-label);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer-toggle-group::before { transition: none; }
+  .layer-toggle-group::before{ transition: none; }
 }
 
 /* 手機版優化 */
 @media (max-width: 768px) {
-  .layer-toggle-btn {
+  .layer-toggle-btn{
     padding: 8px 6px;
     font-size: 11px;
   }
 }
 
 /* 移除 Leaflet 形狀點擊時的瀏覽器預設 focus 邊框 */
-.leaflet-interactive:focus {
+.leaflet-interactive:focus{
   outline: none;
 }
 
 /* 形狀 hover tooltip */
-.shape-hover-tooltip {
+.shape-hover-tooltip{
   background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(239, 68, 68, 0.6);
   border-radius: var(--radius-sm);
@@ -4178,7 +3940,7 @@ select.input-field:hover {
   box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   pointer-events: none;
 }
-.shape-hover-tooltip::before {
+.shape-hover-tooltip::before{
   border-top-color: rgba(239, 68, 68, 0.6) !important;
 }
 
@@ -4191,69 +3953,50 @@ select.input-field:hover {
    （桌面與手機共用同一批 class，故此處集中覆蓋一次即可）
    ======================================== */
 @media (prefers-color-scheme: dark) {
-  .control-title {
+  .control-title{
     color: var(--color-label);
   }
 
-  .input-label {
+  .input-label{
     color: var(--color-label-secondary);
   }
 
-  .input-field,
-  .note-input,
-  input.input-field,
-  select.input-field {
+  .input-field,.note-input,input.input-field,select.input-field{
     background: var(--color-surface-solid);
     border-color: #454955;
     color: var(--color-label);
   }
 
-  select.input-field {
+  select.input-field{
     background: var(--color-surface-solid);
   }
 
-  .input-field::placeholder {
+  .input-field::placeholder{
     color: #6b7280;
   }
 
-  .search-result-item:hover,
-  .search-result-item.selected {
+  .search-result-item:hover,.search-result-item.selected{
     background: var(--color-fill-tertiary);
   }
 
-  .search-result-item.selected {
+  .search-result-item.selected{
     background: rgba(59, 130, 246, 0.15);
     border-left-color: var(--color-accent);
   }
 
-  .search-result-item.nominatim-result {
-    background: rgba(251, 191, 36, 0.1);
-    border-left-color: #fbbf24;
-  }
-
-  .search-result-item.nominatim-result:hover,
-  .search-result-item.nominatim-result.selected {
-    background: rgba(251, 191, 36, 0.18);
-  }
-
-  .search-result-name {
+  .search-result-name{
     color: var(--color-label);
   }
 
-  .search-result-layer {
+  .search-result-layer{
     color: var(--color-label-secondary);
   }
 
-  .search-result-coords {
-    color: #6b7280;
-  }
-
-  .search-highlight {
+  .search-highlight{
     background: rgba(251, 191, 36, 0.35);
     color: var(--color-label);
   }
 }
-
 
 /* ==========================================================
    Shape popup（禁航／管制區）— iOS 群組式清單版面
@@ -4266,7 +4009,7 @@ select.input-field:hover {
    ========================================================== */
 
 /* ---- popup 外框：寬度由 JS 依視窗計算，這裡負責高度與捲動 ---- */
-.shape-popup .leaflet-popup-content {
+.shape-popup .leaflet-popup-content{
     /* 右側留出捲軸寬度 + 間距，文字不會黏在捲軸上；scrollbar-gutter 讓有無捲軸時寬度一致 */
     margin: 16px 8px 16px 18px;
     padding-right: 10px;
@@ -4279,47 +4022,42 @@ select.input-field:hover {
 
 /* Apple 風格細捲軸：透明軌道 + 圓角滑塊（不可使用 scrollbar-width/-color，
    Chrome 一旦看到標準屬性就會停用 ::-webkit-scrollbar 自訂樣式而退回原生外觀） */
-.shape-popup .leaflet-popup-content::-webkit-scrollbar,
-.custom-popup .leaflet-popup-content::-webkit-scrollbar {
+.shape-popup .leaflet-popup-content::-webkit-scrollbar,.custom-popup .leaflet-popup-content::-webkit-scrollbar{
     width: 6px;
 }
 
-.shape-popup .leaflet-popup-content::-webkit-scrollbar-track,
-.custom-popup .leaflet-popup-content::-webkit-scrollbar-track {
+.shape-popup .leaflet-popup-content::-webkit-scrollbar-track,.custom-popup .leaflet-popup-content::-webkit-scrollbar-track{
     background: transparent;
 }
 
-.shape-popup .leaflet-popup-content::-webkit-scrollbar-thumb,
-.custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb {
+.shape-popup .leaflet-popup-content::-webkit-scrollbar-thumb,.custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb{
     background: var(--color-scroll-thumb);
     border-radius: var(--radius-full);
 }
 
-.shape-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover,
-.custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover {
+.shape-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover,.custom-popup .leaflet-popup-content::-webkit-scrollbar-thumb:hover{
     background: var(--color-scroll-thumb-hover);
 }
 
-.shape-popup .leaflet-popup-content::-webkit-scrollbar-button,
-.custom-popup .leaflet-popup-content::-webkit-scrollbar-button {
+.shape-popup .leaflet-popup-content::-webkit-scrollbar-button,.custom-popup .leaflet-popup-content::-webkit-scrollbar-button{
     display: none;
     height: 0;
     width: 0;
 }
 
-.custom-popup .leaflet-popup-content {
+.custom-popup .leaflet-popup-content{
     padding-right: 10px;
     scrollbar-gutter: stable;
 }
 
 /* ---- 標題區：類型 → 標題 → 副標，三層字級遞減，不用分隔線 ---- */
-.shape-popup .shape-popup-header {
+.shape-popup .shape-popup-header{
     margin: 0 0 14px;
     padding: 0;
     border-bottom: 0;
 }
 
-.shape-popup .shape-popup-kicker {
+.shape-popup .shape-popup-kicker{
     margin: 0 0 3px;
     color: var(--color-label-secondary);
     font-size: 11px;
@@ -4328,7 +4066,7 @@ select.input-field:hover {
     text-transform: none;
 }
 
-.shape-popup .popup-title {
+.shape-popup .popup-title{
     margin: 0;
     font-size: clamp(16px, 4vw, 18px);
     font-weight: 700;
@@ -4338,7 +4076,7 @@ select.input-field:hover {
     overflow-wrap: anywhere;
 }
 
-.shape-popup .shape-popup-subtitle {
+.shape-popup .shape-popup-subtitle{
     margin: 4px 0 0;
     font-size: 13px;
     font-weight: 400;
@@ -4348,19 +4086,18 @@ select.input-field:hover {
 }
 
 /* ---- 區塊與區塊標題 ---- */
-.shape-section {
+.shape-section{
     margin: 0 0 10px;
 }
 
 /* ---- 群組式清單卡片 ---- */
-.shape-list {
+.shape-list{
     border-radius: var(--radius-md);
     background: var(--color-fill-tertiary);
     overflow: hidden;
 }
 
-.shape-row,
-.shape-disclosure-summary {
+.shape-row,.shape-disclosure-summary{
     position: relative;
     display: flex;
     align-items: center;
@@ -4371,7 +4108,7 @@ select.input-field:hover {
 }
 
 /* 髮絲線由標籤起始處內縮，是 iOS 清單的辨識特徵 */
-.shape-list > * + *::before {
+.shape-list > * + *::before{
     content: '';
     position: absolute;
     top: 0;
@@ -4381,7 +4118,7 @@ select.input-field:hover {
     background: var(--color-separator);
 }
 
-.shape-row-label {
+.shape-row-label{
     flex: 0 1 auto;
     overflow-wrap: anywhere;
     color: var(--color-label-secondary);
@@ -4390,7 +4127,7 @@ select.input-field:hover {
     line-height: 1.4;
 }
 
-.shape-row-value {
+.shape-row-value{
     min-width: 0;
     color: var(--color-label);
     font-size: 13px;
@@ -4402,22 +4139,22 @@ select.input-field:hover {
 }
 
 /* ---- 可展開列（AI 研判／顏色）---- */
-.shape-disclosure {
+.shape-disclosure{
     position: relative;
 }
 
-.shape-disclosure-summary {
+.shape-disclosure-summary{
     cursor: pointer;
     user-select: none;
     list-style: none;
 }
 
-.shape-disclosure-summary::-webkit-details-marker {
+.shape-disclosure-summary::-webkit-details-marker{
     display: none;
 }
 
 /* iOS 樣式的 chevron：收合時指右，展開時指下 */
-.shape-disclosure-summary::after {
+.shape-disclosure-summary::after{
     content: '';
     flex: 0 0 auto;
     width: 6px;
@@ -4429,15 +4166,15 @@ select.input-field:hover {
     transition: transform 0.2s var(--ease-standard);
 }
 
-.shape-disclosure[open] > .shape-disclosure-summary::after {
+.shape-disclosure[open] > .shape-disclosure-summary::after{
     transform: rotate(45deg);
 }
 
-.shape-disclosure-summary:hover {
+.shape-disclosure-summary:hover{
     background: var(--color-fill-secondary);
 }
 
-.shape-disclosure-body {
+.shape-disclosure-body{
     padding: 2px 12px 10px;
     font-size: 13px;
     line-height: 1.65;
@@ -4447,7 +4184,7 @@ select.input-field:hover {
 }
 
 /* ---- 公告內容：長文用同樣的卡片底，維持群組節奏 ---- */
-.shape-note {
+.shape-note{
     padding: 10px 12px;
     border-radius: var(--radius-md);
     background: var(--color-fill-tertiary);
@@ -4462,7 +4199,7 @@ select.input-field:hover {
 }
 
 /* ---- 動作按鈕：iOS 風格填色按鈕，強調色只用在文字 ---- */
-.shape-popup .popup-actions {
+.shape-popup .popup-actions{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
     gap: 8px;
@@ -4471,7 +4208,7 @@ select.input-field:hover {
     border-top: 0;
 }
 
-.shape-popup .popup-actions .link-btn {
+.shape-popup .popup-actions .link-btn{
     margin: 0;
     padding: 9px 10px;
     border: 0;
@@ -4487,25 +4224,25 @@ select.input-field:hover {
     transition: background 0.2s ease;
 }
 
-.shape-popup .popup-actions .link-btn:hover {
+.shape-popup .popup-actions .link-btn:hover{
     background: var(--color-fill-secondary);
     transform: none;
     box-shadow: none;
     border: 0;
 }
 
-.shape-popup .popup-actions .link-btn:active {
+.shape-popup .popup-actions .link-btn:active{
     opacity: 0.6;
 }
 
 /* ---- 顏色選擇器（作為清單中的一列展開）---- */
-.shape-color-current {
+.shape-color-current{
     display: inline-flex;
     align-items: center;
     gap: 7px;
 }
 
-.shape-color-dot {
+.shape-color-dot{
     display: inline-block;
     width: 12px;
     height: 12px;
@@ -4515,7 +4252,7 @@ select.input-field:hover {
     box-shadow: 0 0 0 1px var(--color-separator);
 }
 
-.shape-color-hex {
+.shape-color-hex{
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
     font-weight: 600;
@@ -4523,15 +4260,14 @@ select.input-field:hover {
     color: var(--color-label);
 }
 
-.shape-color-swatches {
+.shape-color-swatches{
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 10px;
 }
 
-.shape-color-swatch,
-.shape-color-custom {
+.shape-color-swatch,.shape-color-custom{
     box-sizing: border-box;
     width: 28px;
     height: 28px;
@@ -4544,33 +4280,29 @@ select.input-field:hover {
     transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease;
 }
 
-.shape-color-swatch {
+.shape-color-swatch{
     background: var(--swatch-color, #ef4444);
 }
 
-.shape-color-swatch:hover,
-.shape-color-custom:hover {
+.shape-color-swatch:hover,.shape-color-custom:hover{
     transform: scale(1.1);
 }
 
-.shape-color-swatch:active,
-.shape-color-custom:active {
+.shape-color-swatch:active,.shape-color-custom:active{
     transform: scale(0.94);
 }
 
 /* 選中：外圈留白 + 強調色細環，比整顆放大更安靜 */
-.shape-color-swatch.is-active,
-.shape-color-custom.is-active {
+.shape-color-swatch.is-active,.shape-color-custom.is-active{
     box-shadow: 0 0 0 2px var(--color-fill-tertiary), 0 0 0 4px var(--color-accent);
 }
 
-.shape-color-swatch:focus-visible,
-.shape-color-custom:focus-within {
+.shape-color-swatch:focus-visible,.shape-color-custom:focus-within{
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
 
-.shape-color-custom {
+.shape-color-custom{
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -4583,7 +4315,7 @@ select.input-field:hover {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-.shape-color-input {
+.shape-color-input{
     position: absolute;
     inset: 0;
     width: 100%;
@@ -4594,13 +4326,13 @@ select.input-field:hover {
     cursor: pointer;
 }
 
-.shape-color-footer {
+.shape-color-footer{
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-.shape-color-action {
+.shape-color-action{
     flex: 1 1 96px;
     min-width: 0;
     padding: 7px 10px;
@@ -4614,45 +4346,40 @@ select.input-field:hover {
     transition: background 0.2s ease;
 }
 
-.shape-color-action:hover {
+.shape-color-action:hover{
     background: var(--color-fill-primary);
 }
 
-.shape-color-action:active {
+.shape-color-action:active{
     opacity: 0.6;
 }
 
 /* ---- 手機／小螢幕 ---- */
 @media (max-width: 768px) {
-    .shape-popup .leaflet-popup-content {
+    .shape-popup .leaflet-popup-content{
         margin: 16px 6px 16px 16px !important;
         max-height: calc(100vh - 200px) !important;
         max-height: min(58dvh, calc(100dvh - 200px)) !important;
     }
 
-    .shape-color-swatch,
-    .shape-color-custom {
+    .shape-color-swatch,.shape-color-custom{
         width: 32px;
         height: 32px;
     }
 
-    .shape-row,
-    .shape-disclosure-summary {
+    .shape-row,.shape-disclosure-summary{
         min-height: 38px;
     }
 }
 
 @media (max-width: 380px) {
-    .shape-popup .popup-actions {
+    .shape-popup .popup-actions{
         grid-template-columns: 1fr;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .shape-color-swatch,
-    .shape-color-custom,
-    .shape-color-action,
-    .shape-disclosure-summary::after {
+    .shape-color-swatch,.shape-color-custom,.shape-color-action,.shape-disclosure-summary::after{
         transition: none;
     }
 }
@@ -4668,7 +4395,7 @@ select.input-field:hover {
    取代散落各處的環形 spinner。三顆同色圓點靠得夠近，脈動時被
    #liquid-goo 濾鏡短暫黏合＝「液態思考」指示器。color 用 currentColor，
    自動吃深/淺色。 */
-.thinking-orbs {
+.thinking-orbs{
   display: inline-block;
   flex-shrink: 0;
   width: 2.75em;
@@ -4681,14 +4408,14 @@ select.input-field:hover {
 /* v0.6.4：由 HTML <i> + CSS filter:url() 改為 SVG 圓點 + SVG filter 屬性。
    Libraries.dev liquid-gooey 指出 WebKit 對「HTML 元素套 CSS url() 濾鏡」渲染錯誤，
    濾鏡只套在 SVG 內容上才能跨瀏覽器一致（Safari 包含在內） */
-.thinking-orbs circle {
+.thinking-orbs circle{
   transform-box: fill-box;
   transform-origin: center;
   animation: thinkingOrb 1.1s var(--ease-standard) infinite;
 }
 
-.thinking-orbs circle:nth-child(2) { animation-delay: 0.14s; }
-.thinking-orbs circle:nth-child(3) { animation-delay: 0.28s; }
+.thinking-orbs circle:nth-child(2){ animation-delay: 0.14s; }
+.thinking-orbs circle:nth-child(3){ animation-delay: 0.28s; }
 
 @keyframes thinkingOrb {
   0%, 80%, 100% { opacity: 0.25; transform: scale(0.62); }
@@ -4704,12 +4431,12 @@ select.input-field:hover {
   initial-value: 0deg;
 }
 
-.border-beam {
+.border-beam{
   position: relative;
   isolation: isolate;
 }
 
-.border-beam::after {
+.border-beam::after{
   content: '';
   position: absolute;
   inset: 0;
@@ -4741,24 +4468,24 @@ select.input-field:hover {
    一次涵蓋：動態島展開、骨架屏、跑馬燈、光束、三點脈動、gooey 位移。
    （已確認全專案無 transitionend 依賴，可安全全域套用。） */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,*::before,*::after{
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .border-beam::after { animation: none; opacity: 0; }
-  .thinking-orbs circle { animation: none; opacity: 0.55; }
+  .border-beam::after{ animation: none; opacity: 0; }
+  .thinking-orbs circle{ animation: none; opacity: 0.55; }
 }
 
 /* 動態島結果清單：一致的觸控操作與可讀字級。 */
-.search-home-hint {
+.search-home-hint{
   padding: 12px 16px;
   font-size: 13px;
   line-height: 1.6;
   color: #cbd5e1;
 }
-.search-result-item {
+.search-result-item{
   display: block;
   width: 100%;
   min-height: 56px;
@@ -4772,43 +4499,43 @@ select.input-field:hover {
   white-space: normal;
   touch-action: manipulation;
 }
-.search-result-name { overflow-wrap: anywhere; }
-.search-result-layer { line-height: 1.5; }
-.search-result-item:focus-visible {
+.search-result-name{ overflow-wrap: anywhere; }
+.search-result-layer{ line-height: 1.5; }
+.search-result-item:focus-visible{
   outline: 2px solid #93c5fd;
   outline-offset: -3px;
   background: rgba(255, 255, 255, 0.1);
 }
-.search-result-item:active { background: rgba(255, 255, 255, 0.16); }
-.search-results { overscroll-behavior: contain; }
+.search-result-item:active{ background: rgba(255, 255, 255, 0.16); }
+.search-results{ overscroll-behavior: contain; }
 @media (max-width: 768px) {
-  .search-island-input-row { gap: 2px; padding: 6px 8px; }
-  .search-island-input-row > .bi-search { display: none; }
-  .search-result-item { padding: 12px 14px; }
-  .search-result-name { font-size: 15px; line-height: 1.5; }
-  .search-result-layer { font-size: 12px; }
-  .search-results.show {
+  .search-island-input-row{ gap: 2px; padding: 6px 8px; }
+  .search-island-input-row > .bi-search{ display: none; }
+  .search-result-item{ padding: 12px 14px; }
+  .search-result-name{ font-size: 15px; line-height: 1.5; }
+  .search-result-layer{ font-size: 12px; }
+  .search-results.show{
     max-height: max(0px, min(60dvh, calc(var(--vv-height, 100dvh) - 92px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .search-results { scroll-behavior: auto; transition: none; }
+  .search-results{ scroll-behavior: auto; transition: none; }
 }
 /* A single search field; results update while typing. */
-.search-island-input-row { gap: 6px; }
-.search-island-field { display: flex; align-items: center; flex: 1; min-width: 0; gap: 6px; padding: 0 10px; min-height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.09); }
-.search-island-field > svg { flex-shrink: 0; }
-.search-wiki-disambig-item { touch-action: manipulation; }
+.search-island-input-row{ gap: 6px; }
+.search-island-field{ display: flex; align-items: center; flex: 1; min-width: 0; gap: 6px; padding: 0 10px; min-height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.09); }
+.search-island-field > svg{ flex-shrink: 0; }
+.search-wiki-disambig-item{ touch-action: manipulation; }
 
-.search-home-hint p { margin: 0 0 10px; }
-.search-home-hint p:last-child { margin-bottom: 0; }
-.search-home-hint strong { color: #f1f5f9; font-weight: 600; }
+.search-home-hint p{ margin: 0 0 10px; }
+.search-home-hint p:last-child{ margin-bottom: 0; }
+.search-home-hint strong{ color: #f1f5f9; font-weight: 600; }
 
 /* 首頁提示的可點例子：島是恆定深色，chip 也跟著用淺色文字＋半透明底，
    不隨淺／深色模式切換 */
-.search-hint-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.search-hint-chips:last-child { margin-bottom: 0; }
-.search-hint-chip {
+.search-hint-chips{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.search-hint-chips:last-child{ margin-bottom: 0; }
+.search-hint-chip{
   min-height: 34px;
   padding: 6px 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -4820,20 +4547,19 @@ select.input-field:hover {
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-decelerate);
 }
-.search-hint-chip:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
-.search-hint-chip:active { transform: scale(0.97); }
+.search-hint-chip:hover{ background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); }
+.search-hint-chip:active{ transform: scale(0.97); }
 
 @media (max-width: 768px) {
   /* 觸控目標放大到 44px，與搜尋結果列一致 */
-  .search-hint-chip { min-height: 44px; padding: 10px 14px; font-size: 14px; }
+  .search-hint-chip{ min-height: 44px; padding: 10px 14px; font-size: 14px; }
 }
 
-.search-result-group { padding: 12px 14px 4px; color: #cbd5e1; font-size: 12px; font-weight: 600; }
+.search-result-group{ padding: 12px 14px 4px; color: #cbd5e1; font-size: 12px; font-weight: 600; }
 
 /* Leaflet 會在 .leaflet-popup-content 上寫死 inline width，這裡用 max-width 收尾：
    即使寬度是在別的視窗尺寸下算出來的，內容也不會超出畫面（手機旋轉、視窗縮放） */
-.leaflet-popup-content-wrapper,
-.leaflet-popup-content {
+.leaflet-popup-content-wrapper,.leaflet-popup-content{
     max-width: calc(100vw - 24px);
     box-sizing: border-box;
 }
@@ -4842,7 +4568,7 @@ select.input-field:hover {
    Popup 衛星縮圖（markers_render.js buildSatelliteThumb）
    桌面版與內容並排、手機版改放在上方（RWD）
    ========================================================== */
-.popup-split {
+.popup-split{
     display: flex;
     gap: 14px;
     /* stretch：右欄內容多的時候，左邊的衛星縮圖跟著長高（圖磚以中心定位，
@@ -4850,24 +4576,24 @@ select.input-field:hover {
     align-items: stretch;
 }
 
-.popup-split-main {
+.popup-split-main{
     flex: 1 1 auto;
     min-width: 0;
 }
 
-.popup-satview {
+.popup-satview{
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.popup-split > .popup-satview {
+.popup-split > .popup-satview{
     align-self: stretch;
 }
 
 /* 圖磚以絕對定位拼起來，再由外框裁出以目標點為中心的視窗 */
-.popup-satview-frame {
+.popup-satview-frame{
     position: relative;
     width: 240px;
     /* 基準 180px，右欄內容多時最多長到 420px */
@@ -4880,14 +4606,14 @@ select.input-field:hover {
     background: var(--color-fill-secondary);
 }
 
-.popup-satview-frame img {
+.popup-satview-frame img{
     position: absolute;
     width: 256px;
     height: 256px;
     max-width: none;
 }
 
-.popup-satview-zoom {
+.popup-satview-zoom{
     min-height: 34px;
     padding: 6px 10px;
     border: 1px solid var(--color-separator);
@@ -4899,33 +4625,32 @@ select.input-field:hover {
     cursor: pointer;
 }
 
-.popup-satview-zoom:hover {
+.popup-satview-zoom:hover{
     background: var(--color-fill-secondary);
 }
 
-.popup-satview-caption {
+.popup-satview-caption{
     font-size: 10px;
     color: var(--color-label-secondary);
 }
 
 @media (max-width: 768px) {
-    .popup-split {
+    .popup-split{
         flex-direction: column;
         gap: 10px;
     }
 
-    .popup-satview,
-    .popup-satview-frame {
+    .popup-satview,.popup-satview-frame{
         width: 100% !important;
     }
 
     /* 手機是直向堆疊，縮圖再長高只會把說明文字一路推到畫面外，
        所以這裡固定矮版本，不跟著右欄內容長 */
-    .popup-satview-frame {
+    .popup-satview-frame{
         flex: 0 0 auto;
         height: 150px;
         min-height: 0;
         max-height: 150px;
     }
-    .popup-satview-zoom { min-height: 44px; font-size: 13px; }
+    .popup-satview-zoom{ min-height: 44px; font-size: 13px; }
 }

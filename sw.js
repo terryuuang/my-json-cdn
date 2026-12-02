@@ -1,5 +1,5 @@
 /** App shell updates are atomic; live APIs and map tiles are never archived. */
-const APP_VERSION = '0.7.8';
+const APP_VERSION = '0.8.0';
 // 退場中的舊網域：不預載、不攔截、主動註銷，讓訪客拿到帶有導向邏輯的最新頁面。
 const LEGACY_HOST = 'rnap.riotoolkit.cc';
 const IS_LEGACY_HOST = self.location.hostname === LEGACY_HOST;
@@ -19,7 +19,6 @@ const CORE_ASSETS = [
   '/static/js/panel_ui.js',
   '/static/js/map_context_menu.js',
   '/static/js/mnd_overlay.js',
-  '/static/js/mnd_areas.js',
   '/static/js/location_search.js',
   '/static/js/osint_data.js',
   '/static/css/osint_data.css',
@@ -40,8 +39,6 @@ const CORE_ASSETS = [
   '/static/js/pwa.js',
   '/static/js/island_activity.js',
   '/static/js/osint_weather.js',
-  '/static/assets/APEINTEL ATLAS_192x192.png',
-  '/static/assets/APEINTEL ATLAS_512x512.png',
   '/static/css/pwa.css',
   '/static/assets/app-maskable-512.png',
   '/static/assets/atlas-companion.webp',

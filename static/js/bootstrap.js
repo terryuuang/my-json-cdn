@@ -32,7 +32,7 @@ try {
     const urlCoords = parseUrlCoordinates();
     const urlParams = window.UrlParams.read();
     
-    const radius = parseFloat(urlParams.get('radius')) || (urlCoords ? 50 : 100);
+    const radius = parseFloat(urlParams.get('radius')) || defaultRadiusKm(!!urlCoords);
     const selectedLayer = urlParams.get('layer') || '';
     
     if (urlCoords) {
@@ -58,6 +58,13 @@ try {
     
     allFeatures = geojsonData.features;
     layerIndex = buildLayerIndex(allFeatures);
+    // 搜尋索引：一次正規化（含繁簡轉換），之後每次按鍵只做純字串掃描。
+    // 空閒時建立；使用者在建立完成前開始打字會走原本的逐筆比對路徑，結果不變
+    if (window.searchUtils) {
+      const buildIndex = () => window.searchUtils.prepareSearchIndex(allFeatures);
+      if ('requestIdleCallback' in window) requestIdleCallback(buildIndex, { timeout: 2000 });
+      else setTimeout(buildIndex, 300);
+    }
 
     const hasAisSnapshot = window.AISSnapshot && typeof window.AISSnapshot.hasAisHash === 'function'
       ? window.AISSnapshot.hasAisHash()
@@ -104,7 +111,6 @@ try {
       }
       if (typeof initOsintToolbar === 'function') initOsintToolbar(map);
       if (window.MapContextMenu) window.MapContextMenu.init(map);
-      if (window.MndAreas) window.MndAreas.init(map);
       if (window.OsintWeather) window.OsintWeather.init();
     });
     

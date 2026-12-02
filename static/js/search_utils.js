@@ -1,10 +1,17 @@
 // 搜尋工具：OpenCC.js 繁簡轉換 + Nominatim API + 模糊搜尋
 (function() {
   // ==========================================================
-  // OpenCC.js 繁簡轉換（使用 CDN 版本）
+  // OpenCC.js 繁簡轉換（CDN 延後載入）
+  //
+  // full.js 約 350KB，是整站最大的單一外部腳本，但它只在搜尋／維基百科
+  // 查詢時才被用到。延後載入讓它退出開站關鍵路徑（Service Worker 仍預快取，
+  // 離線可用）；載入完成前所有轉換一律退回原文，與 OpenCC 載入失敗時的
+  // 既有降級行為完全相同，之後的轉換自動生效。
   // ==========================================================
+  const OPENCC_CDN = 'https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js';
   let t2sConverter = null;
   let s2tConverter = null;
+  let openccPromise = null;
 
   // 初始化 OpenCC 轉換器
   function initOpenCC() {
@@ -25,6 +32,22 @@
     }
   }
 
+  // 第一次需要繁簡轉換時才下載 OpenCC；載入完成後重建尚未轉換過的搜尋索引
+  function ensureOpenCC() {
+    if (t2sConverter) return Promise.resolve(true);
+    if (!openccPromise) {
+      openccPromise = new Promise(resolve => {
+        const script = document.createElement('script');
+        script.src = OPENCC_CDN;
+        script.onload = () => resolve(initOpenCC());
+        script.onerror = () => resolve(false);
+        document.head.appendChild(script);
+      });
+      openccPromise.then(ready => { if (ready) rebuildSearchIndex(); });
+    }
+    return openccPromise;
+  }
+
   // 繁轉簡函數
   function traditional2Simplified(text) {
     if (!text) return '';
@@ -36,6 +59,8 @@
       } catch (error) {
         console.error('[Search] OpenCC 轉換錯誤:', error);
       }
+    } else {
+      ensureOpenCC();
     }
 
     // Fallback: 返回原文（大部分簡體字已經是簡體了）
@@ -52,6 +77,8 @@
       } catch (error) {
         console.error('[Search] OpenCC 轉換錯誤:', error);
       }
+    } else {
+      ensureOpenCC();
     }
 
     return text;
@@ -193,15 +220,73 @@
 
   // ==========================================================
   // 模糊搜尋（本地 GeoJSON）
+  //
+  // 每次敲鍵盤都做上萬次 OpenCC 轉換是搜尋輸入卡頓的根源（v0.8.0 前每次
+  // 按鍵 6,678 個點位 × 每個欄位都轉換一次，實測 ~11ms/按鍵）。改为：
+  //   1. 資料載入後建立一次索引——每個欄位只做一次「小寫＋繁轉簡」正規化
+  //      （全量 ~53ms，在載入尾端的 requestIdleCallback 做）；
+  //   2. 每次按鍵只正規化「查詢字串」一次，之後是純 includes() 掃描；
+  //   3. OpenCC 延後載入完成時自動重建索引，語意（繁簡通配）完全不變。
   // ==========================================================
+
+  const SEARCH_INDEX_FIELDS = ['名稱', 'name', '說明', 'layer'];
+
+  // 正規化：小寫 → 繁轉簡。順序與舊版 fuzzyMatch 逐字一致，維持比對行為
+  function normalizeForSearch(text) {
+    return traditional2Simplified(String(text).toLowerCase());
+  }
+
+  let searchIndex = null;   // { source, entries, converted }
+  let indexWanted = null;   // 尚未建立（等 OpenCC）時記下要索引的陣列
+
+  // entries: [{ feature, coords, displayName, layer, fields: {field: 正規化字串}, all }]
+  function buildSearchIndex(features) {
+    const converted = t2sConverter !== null;
+    const entries = [];
+    for (const feature of features) {
+      if (!feature.properties || feature.geometry?.type !== 'Point') continue;
+      if (!feature.geometry.coordinates?.slice(0, 2).every(Number.isFinite)) continue;
+      const fields = Object.create(null);
+      let all = '';
+      for (const field of SEARCH_INDEX_FIELDS) {
+        const value = feature.properties[field];
+        if (!value) continue;
+        const normalized = normalizeForSearch(value);
+        fields[field] = normalized;
+        all += normalized + '\u0000';
+      }
+      entries.push({
+        feature,
+        coords: feature.geometry.coordinates,
+        displayName: feature.properties['名稱'] || feature.properties.name || '未命名',
+        layer: feature.properties.layer || '未分類',
+        fields,
+        all
+      });
+    }
+    return { source: features, entries, converted };
+  }
+
+  // 資料載入後呼叫；OpenCC 尚未載入時先以原文建索引，載入完成後自動重建
+  function prepareSearchIndex(features) {
+    searchIndex = buildSearchIndex(features);
+    indexWanted = features;
+    if (!searchIndex.converted) ensureOpenCC();
+  }
+
+  function rebuildSearchIndex() {
+    if (indexWanted && searchIndex && !searchIndex.converted) {
+      searchIndex = buildSearchIndex(indexWanted);
+    }
+  }
 
   // 模糊搜尋：檢查是否包含（忽略大小寫、繁簡通配）
   function fuzzyMatch(text, query) {
     if (!text || !query) return false;
 
     // 將文本和查詢都轉成簡體小寫
-    const normalizedText = traditional2Simplified(text.toString().toLowerCase());
-    const normalizedQuery = traditional2Simplified(query.toString().toLowerCase());
+    const normalizedText = normalizeForSearch(text);
+    const normalizedQuery = normalizeForSearch(query);
 
     return normalizedText.includes(normalizedQuery);
   }
@@ -219,30 +304,41 @@
     }
 
     const trimmedQuery = query.trim();
+    const normalizedQuery = normalizeForSearch(trimmedQuery);
+    const indexed = searchIndex && searchIndex.source === features &&
+      searchFields.every(field => SEARCH_INDEX_FIELDS.includes(field));
     const results = [];
 
-    for (let feature of features) {
-      if (!feature.properties || feature.geometry?.type !== 'Point') continue;
-      if (!feature.geometry.coordinates?.slice(0, 2).every(Number.isFinite)) continue;
+    const candidates = indexed ? searchIndex.entries : null;
+    const count = candidates ? candidates.length : features.length;
+
+    for (let i = 0; i < count; i++) {
+      const entry = candidates ? candidates[i] : null;
+      const feature = entry ? entry.feature : features[i];
+
+      if (!entry) {
+        // 無索引退回路徑：維持逐一正規化（例如呼叫端傳入自訂欄位）
+        if (!feature.properties || feature.geometry?.type !== 'Point') continue;
+        if (!feature.geometry.coordinates?.slice(0, 2).every(Number.isFinite)) continue;
+      } else if (!entry.all.includes(normalizedQuery)) {
+        continue; // 快速排除：任何欄位都不可能命中
+      }
 
       let matched = false;
       let matchedField = '';
       let matchScore = 0;
 
       // 檢查各個字段
-      for (let field of searchFields) {
-        const fieldValue = feature.properties[field];
+      for (const field of searchFields) {
+        const fieldValue = entry ? entry.fields[field] : feature.properties[field];
         if (!fieldValue) continue;
+        const normalizedField = entry ? fieldValue : normalizeForSearch(fieldValue);
 
-        if (fuzzyMatch(fieldValue, trimmedQuery)) {
+        if (normalizedField.includes(normalizedQuery)) {
           matched = true;
           matchedField = field;
 
-          // 計算匹配分數（用於排序）
-          const normalizedField = traditional2Simplified(fieldValue.toString().toLowerCase());
-          const normalizedQuery = traditional2Simplified(trimmedQuery.toLowerCase());
-
-          // 精確匹配得高分
+          // 計算匹配分數（用於排序）：精確匹配得高分
           if (normalizedField === normalizedQuery) {
             matchScore = 100;
           } else if (normalizedField.startsWith(normalizedQuery)) {
@@ -256,7 +352,15 @@
       }
 
       if (matched) {
-        results.push({
+        results.push(entry ? {
+          feature: feature,
+          matchedField: matchedField,
+          matchScore: matchScore,
+          displayName: entry.displayName,
+          layer: entry.layer,
+          coordinates: entry.coords,
+          source: 'local'
+        } : {
           feature: feature,
           matchedField: matchedField,
           matchScore: matchScore,
@@ -342,12 +446,15 @@
   // ==========================================================
   // 初始化和導出
   // ==========================================================
-
-  // 頁面載入時初始化 OpenCC
+  // OpenCC 探測：腳本若在 HTML 內保留（例如離線測試），DOMContentLoaded 時
+  // 直接初始化；否則等第一次使用時由 ensureOpenCC() 延後載入
+  function tryInitOpenCC() {
+    if (typeof OpenCC !== 'undefined') initOpenCC();
+  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initOpenCC);
+    document.addEventListener('DOMContentLoaded', tryInitOpenCC);
   } else {
-    initOpenCC();
+    tryInitOpenCC();
   }
 
   // 導出到全局
@@ -359,6 +466,7 @@
     searchNominatim,
     searchCombined,
     highlightMatch,
+    prepareSearchIndex,
     // 提供 OpenCC 狀態檢查
     isOpenCCReady: () => t2sConverter !== null
   };

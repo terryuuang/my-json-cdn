@@ -1,0 +1,79 @@
+// 在 Node 的 vm 情境裡載入瀏覽器腳本：注入最小 window/document/L 假件。
+// 專案無建置工具，測試直接以原始腳本執行，測的就是上線上的那份碼。
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+
+const SRC = path.resolve(import.meta.dirname, '../../static/js');
+
+export function createContext({ search = '', hash = '', pathname = '/', innerWidth = 1280, innerHeight = 800, userAgent = 'node' } = {}) {
+  const location = { search, hash, pathname, origin: 'http://atlas.test', href: 'http://atlas.test' + pathname + search + hash };
+  const history = {
+    state: null,
+    pushState(stateObj, _title, url) { applyUrl(url); },
+    replaceState(stateObj, _title, url) { applyUrl(url); }
+  };
+  function applyUrl(url) {
+    if (!url) return;
+    const u = new URL(url, location.origin + location.pathname);
+    location.search = u.search;
+    location.hash = u.hash;
+    location.pathname = u.pathname;
+    location.href = u.href;
+  }
+  const fakeElement = () => ({ style: {}, setAttribute() {}, addEventListener() {}, appendChild() {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false } });
+  const window = {
+    location, history, innerWidth, innerHeight, userAgent,
+    addEventListener() {}, removeEventListener() {},
+    matchMedia: () => ({ matches: false }),
+    OSINT_PRESET_LOCATIONS: []
+  };
+  const document = {
+    readyState: 'complete',
+    addEventListener() {},
+    createElement: fakeElement,
+    getElementById: () => null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    head: { appendChild() {} },
+    body: { appendChild() {} }
+  };
+  // Leaflet 最小假件：只有模組載入期會用到的部分
+  const L = {
+    layerGroup: () => ({
+      _layers: [],
+      addLayer(l) { this._layers.push(l); },
+      clearLayers() { this._layers = []; },
+      getLayers() { return this._layers.slice(); },
+      addTo() { return this; }, removeLayer() { return this; }
+    }),
+    latLngBounds: () => ({ isValid: () => false, extend() { return this; } }),
+    divIcon: () => ({}),
+    DomEvent: { disableClickPropagation() {}, disableScrollPropagation() {} }
+  };
+  const sandbox = vm.createContext({
+    window, document, L, console,
+    URL, URLSearchParams, TextDecoder,
+    navigator: { userAgent, onLine: true },
+    setTimeout, clearTimeout, Promise, performance
+  });
+  return { sandbox, window, document };
+}
+
+export function load(ctx, file) {
+  const src = readFileSync(path.join(SRC, file), 'utf8');
+  vm.runInContext(src, ctx.sandbox, { filename: file });
+}
+
+// 依載入順序打包常用的整套模組（url_params → shape_utils → map_state → …）
+export function loadApp(env = {}) {
+  const ctx = createContext(env);
+  load(ctx, 'url_params.js');
+  load(ctx, 'shape_utils.js');
+  load(ctx, 'map_state.js');
+  load(ctx, 'geo_shapes.js');
+  load(ctx, 'search_utils.js');
+  load(ctx, 'markers_render.js');
+  load(ctx, 'submarine_cable.js');
+  return ctx;
+}

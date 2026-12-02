@@ -235,7 +235,12 @@ const SubmarineCable = (() => {
     await show({ focus: true });
   }
 
-  return { init, show, hide, applyUrlSelection, isVisible: () => _visible };
+  return { init, show, hide, applyUrlSelection, isVisible: () => _visible,
+    // 屬性測試用的窄縫（tests/property）：注入虛構電纜目錄後直接測比對邏輯
+    __test: { normalize, resolveTokens, seedCables(rows) {
+      _cables = new Map(rows.map(c => [c.id, { layers: [], ...c }]));
+      _loaded = true;
+    } } };
 })();
 
 window.SubmarineCable = SubmarineCable;

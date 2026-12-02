@@ -124,19 +124,6 @@ async function getAllNotes() {
   });
 }
 
-// 根據類型讀取筆記
-async function getNotesByType(type) {
-  return new Promise((resolve, reject) => {
-    const transaction = notesDB.transaction([STORE_NAME], 'readonly');
-    const store = transaction.objectStore(STORE_NAME);
-    const index = store.index('type');
-    const request = index.getAll(type);
-
-    request.onsuccess = () => resolve(request.result || []);
-    request.onerror = () => reject(request.error);
-  });
-}
-
 // 根據 featureId 讀取筆記
 async function getNoteByFeatureId(featureId) {
   return new Promise((resolve, reject) => {
@@ -425,13 +412,8 @@ function createNotePopupContent(note) {
   `;
 }
 
-// HTML 跳脫
-function escapeHtml(text) {
-  if (!text) return '';
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
+// escapeHtml 使用 map_state.js 的字串版（更快且連引號都跳過；本檔早期自帶的
+// DOM 版不跳脫引號，用在屬性值上有注入風險，v0.8.0 起統一刪除）
 
 function buildGeometryTypeLabel(type) {
   return {

@@ -141,6 +141,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.onload=null;this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
   <link rel="stylesheet" href="static/css/main.css">
+  <!-- 資料檔是開站最大的單一請求：提前到解析 HTML 時就開始下載，
+       不必等所有 defer 腳本解析完（DOMContentLoaded）才發起 -->
+  <link rel="preload" href="geojson/joseph_w.geojson" as="fetch" crossorigin>
   <link rel="stylesheet" href="static/css/pwa.css">
   <link rel="stylesheet" href="static/css/osint_data.css">
   <!-- Cloudflare Web Analytics（僅正式環境載入：beacon 的 token 綁定正式網域，
@@ -158,14 +161,23 @@
       document.head.appendChild(s);
     })();
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N28FEYH43D"></script>
+  <!-- Google tag (gtag.js)：統計不搶開站頻寬，主執行緒閒置（或數秒後）才下載 -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     
     gtag('config', 'G-N28FEYH43D');
+    (function () {
+      function load() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-N28FEYH43D';
+        document.head.appendChild(s);
+      }
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+      else window.addEventListener('load', function () { setTimeout(load, 2000); });
+    })();
   </script>
 </head>
 <body>
@@ -181,7 +193,6 @@
       <div class="app-sheet-content">
         <span class="app-eyebrow">APEINTEL ATLAS</span>
         <h1 id="app-title">把世界，帶在身邊。</h1>
-        <p class="app-intro">從主畫面一鍵開啟，讓每一次探索都更順手。</p>
         <div class="app-badges"><span id="app-mode"></span><span id="app-connection"></span></div>
         <button id="app-install" class="app-primary" type="button">加入主畫面</button>
         <p id="app-install-help" class="app-help" tabindex="-1"></p>
@@ -199,13 +210,13 @@
         </div>
         <section id="app-changelog" class="app-card" aria-labelledby="app-changelog-title">
           <h2 id="app-changelog-title">更新資訊</h2>
-          <p id="app-changelog-latest">v0.7.4：修正視窗縮小後 popup 破版；通報活動範圍改為預設關閉；衛星縮圖移除中心紅圈。</p>
+          <p id="app-changelog-latest">v0.8.0：搜尋改由預建索引服務，每次鍵入從約 11 毫秒降到 1 毫秒以內；開站 DOM 就緒時間縮短約 3 倍；移除「通報活動範圍」向量化圖層。</p>
           <details class="app-changelog-history">
             <summary>歷次更新</summary>
             <div id="app-changelog-body"></div>
           </details>
         </section>
-        <p id="app-version" class="app-version">版本 0.7.7</p>
+        <p id="app-version" class="app-version">版本 0.8.0</p>
         <div class="app-actions">
           <button id="app-share" type="button"><i class="bi bi-box-arrow-up" aria-hidden="true"></i> 分享目前地圖</button>
           <button id="app-check" type="button">檢查更新</button>
@@ -425,10 +436,6 @@
       <div class="settings-section-title">疊加範圍</div>
       <div class="settings-group">
         <div class="settings-row">
-          <span class="settings-row-label" id="mndAreasLabel">通報活動範圍</span>
-          <button type="button" class="ios-switch" id="mndAreasToggleBtn" role="switch" aria-checked="false" title="顯示國防部通報活動範圍"></button>
-        </div>
-        <div class="settings-row">
           <span class="settings-row-label">五大戰區</span>
           <button type="button" class="ios-switch" id="theaterToggleBtn" role="switch" aria-checked="false" title="顯示共軍戰區"></button>
         </div>
@@ -478,8 +485,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
   <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" defer></script>
-  <!-- OpenCC.js for Traditional/Simplified Chinese conversion -->
-  <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js" defer></script>
+  <!-- OpenCC.js（繁簡轉換）約 350KB，改由 search_utils.js 在第一次搜尋/百科查詢時延後載入 -->
   <!-- URL 參數讀寫（? 與 # 等價）。必須早於其他 app script：shape_color.js 在 top-level 就會讀取 -->
   <script src="static/js/url_params.js" defer></script>
   <script src="static/js/shape_utils.js" defer></script>
@@ -519,8 +525,6 @@
   <script src="static/js/map_context_menu.js" defer></script>
   <!-- 國防部每日示意圖地理疊加 -->
   <script src="static/js/mnd_overlay.js" defer></script>
-  <!-- 國防部通報活動範圍（向量，預設顯示） -->
-  <script src="static/js/mnd_areas.js" defer></script>
   <script src="static/js/osint_data.js" defer></script>
   <script src="static/js/location_search.js" defer></script>
   <script src="static/js/bootstrap.js" defer></script>

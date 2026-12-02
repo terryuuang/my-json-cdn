@@ -94,7 +94,6 @@ function hintChipsHtml(group) {
 function showSearchHome() {
   const results = document.getElementById('searchResults');
   results.innerHTML = `<div id="searchGuide" class="search-home-hint">
-    <p>直接輸入，結果會隨文字更新。點地圖空白處可收合。也可以直接點下面的例子試試看。</p>
     <p><strong>圖層</strong></p>
     <div class="search-hint-chips">${hintChipsHtml('layer')}</div>
     <p><strong>圖臺情報（OSINT）</strong></p>
@@ -130,8 +129,13 @@ async function activateSearchAction(result) {
   if (!control || !map) return;
   if (result.military) {
     const features = allFeatures.filter(feature => getFeatureLayerName(feature.properties || {}) === control.value);
-    const bounds = L.geoJSON(features).getBounds();
-    if (!bounds.isValid()) {
+    // 直接掃座標求外包框，不必讓 L.geoJSON 替每個點建立 layer 物件
+    let bounds = null;
+    for (const feature of features) {
+      const [lng, lat] = feature.geometry.coordinates;
+      bounds = bounds ? bounds.extend([lat, lng]) : L.latLngBounds([[lat, lng]]);
+    }
+    if (!bounds || !bounds.isValid()) {
       window.IslandActivity?.transient('此分層尚無資料，請待資料載入後再試', 'warning');
       return;
     }

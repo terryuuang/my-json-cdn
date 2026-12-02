@@ -234,6 +234,66 @@ async function fetchGeoJSON(url, stallTimeoutMs = 15000) {
   }
 }
 
+// popup 內容只依賴 feature 自身欄位：第一次組好後掛在 feature._popupParts 上，
+// 之後反覆搜尋／切換圖層重複渲染同一批點位時直接重組現成片段，
+// 不再每輪都重跑正規化、連結萃取與衛星圖磚計算
+function buildFeaturePopupParts(feature) {
+  const props = feature.properties || {};
+  const layerName = getFeatureLayerName(props);
+  const iconData = getLayerIcon(layerName);
+  let fieldsHtml = '';
+  let referenceLinks = [];
+  const mainTitle = cleanText(props['名稱'] || props['name'] || '軍事設施');
+  let equipmentText = '';
+  let facilityWikiLinks = [];
+  fieldsHtml += buildPopupFieldHtml('分層類別', toDisplayLayerName(layerName), { accentColor: iconData.color, accentColorDark: iconData.colorDark, valueClassName: 'popup-field-badge' });
+  Object.entries(props).forEach(([key, value]) => {
+    if (key === '說明') {
+      if (window.equipmentParser) {
+        facilityWikiLinks = window.equipmentParser.extractWikipediaLinksFromText(value);
+      }
+      const { links, text } = extractReferenceLinks(value);
+      if (links.length) referenceLinks.push(...links);
+      value = formatDescriptionText(text);
+      if (value.includes('裝備')) equipmentText = value;
+    }
+    if (['名稱', 'name', 'layer', '分層', '類別'].includes(key)) return;
+    if (value && value.toString().trim()) {
+      const multiline = key === '說明';
+      const fieldHtml = buildPopupFieldHtml(key, value, { multiline });
+      if (fieldHtml) fieldsHtml += fieldHtml;
+    }
+  });
+  let linksHtml = '';
+  if (referenceLinks.length) {
+    linksHtml += `<div class="popup-links"><div class="popup-links-title">相關連結</div>`;
+    referenceLinks.forEach(url => { linksHtml += `<a class="link-btn" href="${escapeAttr(url)}" target="_blank">${escapeHtml(getLabel(url))}</a>`; });
+    linksHtml += '</div>';
+  }
+
+  // 筆記按鈕（獨立區塊）
+  const geoCoords = feature.geometry.coordinates;
+  const featureId = `geojson_${geoCoords[1].toFixed(6)}_${geoCoords[0].toFixed(6)}`;
+  const notesHtml = `<div class="popup-actions"><a href="#" class="link-btn" onclick="openNoteFromPopup(this);return false;"
+    data-type="geojson"
+    data-feature-id="${featureId}"
+    data-feature-name="${escapeAttr(mainTitle)}"
+    data-layer-name="${escapeAttr(layerName)}"
+    data-lat="${geoCoords[1]}"
+    data-lng="${geoCoords[0]}"
+    data-metadata='{}'>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;">
+      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+      <polyline points="14,2 14,8 20,8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+    </svg>筆記</a></div>`;
+
+  const headerHtml = `<div class="popup-header"><div class="popup-icon">${iconData.svg}</div><h3 class="popup-title">${escapeHtml(mainTitle)}</h3></div>`;
+  const satHtml = buildSatelliteThumb(geoCoords[1], geoCoords[0]);
+  return { headerHtml, fieldsHtml, linksHtml, notesHtml, satHtml, equipmentText, facilityWikiLinks, mainTitle, layerName };
+}
+
 // 將特徵批次加入為標記（共用於搜尋/shape 模式）
 function addMarkersForFeatures(features, targetCoords = null, selectedLayer = null, radiusKm = null) {
   // 優化：分批載入標記以提升效能
@@ -263,73 +323,21 @@ function addMarkersForFeatures(features, targetCoords = null, selectedLayer = nu
           return marker;
         },
         onEachFeature: (feature, layer) => {
-          const props = feature.properties || {};
-          const layerName = getFeatureLayerName(props);
-          const iconData = getLayerIcon(layerName);
-          let popupContent = '';
-          let referenceLinks = [];
-          let mainTitle = cleanText(props['名稱'] || props['name'] || '軍事設施');
-          popupContent += `<div class="popup-header"><div class="popup-icon">${iconData.svg}</div><h3 class="popup-title">${escapeHtml(mainTitle)}</h3></div>`;
-          // 這裡開始的欄位會被包進 .popup-split-main，與左側衛星縮圖並排（手機版改為上下）
-          const headerHtml = popupContent;
-          popupContent = '';
-          popupContent += buildPopupFieldHtml('分層類別', toDisplayLayerName(layerName), { accentColor: iconData.color, accentColorDark: iconData.colorDark, valueClassName: 'popup-field-badge' });
-          let equipmentText = '';
-          let facilityWikiLinks = [];
-          Object.entries(props).forEach(([key, value]) => {
-            if (key === '說明') {
-              if (window.equipmentParser) {
-                facilityWikiLinks = window.equipmentParser.extractWikipediaLinksFromText(value);
-              }
-              const { links, text } = extractReferenceLinks(value);
-              if (links.length) referenceLinks.push(...links);
-              value = formatDescriptionText(text);
-              if (value.includes('裝備')) equipmentText = value;
-            }
-            if (['名稱', 'name', 'layer', '分層', '類別'].includes(key)) return;
-            if (value && value.toString().trim()) {
-              const multiline = key === '說明';
-              const fieldHtml = buildPopupFieldHtml(key, value, { multiline });
-              if (fieldHtml) popupContent += fieldHtml;
-            }
-          });
+          const parts = feature._popupParts || (feature._popupParts = buildFeaturePopupParts(feature));
+          // 這裡的欄位區會被包進 .popup-split-main，與左側衛星縮圖並排（手機版改為上下）
+          let mainHtml = parts.fieldsHtml;
           if (targetCoords) {
             const coords = feature.geometry.coordinates;
             const distance = calculateDistance(targetCoords.lat, targetCoords.lng, coords[1], coords[0]);
             const isZeroDistance = distance < 0.1;
             if (isZeroDistance) {
-              popupContent += `<div class="popup-distance popup-distance-alert"><strong>就在搜尋中心</strong> <span class="popup-distance-alert-value">${distance < 0.01 ? '< 10公尺' : `${(distance * 1000).toFixed(0)}公尺`}</span><br/><small>此設施位於您指定的位置附近</small></div>`;
+              mainHtml += `<div class="popup-distance popup-distance-alert"><strong>就在搜尋中心</strong> <span class="popup-distance-alert-value">${distance < 0.01 ? '< 10公尺' : `${(distance * 1000).toFixed(0)}公尺`}</span><br/><small>此設施位於您指定的位置附近</small></div>`;
             } else {
-              popupContent += `<div class=\"popup-distance\"><strong>距離搜尋中心:</strong> ${distance.toFixed(2)} 公里</div>`;
+              mainHtml += `<div class="popup-distance"><strong>距離搜尋中心:</strong> ${distance.toFixed(2)} 公里</div>`;
             }
           }
-          // 相關連結
-          if (referenceLinks.length) {
-            popupContent += `<div class="popup-links"><div class="popup-links-title">相關連結</div>`;
-            referenceLinks.forEach(url => { popupContent += `<a class="link-btn" href="${escapeAttr(url)}" target="_blank">${escapeHtml(getLabel(url))}</a>`; });
-            popupContent += '</div>';
-          }
-          
-          // 筆記按鈕（獨立區塊）
-          const geoCoords = feature.geometry.coordinates;
-          const featureId = `geojson_${geoCoords[1].toFixed(6)}_${geoCoords[0].toFixed(6)}`;
-          popupContent += `<div class="popup-actions"><a href="#" class="link-btn" onclick="openNoteFromPopup(this);return false;"
-            data-type="geojson"
-            data-feature-id="${featureId}"
-            data-feature-name="${escapeAttr(mainTitle)}"
-            data-layer-name="${escapeAttr(layerName)}"
-            data-lat="${geoCoords[1]}"
-            data-lng="${geoCoords[0]}"
-            data-metadata='{}'>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:2px;">
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-              <polyline points="14,2 14,8 20,8"/>
-              <line x1="16" y1="13" x2="8" y2="13"/>
-              <line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>筆記</a></div>`;
-          
-          const satCoords = feature.geometry.coordinates;
-          popupContent = `${headerHtml}<div class="popup-split">${buildSatelliteThumb(satCoords[1], satCoords[0])}<div class="popup-split-main">${popupContent}</div></div>`;
+          mainHtml += parts.linksHtml + parts.notesHtml;
+          const popupContent = `${parts.headerHtml}<div class="popup-split">${parts.satHtml}<div class="popup-split-main">${mainHtml}</div></div>`;
 
           const popupOptions = { className: 'custom-popup', ...popupSizeOptions() };
           if (isMobileDevice()) {
@@ -341,16 +349,16 @@ function addMarkersForFeatures(features, targetCoords = null, selectedLayer = nu
             popupOptions.closeOnEscapeKey = true;
           }
           layer.bindPopup(popupContent, popupOptions);
-          if (equipmentText && window.equipmentParser) {
+          if (parts.equipmentText && window.equipmentParser) {
             // 延後到使用者實際打開 popup 時才觸發 Wikipedia 查詢，避免大範圍搜尋時
             // 一次對數十個 marker 同時發出網路請求（processEquipmentAsync 內部仍有
             // _equipmentParsingStarted 防重機制，只會觸發一次）
-            layer.once('popupopen', () => processEquipmentAsync(layer, equipmentText));
+            layer.once('popupopen', () => processEquipmentAsync(layer, parts.equipmentText));
           }
-          if (facilityWikiLinks.length && window.equipmentParser) {
+          if (parts.facilityWikiLinks.length && window.equipmentParser) {
             // 說明欄位裡本來就常附有維基百科連結（設施/單位本身的條目），
             // 直接用連結標題查摘要顯示，而非只當作純文字連結按鈕
-            layer.once('popupopen', () => processFacilityWikiAsync(layer, facilityWikiLinks));
+            layer.once('popupopen', () => processFacilityWikiAsync(layer, parts.facilityWikiLinks));
           }
         }
       });

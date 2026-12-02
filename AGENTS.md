@@ -9,7 +9,7 @@
 - `static/js/shape_utils.js`: Shared helpers for shape parsing, geodesic calculations, colour normalisation, and KML building.
 - `static/js/shape_color.js`: Runtime colour customisation for shape overlays (popup picker, URL sync). Depends on `shape_utils.js`.
 - `static/css/main.css`: UI styles for map, popups, controls, and mobile.
-- Data: `joseph_w.geojson` (primary), `joseph_w-20250806.geojson` (snapshot), `submarinecablemap-cdn-json-20250618.json`, and related JSON.
+- Data: `joseph_w.geojson` (primary) and `submarinecablemap-cdn-json-20250618.json` at the repo root (CDN copies); the live app reads `geojson/joseph_w.geojson`, `geojson/PLA_Theater_Commands.geojson`, and `geojson/submarinecablemap.json`.
 - Utilities: `download_googlemap.js` (bookmarklet to export Google Maps data as GeoJSON), `classify_layer.py` (lists GeoJSON layer names).
 - Assets: `static/assets/`, `favicon.ico`, `robots.txt`.
 
@@ -39,7 +39,9 @@
 - Filenames: JS helpers `lower_snake_case.js`; data as `.geojson`. Keep public URLs in a single constant (near the top of `main.js`). Do not hardcode secrets.
 
 ## Testing Guidelines
-- No test framework; do manual QA:
+- Zero-dependency property tests (fixed seeds, reproducible): `node tests/property/run.mjs`. They run the real browser scripts in a Node `vm` and encode every past bug fix as a generalized property; see [INVARIANTS.md](INVARIANTS.md) for the invariant↔test mapping and the counterexample archive. Add a property (and an INVARIANTS.md entry) with every new fix.
+- Python unittests for the MND fetch/parse pipeline: `python3 -m unittest discover -s tests`.
+- Manual QA still applies:
   - Load map, verify markers, filters, and mobile behaviors.
   - Check URL params: `?lat=…&lng=…&radius=…&layer=…` update map state.
   - Watch DevTools console for errors and network failures (CORS, 404).

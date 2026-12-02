@@ -122,8 +122,8 @@
     content.replaceChildren();
     const latest = reports[0];
     const age = Date.now() - Date.parse(`${latest.date}T06:00:00+08:00`);
-    const status = node('p', `最新通報 ${latest.date} · 資料檢查 ${new Date(data.checkedAt).toLocaleString('zh-TW')}`);
-    if (age > 48 * 3600000) status.append(node('strong', ' · 資料已超過兩日，請核對原站'));
+    const status = node('p', `最新通報 ${latest.date} · 檢查 ${new Date(data.checkedAt).toLocaleDateString('zh-TW')} ${new Date(data.checkedAt).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })}`);
+    if (age > 48 * 3600000) status.append(node('strong', ' · 超過兩日未更新，請核對原站'));
     content.append(status, node('p', '每日 06:00 結算（臺灣時間）。通報架次／艘次不是獨立機艦數，也沒有即時座標。'));
     const detail = node('section', undefined, 'osint-report-detail');
     function selectReport(row) {
@@ -152,7 +152,7 @@
             }
           });
           detail.append(overlay);
-          detail.append(node('p', '疊加後圖上的紅色航跡框與官方標註會落在實際經緯度上；符號為官方示意，不是即時位置。'));
+          detail.append(node('p', '圖上符號為官方示意，非即時位置。'));
         }
         const figure = node('details');
         figure.append(node('summary', '查看當日官方示意圖'));
@@ -319,6 +319,7 @@
     const group = L.layerGroup();
     const list = node('div');
     let valid = 0;
+    let modelTime = '';
     payload.forEach((item, index) => {
       const current = item.current;
       if (!current || !Number.isFinite(current.wave_height)) return;
@@ -330,13 +331,19 @@
       const button = node('button', detail, 'osint-sea-item');
       button.type = 'button';
       button.addEventListener('click', () => { window.map.panTo([point.lat, point.lng]); marker.openPopup(); });
-      list.append(button, node('p', `模型時間 ${current.time}（臺灣時間）`));
+      list.append(button);
+      modelTime = current.time;
       valid++;
     });
     if (!valid) throw new Error('目前沒有可用海象資料');
     if (marineLayer) window.map.removeLayer(marineLayer);
     marineLayer = group.addTo(window.map);
-    content.replaceChildren(node('p', '臺海與周邊五個固定海象參考點。Open-Meteo 數值模型；不是實測船位或航行指引。'), list, link('Open-Meteo · CC BY 4.0', SOURCES.marineSource));
+    content.replaceChildren(
+      node('p', '臺海與周邊五個固定海象參考點。Open-Meteo 數值模型；不是實測船位或航行指引。'),
+      node('p', `模型時間 ${modelTime}（臺灣時間）`),
+      list,
+      link('Open-Meteo · CC BY 4.0', SOURCES.marineSource)
+    );
     const clear = node('button', '移除海象點位');
     clear.type = 'button';
     clear.addEventListener('click', () => { window.map.removeLayer(marineLayer); marineLayer = null; close(); });
