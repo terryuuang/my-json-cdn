@@ -47,12 +47,12 @@ export class Rand {
 
 const state = { passed: 0, failed: 0, failures: [] };
 
-export function property(name, { iterations = 200, seed = 20261202 }, fn) {
+// async 支援：同步/非同步 fn 皆可；逐一 await，失敗樣本立即中止該性質
+export async function property(name, { iterations = 200, seed = 20261202 }, fn) {
   const rand = new Rand(seed);
   for (let i = 0; i < iterations; i++) {
-    let sample;
     try {
-      sample = fn(rand, i);
+      await fn(rand, i);
     } catch (error) {
       state.failed++;
       state.failures.push({ name, iteration: i, error });

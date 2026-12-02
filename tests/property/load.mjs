@@ -38,6 +38,22 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
     head: { appendChild() {} },
     body: { appendChild() {} }
   };
+  // localStorage 極小假件（equipment_parser 快取層會走 try/catch，給真的更容易測）
+  const storageMap = new Map();
+  const localStorage = {
+    get length() { return storageMap.size; },
+    key: i => [...storageMap.keys()][i] ?? null,
+    getItem: k => (storageMap.has(k) ? storageMap.get(k) : null),
+    setItem: (k, v) => storageMap.set(k, String(v)),
+    removeItem: k => storageMap.delete(k)
+  };
+  const AbortController = class {
+    constructor() { this.signal = { aborted: false }; }
+    abort() { this.signal.aborted = true; }
+  };
+  const DOMParser = class {
+    parseFromString(html) { return { body: { textContent: String(html).replace(/<[^>]*>/g, '') } }; }
+  };
   // Leaflet 最小假件：只有模組載入期會用到的部分
   const L = {
     layerGroup: () => ({
@@ -55,6 +71,7 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
     window, document, L, console,
     URL, URLSearchParams, TextDecoder,
     navigator: { userAgent, onLine: true },
+    localStorage, AbortController, DOMParser,
     setTimeout, clearTimeout, Promise, performance
   });
   return { sandbox, window, document };
@@ -75,5 +92,6 @@ export function loadApp(env = {}) {
   load(ctx, 'search_utils.js');
   load(ctx, 'markers_render.js');
   load(ctx, 'submarine_cable.js');
+  load(ctx, 'equipment_parser.js');
   return ctx;
 }

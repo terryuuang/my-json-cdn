@@ -158,6 +158,56 @@ LinearRing ≥4 點且首尾閉合。**
 空輸入退圖形類型標籤，故 `title` 恆非空。測試：`TEXT: parseShapeDisplayText`。
 ⚠️ 記錄：`AI判斷：` 後繼空字串視為無 AI 內容（不產生空分析區塊）。
 
+## J. 維基百科標題比對（equipment_parser.js — v0.6.4 修復的泛化）
+
+**J1. ✅ `normalizeForMatch` 輸出恆為小寫、無空白/標點，且冪等。**
+*證明*：輸出＝小寫化 → （有 OpenCC 時）繁轉簡 → 單一正則把所有空白與標點類字元整段刪除；
+刪除後的字串不再含任何被刪類字元，第二次執行為恆等映射。
+測試：`WIKI: normalizeForMatch 輸出小寫、無空白標點，且冪等`。
+
+**J2. ✅ `isRelevantTitle` 只在正規化標題「涵蓋」查詢時命中，且數字邊界安全：
+查詢與命中處的相鄰字元不得同為數字。**
+這正是 v0.6.4 的核心：`YLC-20` 永不命中 `YLC-2`、`HQ-1` 永不命中 `HQ-16`，
+而 `HQ-9`/`hq 9`/`HQ9` 恆互相命中；標題的括號消歧義後綴（如「（飛彈）」）不影響判定。
+*證明*：命中條件是正規化子串存在＋`digitClash` 檢查——查詢首/尾為數字時，
+出現位置的前/後字元若是數字就繼續找下一個出現點；`YLC-2` 的正規化 `ylc2` 在 `ylc20`
+中唯一的出現點後面是數字 `0` → 拒絕。長度 <2 的查詢恒不命中（單字太短必誤配）。
+測試：`WIKI: isRelevantTitle 數字邊界安全`、`WIKI: isRelevantTitle 對大小寫/空白/括號後綴不敏感`。
+
+**J3. ✅ `searchWikipediaTitle` 只回傳「標題涵蓋查詢」的候選，否則 null——
+即使搜尋 API 的第一筆不相干也不會採用（掃全部 5 筆而非只看第一筆）。**
+*證明*：回傳路徑唯一：`find(item => isRelevantTitle(query, item.title))`；
+找不到或任何網路/解析失敗一律 null。測試用假 fetch 注入打亂順序的候選池驗證，
+含「YLC-20 → 只給 YLC-2 時必回 null」與「空軍空降兵旅 → 空降兵军 不算涵蓋」。
+測試：`WIKI: searchWikipediaTitle 只回傳「標題涵蓋查詢」的條目`。
+
+**J4. ✅ 消歧義候補三層過濾：標題含 消歧義/disambiguation、頁面缺失（紅字連結）、
+pageprops 標記為消歧義頁者全部剔除；輸出 ≤ limit，中文連結恆走 /zh-tw/ 正體路徑。**
+*證明*：rawTitles 先過字面黑名單，再以第二次 pageprops 查詢建 validTitles 集合過濾，
+`slice(0, limit)` 在過濾之後；`buildWikipediaUrl('zh', …)` 的 path 由單一三元式決定恆為 zh-tw。
+測試：`WIKI: 消歧義候補恆過濾…`。
+
+**J5. ✅ 武器代號正規化是函數：紅旗/红旗/鷹擊/東風/長劍 的繁簡、有無分隔符寫法
+映射到同一 API 查詢（HQ-/YJ-/DF-/CJ- + 大寫代號）；YJ-12B → YJ-12。**
+*證明*：四條正則只改写前綴與大寫化數字代號，`紅旗-12`、`红旗12`、`紅旗 12` 三步後皆為 `HQ-12`。
+測試：`WIKI: 武器代號正規化——各種寫法都指向同一 API 查詢`（以假 fetch 捕獲實際請求 URL 驗證）。
+
+**J6. ✅ `extractWikipediaLinksFromText` 對任意垃圾文字零誤配；結果去重、去 #fragment、
+上限 2 筆。** *證明*：正則要求 `https?://(2-3字母).wikipedia.org/wiki/` 完整結構；
+`seen` 以 `lang:title` 去重（fragment 於入集合前剝除，同條目不同 fragment 亦去重）。
+測試：`LINK: extractWikipediaLinksFromText 垃圾文字零誤配`（200 例隨機垃圾）。
+
+## K. 座標字串的空白欄位（屬性測試新抓出的修復，v0.8.0）
+
+**K1. ✅ `#bbox=w,s,e,n` 位置恆等映射（w→west, s→south, e→east, n→north，不自動交換
+w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧可不畫。**
+⚠️ 曾是反例 → 已修復：座標欄位原經 `.map(Number)`，而 `Number('') === 0`，
+`bbox=119,,121,26` 的遺漏欄位被靜默當成 0（赤道/本初子午線），畫出一個錯到離譜的巨型矩形；
+`circle=120,25,` 同理得到半徑 0。v0.8.0 改用 `toNum()`（空白→NaN）後整組拒絕，
+與 `parseFloat('')=NaN` 的其他欄位行為一致。瀏覽器實測：修復前 bbox=5 paths、修復後 0。
+測試：`SHAPE: bbox 恆等 w,s,e,n 位置對應`；垃圾值整組拒絕由
+`SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形` 一併涵蓋。
+
 ## I. 已知不變量違例總表（反例存檔）
 
 | # | 宣稱 | 狀態 | 反例 |
@@ -166,15 +216,17 @@ LinearRing ≥4 點且首尾閉合。**
 | C2 | 所有座標參數在地理範圍內 | ⚠️ 打破 | `lat=200` 照常成圖，Leaflet 拋出畫面 |
 | G2a | 格式化後的文字恆非空 | ⚠️ 打破 | 全空白輸入 → `''`（正確行為，宣稱本身過強） |
 | D3a | 方位角區間判斷無浮點誤差 | ⚠️ 打破 | start=339 → 反算 338.99999999999886（1e-12 度） |
+| K1 | 空白座標欄位不會靜默變成 0 | ✅ 已修復 | `Number('')===0` → v0.8.0 改 `toNum()`，空白→NaN 整組拒絕 |
 
-四條都判定為**可接受的設計取捨**，不修改產品碼；測試斷言已按真實邊界改寫，反例由本檔存檔。
+前四條判定為**可接受的設計取捨**，不修改產品碼；測試斷言按真實邊界改寫，反例由本檔存檔。
+K1 由屬性測試抓出，屬真實 bug，已修復並由測試反轉保護。
 
 ---
 
 ## 執行
 
 ```bash
-node tests/property/run.mjs        # 29 個性質、約 3,500 筆隨機樣本，<2 秒
+node tests/property/run.mjs        # 37 個性質、約 4,800 筆隨機樣本，<3 秒
 python3 -m unittest discover -s tests   # MND 解析器（Python 側）
 ```
 

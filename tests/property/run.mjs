@@ -122,7 +122,7 @@ function randomFeature(r) {
 // ----------------------------------------------------------
 // 1) URL 參數（修復 v0.7.6：hash 逐鍵整組覆蓋查詢字串、寫回回到原來那一側）
 // ----------------------------------------------------------
-property('URL: read() 永遠是 hash 逐鍵整組覆蓋 query（修復 v0.7.6）', { iterations: 150 }, (r) => {
+await property('URL: read() 永遠是 hash 逐鍵整組覆蓋 query（修復 v0.7.6）', { iterations: 150 }, (r) => {
   const keyCount = r.int(1, 4);
   const keys = Array.from({ length: keyCount }, (_, i) => 'k' + i);
   const queryPairs = [], hashPairs = [];
@@ -140,7 +140,7 @@ property('URL: read() 永遠是 hash 逐鍵整組覆蓋 query（修復 v0.7.6）
   }
 });
 
-property('URL: 被 hash 遮蔽的 query 鍵寫回後仍被遮蔽，新值生效（調色寫回 bug）', { iterations: 150 }, (r) => {
+await property('URL: 被 hash 遮蔽的 query 鍵寫回後仍被遮蔽，新值生效（調色寫回 bug）', { iterations: 150 }, (r) => {
   const ctx = loadApp({ search: '?shape=circle&radius=50', hash: '#shape=point&lat=25' });
   const merged = ctx.window.UrlParams.read();
   assert(merged.get('shape') === 'point', 'hash 應覆蓋 query 的 shape');
@@ -154,7 +154,7 @@ property('URL: 被 hash 遮蔽的 query 鍵寫回後仍被遮蔽，新值生效�
   assert(ctx.window.location.search.includes('shape=circle'), '被遮蔽舊值應原樣保留在 ?');
 });
 
-property('URL: 未動過的 hash 片段逐字保留（#ais= 大 payload 不得重編碼）', { iterations: 100 }, (r) => {
+await property('URL: 未動過的 hash 片段逐字保留（#ais= 大 payload 不得重編碼）', { iterations: 100 }, (r) => {
   const payload = 'EVERGREEN%20STAR|%E9%95%B7%E6%A5%AD|' + r.int(1000, 9999) + '-raw+plus';
   const ctx = loadApp({ hash: '#ais=' + payload + '&lat=25' });
   const merged = ctx.window.UrlParams.read();
@@ -165,14 +165,14 @@ property('URL: 未動過的 hash 片段逐字保留（#ais= 大 payload 不得�
   assert(ctx.window.UrlParams.read().get('radius') === '77');
 });
 
-property('URL: 任何亂碼 hash/query 都不拋例外，讀不到退回空（防禦性解析）', { iterations: 200 }, (r) => {
+await property('URL: 任何亂碼 hash/query 都不拋例外，讀不到退回空（防禦性解析）', { iterations: 200 }, (r) => {
   const ctx = loadApp({ search: '?' + r.text(40), hash: '#' + r.text(60) });
   const merged = ctx.window.UrlParams.read();
   assert(merged instanceof ctx.sandbox.URLSearchParams || typeof merged.get === 'function');
   ctx.window.UrlParams.commit(merged); // 不擲 exception 即過
 });
 
-property('URL: hashHas 涵蓋純錨點寫法（#ais 不含 = 也算有）', { iterations: 30 }, (r) => {
+await property('URL: hashHas 涵蓋純錨點寫法（#ais 不含 = 也算有）', { iterations: 30 }, (r) => {
   const pure = loadApp({ hash: '#ais' });
   assert(pure.window.UrlParams.hashHas('ais'), '#ais 應被視為帶 ais');
   assert(pure.window.UrlParams.hashHas('AIS'), '大小寫不敏感');
@@ -184,7 +184,7 @@ property('URL: hashHas 涵蓋純錨點寫法（#ais 不含 = 也算有）', { it
 // ----------------------------------------------------------
 // 2) 圖形顏色（修復 v0.4/v0.5.x：不合法顏色一律退回預設紅）
 // ----------------------------------------------------------
-property('COLOR: normalizeShapeColor 輸出恆為 null 或合法 #rrggbb，且冪等', { iterations: 300 }, (r) => {
+await property('COLOR: normalizeShapeColor 輸出恆為 null 或合法 #rrggbb，且冪等', { iterations: 300 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const inputs = [r.text(8), r.pick(['#abc', '#AABBCC', 'aabbcc', 'red', 'RED ', ' #ff0000 ', '#ff00', '#gg0000', 'taylor', '', null, 42, {}])];
   for (const input of inputs) {
@@ -194,7 +194,7 @@ property('COLOR: normalizeShapeColor 輸出恆為 null 或合法 #rrggbb，且�
   }
 });
 
-property('COLOR: shadeShapeColor 恆產合法色；中亮色加深、暗色提亮（邊框深/內部淡）', { iterations: 200 }, (r) => {
+await property('COLOR: shadeShapeColor 恆產合法色；中亮色加深、暗色提亮（邊框深/內部淡）', { iterations: 200 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const color = r.pick(['#ef4444', '#000000', '#ffffff', '#101820', r.pick(['#ff0000', '#00ff00', '#0000ff'])]);
   const shaded = shapeUtils.shadeShapeColor(color);
@@ -204,7 +204,7 @@ property('COLOR: shadeShapeColor 恆產合法色；中亮色加深、暗色提�
   else assert(luma(shaded) >= luma(color), `${color} 暗色邊框未提亮`);
 });
 
-property('COLOR: 任意垃圾 color=/N_color= 參數都退回預設紅；合法時 per-shape > 全域', { iterations: 150 }, (r) => {
+await property('COLOR: 任意垃圾 color=/N_color= 參數都退回預設紅；合法時 per-shape > 全域', { iterations: 150 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const junk = new URLSearchParams('shape=circle&lat=25&lng=120&radius=10&color=' + encodeURIComponent(r.text(6)));
   const parsed = shapeUtils.parseShapeParams(junk);
@@ -220,7 +220,7 @@ property('COLOR: 任意垃圾 color=/N_color= 參數都退回預設紅；合法�
 // ----------------------------------------------------------
 // 3) 參數解析：單位/半徑/bbox/文字（AGENTS.md 記錄的預設值契約）
 // ----------------------------------------------------------
-property('SHAPE: 半徑恒等於 radius×unit 換算；unit 不認得時視同 nm（1.852）', { iterations: 200 }, (r) => {
+await property('SHAPE: 半徑恒等於 radius×unit 換算；unit 不認得時視同 nm（1.852）', { iterations: 200 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const unit = r.pick(['nm', 'km', 'm', 'NM', 'furlong', '']);
   const radius = r.int(1, 500);
@@ -232,14 +232,14 @@ property('SHAPE: 半徑恒等於 radius×unit 換算；unit 不認得時視同 n
   assert(circle && Math.abs(circle.radiusKm - radius * kmPer) < 1e-9, `半徑換算錯：${circle?.radiusKm} vs ${radius * kmPer}`);
 });
 
-property('SHAPE: 單一 point 模式未帶 radius 時恆為 50 km（分享連結契約）', { iterations: 60 }, (r) => {
+await property('SHAPE: 單一 point 模式未帶 radius 時恆為 50 km（分享連結契約）', { iterations: 60 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const p = new URLSearchParams(`shape=point&lat=${20 + r.next() * 20}&lng=${110 + r.next() * 20}`);
   const parsed = shapeUtils.parseShapeParams(p);
   assert(parsed.shapes.length === 1 && parsed.shapes[0].radiusKm === 50);
 });
 
-property('SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形（寧可不畫，不畫錯）', { iterations: 250 }, (r) => {
+await property('SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形（寧可不畫，不畫錯）', { iterations: 250 }, (r) => {
   const { shapeUtils } = loadApp().window;
   // 注意：站內用 parseFloat 寬鬆解析（見 INVARIANTS.md 反例 C-1），所以只測
   // 「parseFloat 得 NaN」的真正垃圾；'120,25,x' 這種數字開頭的值是刻意容許的
@@ -256,7 +256,7 @@ property('SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形
   assert(parsed.shapes.length === 0, `垃圾輸入竟產生圖形：${JSON.stringify(parsed.shapes)}`);
 });
 
-property('SHAPE: 每個圖形有唯一 uid 與 colorParam 索引；顏色優先序 per-shape>global>預設', { iterations: 150 }, (r) => {
+await property('SHAPE: 每個圖形有唯一 uid 與 colorParam 索引；顏色優先序 per-shape>global>預設', { iterations: 150 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const p = new URLSearchParams(`shape=multi&circle=120,25,10&line=120,25;121,26&poly=120,25;121,26;122,27&color=blue&poly_color[0]=green`);
   const parsed = shapeUtils.parseShapeParams(p);
@@ -273,7 +273,7 @@ property('SHAPE: 每個圖形有唯一 uid 與 colorParam 索引；顏色優先�
 // ----------------------------------------------------------
 // 4) 幾何不变量（扇形/圓形/KML）
 // ----------------------------------------------------------
-property('GEO: calculateDistance 對稱、自距 0、三角不等式，且與獨立 asin 實作一致', { iterations: 300 }, (r) => {
+await property('GEO: calculateDistance 對稱、自距 0、三角不等式，且與獨立 asin 實作一致', { iterations: 300 }, (r) => {
   const app = loadApp().sandbox; // 頂部函式掛在腳本全域（vm sandbox），非 window
   const { calculateDistance } = app;
   const p = () => [r.int(-85, 85) + r.next(), r.int(-179, 179) + r.next()];
@@ -286,7 +286,7 @@ property('GEO: calculateDistance 對稱、自距 0、三角不等式，且與獨
   assert(Math.abs(d - haversineRef(a1, a2, b1, b2)) < 1e-6, `兩套 haversine 不一致：${d} vs ${haversineRef(a1, a2, b1, b2)}`);
 });
 
-property('GEO: 圓形 KML 每個頂點到圓心距離 = 半徑（球面 destination 與 haversine 互證）', { iterations: 120 }, (r) => {
+await property('GEO: 圓形 KML 每個頂點到圓心距離 = 半徑（球面 destination 與 haversine 互證）', { iterations: 120 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const { calculateDistance } = loadApp().sandbox;
   const center = [r.int(110, 130) + r.next(), r.int(-60, 60) + r.next()];
@@ -302,7 +302,7 @@ property('GEO: 圓形 KML 每個頂點到圓心距離 = 半徑（球面 destinat
   }
 });
 
-property('GEO: 扇形弧上點方位角落在 [start,end] 順時針區間內（跨 0° 正確）', { iterations: 120 }, (r) => {
+await property('GEO: 扇形弧上點方位角落在 [start,end] 順時針區間內（跨 0° 正確）', { iterations: 120 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const center = { lat: r.int(-60, 60) + r.next(), lng: r.int(100, 140) + r.next() };
   const start = r.int(0, 359), sweep = r.int(1, 350);
@@ -322,7 +322,7 @@ property('GEO: 扇形弧上點方位角落在 [start,end] 順時針區間內（�
 // ----------------------------------------------------------
 // 5) KML 匯出良構（修復 v0.2.x 系列：閉環/跳脫/張角）
 // ----------------------------------------------------------
-property('KML: 任意文字/幾何匯出的 XML 都良構且閉環（轉義 bug 的泛化）', { iterations: 150 }, (r) => {
+await property('KML: 任意文字/幾何匯出的 XML 都良構且閉環（轉義 bug 的泛化）', { iterations: 150 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const nasty = r.text(30) + '</description><hack>' + r.text(10);
   const geometries = [
@@ -350,7 +350,7 @@ property('KML: 任意文字/幾何匯出的 XML 都良構且閉環（轉義 bug 
   });
 });
 
-property('KML: 多圖形匯出每個 styleUrl 都有對應 Style；空匯出回傳空字串', { iterations: 80 }, (r) => {
+await property('KML: 多圖形匯出每個 styleUrl 都有對應 Style；空匯出回傳空字串', { iterations: 80 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const colors = Array.from({ length: r.int(1, 4) }, () => r.pick(['#ef4444', '#16a34a', r.text(3)]));
   const placemarks = colors.map((c, i) => ({
@@ -371,7 +371,7 @@ property('KML: 多圖形匯出每個 styleUrl 都有對應 Style；空匯出回�
 // ----------------------------------------------------------
 // 6) 搜尋索引 ≡ 逐筆比對（v0.8.0 效能重構的正確性契約）
 // ----------------------------------------------------------
-property('SEARCH: 索引化搜尋與 v0.8.0 前的逐筆實作逐字相同（含平手順序）', { iterations: 120 }, (r) => {
+await property('SEARCH: 索引化搜尋與 v0.8.0 前的逐筆實作逐字相同（含平手順序）', { iterations: 120 }, (r) => {
   const { searchUtils } = loadApp().window;
   const legacy = makeLegacySearch(searchUtils);
   const features = Array.from({ length: r.int(10, 60) }, () => randomFeature(r));
@@ -389,7 +389,7 @@ property('SEARCH: 索引化搜尋與 v0.8.0 前的逐筆實作逐字相同（含
   }
 });
 
-property('SEARCH: 結果必真匹配、分數不递增、不超過 maxResults（無假陽性）', { iterations: 150 }, (r) => {
+await property('SEARCH: 結果必真匹配、分數不递增、不超過 maxResults（無假陽性）', { iterations: 150 }, (r) => {
   const { searchUtils } = loadApp().window;
   const features = Array.from({ length: 40 }, () => randomFeature(r));
   searchUtils.prepareSearchIndex(features);
@@ -408,7 +408,7 @@ property('SEARCH: 結果必真匹配、分數不递增、不超過 maxResults（
   }
 });
 
-property('SEARCH: 索引未建立/非索引陣列時退回逐筆路徑，結果仍相同', { iterations: 60 }, (r) => {
+await property('SEARCH: 索引未建立/非索引陣列時退回逐筆路徑，結果仍相同', { iterations: 60 }, (r) => {
   const { searchUtils } = loadApp().window; // 未呼叫 prepareSearchIndex
   const features = Array.from({ length: 25 }, () => randomFeature(r));
   const legacy = makeLegacySearch(searchUtils);
@@ -422,7 +422,7 @@ property('SEARCH: 索引未建立/非索引陣列時退回逐筆路徑，結果�
 // ----------------------------------------------------------
 // 7) 文字處理（popup 破版/實體跳脫相關修復）
 // ----------------------------------------------------------
-property('TEXT: escapeHtml 與 DOM 語義等價，且無裸 & < > "（反轉可還原）', { iterations: 250 }, (r) => {
+await property('TEXT: escapeHtml 與 DOM 語義等價，且無裸 & < > "（反轉可還原）', { iterations: 250 }, (r) => {
   const { escapeHtml } = loadApp().sandbox;
   const s = r.text(40);
   const escaped = escapeHtml(s);
@@ -432,7 +432,7 @@ property('TEXT: escapeHtml 與 DOM 語義等價，且無裸 & < > "（反轉可�
   assert(unescaped === s, '反轉未能還原原文');
 });
 
-property('TEXT: cleanText/formatDescriptionText 輸出無實體殘留、無多餘空白（v0.4 popup 整理修復）', { iterations: 250 }, (r) => {
+await property('TEXT: cleanText/formatDescriptionText 輸出無實體殘留、無多餘空白（v0.4 popup 整理修復）', { iterations: 250 }, (r) => {
   const { cleanText, formatDescriptionText } = loadApp().sandbox;
   const s = r.text(60);
   const cleaned = cleanText(s);
@@ -444,7 +444,7 @@ property('TEXT: cleanText/formatDescriptionText 輸出無實體殘留、無多�
   assert(formatDescriptionText(formatted) === formatted, '第二次整理結果不同（不冪等）');
 });
 
-property('TEXT: toDisplayLayerName 顯示名恆不含「解放軍」（篩選鍵不受影響）', { iterations: 100 }, (r) => {
+await property('TEXT: toDisplayLayerName 顯示名恆不含「解放軍」（篩選鍵不受影響）', { iterations: 100 }, (r) => {
   const { toDisplayLayerName, getFeatureLayerName } = loadApp().sandbox;
   const name = r.cjk(8) + '解放軍' + r.cjk(4);
   assert(!toDisplayLayerName(name).includes('解放軍'));
@@ -452,7 +452,7 @@ property('TEXT: toDisplayLayerName 顯示名恆不含「解放軍」（篩選鍵
   assert(layer && layer.length > 0, '分層名恆非空（固定回退）');
 });
 
-property('INDEX: buildLayerIndex 完整不遺漏（每個點位恰好入桶一次）', { iterations: 80 }, (r) => {
+await property('INDEX: buildLayerIndex 完整不遺漏（每個點位恰好入桶一次）', { iterations: 80 }, (r) => {
   const { buildLayerIndex, getFeatureLayerName } = loadApp().sandbox;
   const features = Array.from({ length: r.int(5, 50) }, () => randomFeature(r));
   const idx = buildLayerIndex(features);
@@ -463,7 +463,7 @@ property('INDEX: buildLayerIndex 完整不遺漏（每個點位恰好入桶一�
   Object.entries(idx).forEach(([name, list]) => list.forEach(f => assert(getFeatureLayerName(f.properties || {}) === name)));
 });
 
-property('FILTER: 距離篩選 ≡ 逐一 haversine 判斷，且半徑單調（結果隨 r 擴大而擴張）', { iterations: 100 }, (r) => {
+await property('FILTER: 距離篩選 ≡ 逐一 haversine 判斷，且半徑單調（結果隨 r 擴大而擴張）', { iterations: 100 }, (r) => {
   const { filterFeaturesByDistance, calculateDistance } = loadApp().sandbox;
   const features = Array.from({ length: 30 }, () => ({ ...randomFeature(r), geometry: { type: 'Point', coordinates: [r.int(100, 140) + r.next(), r.int(20, 40) + r.next()] } }));
   const [lat, lng] = [25 + r.next(), 120 + r.next()];
@@ -481,7 +481,7 @@ property('FILTER: 距離篩選 ≡ 逐一 haversine 判斷，且半徑單調（�
   });
 });
 
-property('RADIUS: 預設搜尋半徑 = 帶座標 50、未帶 100（文檔化契約）', { iterations: 8 }, (r) => {
+await property('RADIUS: 預設搜尋半徑 = 帶座標 50、未帶 100（文檔化契約）', { iterations: 8 }, (r) => {
   const { defaultRadiusKm } = loadApp().sandbox;
   assert(defaultRadiusKm(true) === 50);
   assert(defaultRadiusKm(false) === 100);
@@ -490,7 +490,7 @@ property('RADIUS: 預設搜尋半徑 = 帶座標 50、未帶 100（文檔化契�
 // ----------------------------------------------------------
 // 8) popup 尺寸（修復 v0.7.4：窄視窗破版）
 // ----------------------------------------------------------
-property('POPUP: 任何視窗下 maxWidth 不超出視窗、minWidth ≤ maxWidth（v0.7.4 修復泛化）', { iterations: 120 }, (r) => {
+await property('POPUP: 任何視窗下 maxWidth 不超出視窗、minWidth ≤ maxWidth（v0.7.4 修復泛化）', { iterations: 120 }, (r) => {
   const width = r.int(280, 2400), height = r.int(300, 1600);
   const mobile = width <= 768 || r.bool(0.3);
   const ctx = loadApp({ innerWidth: width, innerHeight: height, userAgent: mobile ? 'iPhone' : 'node' });
@@ -505,7 +505,7 @@ property('POPUP: 任何視窗下 maxWidth 不超出視窗、minWidth ≤ maxWidt
 // ----------------------------------------------------------
 // 9) 海底電纜 token 比對（修復 v0.7.8：全部未命中退回全開）
 // ----------------------------------------------------------
-property('CABLE: token 若含任一電纜正規化子串必命中；否則明確 unmatched，不會靜默消失', { iterations: 150 }, (r) => {
+await property('CABLE: token 若含任一電纜正規化子串必命中；否則明確 unmatched，不會靜默消失', { iterations: 150 }, (r) => {
   const { SubmarineCable } = loadApp().window;
   const ids = ['taiwan-matsu-no-4', 'taiwan-penghu-kinmen-matsu-no-2-tpkm2', 'echo', 'optic-asia-1'];
   const norm = SubmarineCable.__test.normalize;
@@ -524,7 +524,7 @@ property('CABLE: token 若含任一電纜正規化子串必命中；否則明確
 // ----------------------------------------------------------
 // 10) 顯示文字/AI 判斷（相容舊版 text 內嵌 AI判斷： 格式）
 // ----------------------------------------------------------
-property('TEXT: parseShapeDisplayText 標題恆非空；「AI判斷：」從本文分離', { iterations: 120 }, (r) => {
+await property('TEXT: parseShapeDisplayText 標題恆非空；「AI判斷：」從本文分離', { iterations: 120 }, (r) => {
   const { shapeUtils } = loadApp().window;
   const raw = `${r.cjk(6)} - ${r.cjk(4)} - ${r.cjk(8)}`;
   const plain = shapeUtils.parseShapeDisplayText(raw);
@@ -534,6 +534,164 @@ property('TEXT: parseShapeDisplayText 標題恆非空；「AI判斷：」從本�
   assert(withAi.aiAnalysis.length > 0, 'AI 判斷未分離');
   assert(!withAi.mainText.includes('AI判斷'), 'AI 標記殘留在本文');
   assert(shapeUtils.parseShapeDisplayText('').title.length > 0, '空字串也要有標題');
+});
+
+// ----------------------------------------------------------
+// 11) 維基百科標題比對（修復 v0.6.4：只採標題真正涵蓋查詢的條目）
+// ----------------------------------------------------------
+await property('WIKI: normalizeForMatch 輸出小寫、無空白標點，且冪等', { iterations: 250 }, (r) => {
+  const { equipmentParser } = loadApp().window;
+  const s = r.text(30);
+  const out = equipmentParser.normalizeForMatch(s);
+  assert(out === out.toLowerCase(), '未小寫化');
+  assert(!/[\s\-_–—·・.,，、:：'"“”‘’()（）\[\]]/.test(out), `正規化後仍含標點：${out}`);
+  assert(equipmentParser.normalizeForMatch(out) === out, '冪等失敗');
+});
+
+await property('WIKI: isRelevantTitle 數字邊界安全（YLC-20 永不命中 YLC-2、HQ-1 永不命中 HQ-16）', { iterations: 300 }, (r) => {
+  const parser = loadApp().window.equipmentParser; // 類別方法綁 this，不可解構後裸call
+  const { isRelevantTitle, normalizeForMatch } = {
+    isRelevantTitle: (q, t) => parser.isRelevantTitle(q, t),
+    normalizeForMatch: s => parser.normalizeForMatch(s)
+  };
+  const digits = () => String(r.int(0, 999));
+  const prefix = r.pick(['YLC-', 'HQ-', 'PHL-', '東風-']);
+  const a = digits(), b = digits();
+  // 查詢較長（a+b）→ 標題只有 a：正規化後根本不含 → false
+  assert(!isRelevantTitle(prefix + a + b, prefix + a + ' 雷達'),
+    `較長查詢 ${prefix}${a}${b} 命中了 ${prefix}${a}`);
+  // 精確型號必命中；命中者必含正規化子串
+  assert(isRelevantTitle(prefix + a, prefix + a + ' 雷達'), `精確型號 ${prefix}${a} 應命中`);
+  if (isRelevantTitle(prefix + a, '某' + prefix + a + '型雷達')) {
+    const nq = normalizeForMatch(prefix + a);
+    assert(normalizeForMatch('某' + prefix + a + '型雷達').includes(nq), '命中但不含子串');
+  }
+});
+
+await property('WIKI: isRelevantTitle 對大小寫/空白/括號後綴不敏感；短於2字恒不命中', { iterations: 250 }, (r) => {
+  const { equipmentParser } = loadApp().window;
+  const q = r.pick(['HQ-9', 'J-20', 'KJ-500', 'YJ-12']);
+  const flip = [...q].map(c => (/[a-z]/.test(c) ? c.toUpperCase() : /[A-Z]/.test(c) ? c.toLowerCase() : c)).join('');
+  const title = `${q} 防空飛彈`;
+  assert(equipmentParser.isRelevantTitle(flip, title) === equipmentParser.isRelevantTitle(q, title), '大小寫影響判定');
+  const withSuffix = `${title}（中华人民共和国防空导弹）`;
+  assert(equipmentParser.isRelevantTitle(q, withSuffix) === equipmentParser.isRelevantTitle(q, title), '括號後綴影響判定');
+  assert(!equipmentParser.isRelevantTitle(q[0], title), '單字查詢不應命中');
+  assert(!equipmentParser.isRelevantTitle('', title), '空查詢不應命中');
+});
+
+await property('WIKI: searchWikipediaTitle 只回傳「標題涵蓋查詢」的條目，否則 null（v0.6.4 核心契約）', { iterations: 60 }, async (r) => {
+  const ctx = loadApp();
+  const parser = ctx.window.equipmentParser;
+  const noise = ['YLC-2 雷达', '空降兵军', '中华人民共和国军事', 'List of equipment', 'HQ-16'];
+  const cases = [
+    { q: 'YLC-20', pool: ['YLC-2 雷达', 'YLC-20型雷达', '雷达'], expect: 'YLC-20型雷达' },
+    { q: '空軍空降兵旅', pool: ['空降兵军', '中国人民解放军空军'], expect: null },
+    { q: 'HQ-9', pool: ['HQ-16', 'HQ-9'], expect: 'HQ-9' },
+    { q: '不存在型號XY', pool: noise, expect: null }
+  ];
+  const c = r.pick(cases);
+  // 打亂候選順序（搜尋 API 的排序不可信，實作必須掃全部而不是只看第一筆）
+  const pool = [...c.pool].sort(() => r.next() - 0.5);
+  ctx.sandbox.fetch = async () => ({ ok: true, json: async () => ({ query: { search: pool.map(t => ({ title: t })) } }) });
+  const hit = await ctx.sandbox.window.equipmentParser.searchWikipediaTitle(c.q, 'zh');
+  assert(hit === c.expect, `查詢「${c.q}」得到 ${hit}，期望 ${c.expect}（pool=${pool.join(', ')}）`);
+  if (hit) assert(parser.isRelevantTitle(c.q, hit), '回傳了不相干標題');
+});
+
+await property('WIKI: 消歧義候補恆過濾 消歧義/disambiguation/缺頁/轉指消歧義，且不超過 limit', { iterations: 40 }, async (r) => {
+  const ctx = loadApp();
+  const parser = ctx.window.equipmentParser;
+  const limit = r.int(1, 3);
+  const goods = ['東風導彈', '長劍導彈', '紅旗導彈', '鷹擊導彈'].slice(0, r.int(1, 4));
+  const bads = ['XX消歧義', 'Foo disambiguation', '已刪除條目', '二重消歧義頁'];
+  const raw = [...goods, ...bads].sort(() => r.next() - 0.5);
+  const missing = new Set(['已刪除條目']);
+  const disambigPages = new Set(['二重消歧義頁']);
+  ctx.sandbox.fetch = async (url) => {
+    if (url.includes('prop=links')) {
+      return { ok: true, json: async () => ({ query: { pages: { '1': { title: '頁', links: raw.map(t => ({ title: t })) } } } }) };
+    }
+    const pages = {};
+    raw.forEach((t, i) => {
+      pages[i] = missing.has(t) ? { title: t, missing: '' }
+        : disambigPages.has(t) ? { title: t, pageprops: { disambiguation: '' } }
+        : { title: t, pageprops: {} };
+    });
+    return { ok: true, json: async () => ({ query: { pages } }) };
+  };
+  const out = await parser.fetchDisambiguationCandidates('zh', '某頁', limit);
+  assert(Array.isArray(out) && out.length <= limit, `超過 limit：${out.length} > ${limit}`);
+  for (const cand of out) {
+    assert(!/(消歧義|disambiguation)/i.test(cand.title), `候補含消歧義：${cand.title}`);
+    assert(goods.includes(cand.title), `候補不是有效條目：${cand.title}`);
+    assert(cand.wikipediaUrl.startsWith('https://zh.wikipedia.org/zh-tw/'), '中文連結未走 zh-tw 正體路徑');
+    assert(new URL(cand.wikipediaUrl).host === 'zh.wikipedia.org', 'host 錯誤');
+    assert(cand.displayTitle.length > 0, '顯示標題為空');
+  }
+  // 有效條目足夠時必須取到 limit 個，不能無故丟棄
+  if (goods.length >= limit) assert(out.length === limit, `有效候補 ${goods.length} 個卻只回傳 ${out.length}`);
+  assert(parser === ctx.sandbox.window.equipmentParser);
+});
+
+await property('WIKI: 武器代號正規化——紅旗/红旗/鷹擊/東風 各種寫法都指向同一 API 查詢；YJ-12B→YJ-12', { iterations: 40 }, async (r) => {
+  const ctx = loadApp();
+  const parser = ctx.window.equipmentParser;
+  const code = String(r.int(1, 99)) + r.pick(['', 'A', 'B', 'C']);
+  const asked = [];
+  ctx.sandbox.fetch = async (url) => { asked.push(url); return { ok: false, status: 404 }; };
+  const variants = [`紅旗-${code}`, `红旗${code}`, `紅旗 ${code}`];
+  const urls = [];
+  for (const v of variants) {
+    asked.length = 0;
+    parser.cache.clear();
+    await parser.fetchWeaponInfo(v);
+    // 404 補救鏈（summary→redirect→search）都會打 fetch；第一筆必是 summary 查詢
+    assert(asked.length >= 1, '應至少一次請求');
+    const path = decodeURIComponent(new URL(asked[0]).pathname);
+    urls.push(path);
+    assert(path.endsWith(`/HQ-${code.toUpperCase()}`), `紅旗${code} 未正規化為 HQ-${code}：${path}`);
+  }
+  assert(urls[0] === urls[1] && urls[1] === urls[2], '三種繁簡/分隔寫法查出不同條目');
+  asked.length = 0;
+  parser.cache.clear();
+  await parser.fetchWeaponInfo('YJ-12B');
+  assert(decodeURIComponent(new URL(asked[0]).pathname).endsWith('/YJ-12'), 'YJ-12B 未折疊為 YJ-12');
+});
+
+await property('LINK: extractWikipediaLinksFromText 垃圾文字零誤配；條目連結去重、去 fragment、上限 2', { iterations: 200 }, (r) => {
+  const { equipmentParser } = loadApp().window;
+  for (let i = 0; i < 5; i++) {
+    const junk = r.text(80);
+    const out = equipmentParser.extractWikipediaLinksFromText(junk);
+    assert(out.length <= 2, `垃圾文字誤配：${JSON.stringify(out)}`);
+    if (!junk.includes('wikipedia.org/wiki/')) assert(out.length === 0, '無 wiki 連結卻有結果');
+    for (const item of out) {
+      assert(/^[a-z]{2,3}$/.test(item.lang) && item.title.length > 0 && !item.title.includes('#'), `格式不符：${JSON.stringify(item)}`);
+    }
+  }
+  const dup = 'https://zh.wikipedia.org/wiki/A https://zh.wikipedia.org/wiki/A#sec https://zh.wikipedia.org/wiki/A https://en.wikipedia.org/wiki/B https://de.wikipedia.org/wiki/C';
+  const out2 = equipmentParser.extractWikipediaLinksFromText(dup);
+  assert(out2.length === 2, `上限失效：${out2.length}`);
+  assert(out2[0].title === 'A' && !out2[0].title.includes('#'), 'fragment 未去除或去重失敗');
+});
+
+await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換），任一非有限值整組拒絕', { iterations: 200 }, (r) => {
+  const { shapeUtils } = loadApp().window;
+  const f = () => (r.int(-179, 179) + r.next()).toFixed(4);
+  const [w, s, e, n] = [f(), f(), f(), f()]; // 刻意允許 w>e、s>n
+  const parsed = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${w},${s},${e},${n}`));
+  assert(parsed.shapes.length === 1, '合法四數應成圖');
+  const b = parsed.shapes[0].bounds;
+  assert(b.west === Number(w) && b.south === Number(s) && b.east === Number(e) && b.north === Number(n),
+    `位置對應錯誤：${JSON.stringify(b)} vs ${w},${s},${e},${n}`);
+  const bad = r.pick(['abc', '', 'NaN']);
+  for (let i = 0; i < 4; i++) {
+    const parts = [w, s, e, n];
+    parts[i] = bad;
+    const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
+    assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
+  }
 });
 
 process.exit(summary());
