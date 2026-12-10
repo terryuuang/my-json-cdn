@@ -8,7 +8,7 @@
 // 每個 property 名稱都標註它保護的修复/不變量，對應說明見 INVARIANTS.md。
 // ==========================================================
 import { property, assert, summary, Rand } from './harness.mjs';
-import { loadApp, createContext, load } from './load.mjs';
+import { loadApp, createContext, load, loadOSM } from './load.mjs';
 
 const DEFAULT_RED = '#ef4444';
 
@@ -692,6 +692,47 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
     const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
     assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
   }
+});
+
+// ----------------------------------------------------------
+// 10) OSM 外部資料注入面（osm_facilities.js — INVARIANTS L）
+// OSM tag 值是全球任何編輯者可改的外部資料；popup/marker 走 innerHTML，
+// 依站內慣例（map_state.escapeHtml）文字位一律跳脫。
+// ----------------------------------------------------------
+function osmFeature(props) {
+  return { geometry: { type: 'Point', coordinates: [121.5, 25] }, properties: props };
+}
+
+await property('OSM: popup/marker 的外部文字恆以 escapeHtml 形態出現，原始文字不得直接開標籤', { iterations: 200, seed: 20261210 }, (r) => {
+  const ctx = loadOSM();
+  const { createPopup, createMarker, escapeHtml } = ctx.sandbox;
+  assert(typeof createPopup === 'function' && typeof escapeHtml === 'function', 'loadOSM 載入組合不完整');
+  const junk = r.pick(['<img src=x onerror=alert(1)>', '"><svg onload=1>', '&', '"', '<', '>', "'"]);
+  const name = r.cjk(0, 6) + junk + r.text(0, 12);
+  const operator = junk + r.cjk(0, 4);
+  const feature = osmFeature({ name, operator, osmType: 'node', osmId: 123 });
+  const popup = createPopup(feature, 'hospital');
+  assert(popup.includes(escapeHtml(name)), `name 未以跳脫形態出現：${JSON.stringify(name)}`);
+  assert(popup.includes(escapeHtml(operator)), `operator 未以跳脫形態出現：${JSON.stringify(operator)}`);
+  // 具辨識度的注入子串若以原始形態出現在 popup，代表它進了 innerHTML 而未跳脫
+  if (junk.includes('<') && junk.length > 4) {
+    assert(!popup.includes(junk), `注入子串原始形態仍在外：${JSON.stringify(junk)}`);
+    const marker = createMarker('hospital', { name });
+    assert(marker.html.includes(escapeHtml(name)), `marker label 未跳脫：${JSON.stringify(name)}`);
+    assert(!marker.html.includes(junk), `marker label 注入子串未跳脫：${JSON.stringify(junk)}`);
+  }
+});
+
+await property('OSM: 具體反例 <img onerror> 在 popup 與 marker 均不成為實標籤', { iterations: 1 }, () => {
+  const ctx = loadOSM();
+  const { createPopup, createMarker } = ctx.sandbox;
+  const evil = '<img src=x onerror=alert(document.domain)>';
+  const popup = createPopup(osmFeature({ name: evil, osmType: 'way', osmId: 1 }), 'school');
+  assert(popup.includes('&lt;img'), 'popup 未跳脫');
+  assert(!popup.includes(evil), 'popup 仍含原始注入字串');
+  const marker = createMarker('school', { name: evil });
+  assert(marker.html.includes('&lt;img'), 'marker 未跳脫');
+  assert(!marker.html.includes(evil), 'marker 仍含原始注入字串');
 });
 
 process.exit(summary());

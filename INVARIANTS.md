@@ -208,6 +208,19 @@ w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧�
 測試：`SHAPE: bbox 恆等 w,s,e,n 位置對應`；垃圾值整組拒絕由
 `SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形` 一併涵蓋。
 
+## L. OSM 外部文字跳脫（osm_facilities.js — 未覆蓋模組補測，2026-12）
+
+**L1. ✅ 進入 popup/marker innerHTML 的 OSM 外部文字（name、operator）恆以
+`escapeHtml` 形態出現；具辨識度的注入子串（`<img … onerror=…>` 級）不得以原始形態外現。**
+OSM tag 值是全球任何編輯者可改的資料，與 URL 參數同屬攻擊面；站內 geo_shapes、
+markers_render、notes、ais_snapshot 的 popup 文字位一律經 `map_state.escapeHtml`，
+唯 osm_facilities.js 的 `createMarker` label 與 `createPopup` 名稱／運營者直接插值，
+屬慣例違反（pentest 級）。反例：任一 OSM 設施命名為 `<img src=x onerror=alert(1)>`
+即在所有觀看者的頁面執行腳本。
+測試：`OSM: popup/marker 的外部文字恆以 escapeHtml 形態出現…`、
+`OSM: 具體反例 <img onerror> 在 popup 與 marker 均不成為實標籤`。
+座標連結 `lat,lon` 與 `osmType/osmId` 為數字／枚舉，維持原樣。
+
 ## I. 已知不變量違例總表（反例存檔）
 
 | # | 宣稱 | 狀態 | 反例 |
@@ -226,7 +239,7 @@ K1 由屬性測試抓出，屬真實 bug，已修復並由測試反轉保護。
 ## 執行
 
 ```bash
-node tests/property/run.mjs        # 37 個性質、約 4,800 筆隨機樣本，<3 秒
+node tests/property/run.mjs        # 39 個性質、約 5,200 筆隨機樣本，<5 秒
 python3 -m unittest discover -s tests   # MND 解析器（Python 側）
 ```
 

@@ -64,7 +64,7 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
       addTo() { return this; }, removeLayer() { return this; }
     }),
     latLngBounds: () => ({ isValid: () => false, extend() { return this; } }),
-    divIcon: () => ({}),
+    divIcon: (opts) => opts,
     DomEvent: { disableClickPropagation() {}, disableScrollPropagation() {} }
   };
   const sandbox = vm.createContext({
@@ -72,7 +72,9 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
     URL, URLSearchParams, TextDecoder,
     navigator: { userAgent, onLine: true },
     localStorage, AbortController, DOMParser,
-    setTimeout, clearTimeout, Promise, performance
+    setTimeout, clearTimeout, Promise, performance,
+    // osm_facilities.js 載入即進 initOSM() 的輪詢；沙箱不需要真的輪詢回呼
+    setInterval: () => 0, clearInterval: () => {}
   });
   return { sandbox, window, document };
 }
@@ -93,5 +95,14 @@ export function loadApp(env = {}) {
   load(ctx, 'markers_render.js');
   load(ctx, 'submarine_cable.js');
   load(ctx, 'equipment_parser.js');
+  return ctx;
+}
+
+// OSM 圖層模組的最小可載入組合：escapeHtml 由 map_state.js 以全域提供（正式站腳本順序亦然）
+export function loadOSM(env = {}) {
+  const ctx = createContext(env);
+  load(ctx, 'url_params.js');
+  load(ctx, 'map_state.js');
+  load(ctx, 'osm_facilities.js');
   return ctx;
 }
