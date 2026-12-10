@@ -344,7 +344,8 @@ function toGeoJSON(overpassData, facilityType) {
     if (!FACILITY_TYPES[facilityType].tags.some(tag => el.tags?.[tag.key] === tag.value)) return;
 
     let geometry = null;
-    if (el.type === 'node' && el.lat && el.lon) {
+    // lat/lon 為 0（赤道/本初子午線）是合法座標，truthiness 會把 0 當缺值丟點
+    if (el.type === 'node' && Number.isFinite(el.lat) && Number.isFinite(el.lon)) {
       geometry = { type: 'Point', coordinates: [el.lon, el.lat] };
     } else if (el.type === 'way' && el.nodes?.length >= 2) {
       const coords = el.nodes.map(id => {
@@ -439,7 +440,8 @@ function createPopup(feature, type) {
 
   // 建立筆記按鈕 HTML
   let noteButtonHtml = '';
-  if (lat && lon && window.Notes && typeof window.Notes.getNoteButtonHtml === 'function') {
+  // 0 是合法緯/經度：連結與筆記按鈕的判斷必須用「是否缺值」而不是 truthiness
+  if (lat !== null && lon !== null && window.Notes && typeof window.Notes.getNoteButtonHtml === 'function') {
     const featureId = `osm_${props.osmType}_${props.osmId}`;
     noteButtonHtml = window.Notes.getNoteButtonHtml({
       type: 'osm',
@@ -451,7 +453,7 @@ function createPopup(feature, type) {
     });
   }
 
-  return `<div class="osm-popup" style="min-width:250px"><h3 style="margin:0 0 10px 0;color:${def.color};font-size:16px;display:flex;align-items:center"><i class="bi ${iconClass}" style="font-size:20px;margin-right:6px;"></i>${displayName}</h3><div style="margin:10px 0;font-size:13px">${props.name ? `<div><strong>名稱:</strong> ${displayName}</div>` : ''}${displayOperator ? `<div><strong>運營者:</strong> ${displayOperator}</div>` : ''}</div><div style="margin:10px 0;padding-top:10px;border-top:1px solid #ddd;font-size:12px;color:#666"><div><strong>來源:</strong> OpenStreetMap</div><div><strong>ID:</strong> ${props.osmType}/${props.osmId}</div></div>${lat && lon ? `<div style="margin-top:12px;display:flex;gap:8px"><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" style="flex:1;padding:8px;background:#4285f4;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">Google Maps</a><a href="https://www.openstreetmap.org/${props.osmType}/${props.osmId}" target="_blank" style="flex:1;padding:8px;background:#7ebc6f;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">OSM</a></div>` : ''}${noteButtonHtml ? `<div class="popup-actions">${noteButtonHtml}</div>` : ''}</div>`;
+  return `<div class="osm-popup" style="min-width:250px"><h3 style="margin:0 0 10px 0;color:${def.color};font-size:16px;display:flex;align-items:center"><i class="bi ${iconClass}" style="font-size:20px;margin-right:6px;"></i>${displayName}</h3><div style="margin:10px 0;font-size:13px">${props.name ? `<div><strong>名稱:</strong> ${displayName}</div>` : ''}${displayOperator ? `<div><strong>運營者:</strong> ${displayOperator}</div>` : ''}</div><div style="margin:10px 0;padding-top:10px;border-top:1px solid #ddd;font-size:12px;color:#666"><div><strong>來源:</strong> OpenStreetMap</div><div><strong>ID:</strong> ${props.osmType}/${props.osmId}</div></div>${lat !== null && lon !== null ? `<div style="margin-top:12px;display:flex;gap:8px"><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" style="flex:1;padding:8px;background:#4285f4;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">Google Maps</a><a href="https://www.openstreetmap.org/${props.osmType}/${props.osmId}" target="_blank" style="flex:1;padding:8px;background:#7ebc6f;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">OSM</a></div>` : ''}${noteButtonHtml ? `<div class="popup-actions">${noteButtonHtml}</div>` : ''}</div>`;
 }
 
 // 渲染圖層到地圖
@@ -508,6 +510,10 @@ function calculateBounds(center, radiusKm) {
 }
 
 // 計算 SHAPE 的中心點
+// K1 不變量（INVARIANTS.md）：空白座標欄位恆為 NaN 而不是 0——Number('') === 0 會把
+// 漏打欄位靜默拉到赤道/本初子午線。與 shape_utils.js 的 toNum 同源，此模組是第二套實作。
+const toCoordNum = v => (v === null || v === undefined || String(v).trim() === '') ? NaN : Number(v);
+
 function calculateShapeCenter(urlParams) {
   const shapeType = urlParams.get('shape');
 
@@ -522,7 +528,7 @@ function calculateShapeCenter(urlParams) {
 
   const parsePointList = (value) => {
     return (value || '').split(';').map(p => {
-      const [lng, lat] = p.split(',').map(Number);
+      const [lng, lat] = p.split(',').map(toCoordNum);
       return { lat, lng };
     }).filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));
   };
@@ -540,7 +546,7 @@ function calculateShapeCenter(urlParams) {
   } else if (shapeType === 'sector') {
     const sectorStr = urlParams.get('sector');
     if (sectorStr) {
-      const [lng, lat] = sectorStr.split(',').map(Number);
+      const [lng, lat] = sectorStr.split(',').map(toCoordNum);
       if (!isNaN(lat) && !isNaN(lng)) {
         return { lat, lng };
       }
@@ -548,7 +554,7 @@ function calculateShapeCenter(urlParams) {
   } else if (shapeType === 'bbox') {
     const bbox = urlParams.get('bbox');
     if (bbox) {
-      const [w, s, e, n] = bbox.split(',').map(Number);
+      const [w, s, e, n] = bbox.split(',').map(toCoordNum);
       if (!isNaN(w) && !isNaN(s) && !isNaN(e) && !isNaN(n)) {
         return { lat: (s + n) / 2, lng: (w + e) / 2 };
       }
@@ -586,7 +592,7 @@ function calculateShapeCenter(urlParams) {
 
     const circleStr = urlParams.get('circle');
     if (circleStr) {
-      const [lng, lat] = circleStr.split(',').map(Number);
+      const [lng, lat] = circleStr.split(',').map(toCoordNum);
       if (!isNaN(lat) && !isNaN(lng)) {
         return { lat, lng };
       }
@@ -594,7 +600,7 @@ function calculateShapeCenter(urlParams) {
 
     const sectorStr = urlParams.get('sector');
     if (sectorStr) {
-      const [lng, lat] = sectorStr.split(',').map(Number);
+      const [lng, lat] = sectorStr.split(',').map(toCoordNum);
       if (!isNaN(lat) && !isNaN(lng)) {
         return { lat, lng };
       }

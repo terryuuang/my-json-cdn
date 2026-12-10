@@ -8,7 +8,7 @@
 // 每個 property 名稱都標註它保護的修复/不變量，對應說明見 INVARIANTS.md。
 // ==========================================================
 import { property, assert, summary, Rand } from './harness.mjs';
-import { loadApp, createContext, load } from './load.mjs';
+import { loadApp, createContext, load, loadOSM } from './load.mjs';
 
 const DEFAULT_RED = '#ef4444';
 
@@ -692,6 +692,82 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
     const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
     assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
   }
+});
+
+// ----------------------------------------------------------
+// 10) 座標空白/零值不變量的跨模組回歸（osm_facilities.js — INVARIANTS K2/K3/M1）
+// shape_utils 的 toNum 修復（K1，v0.8.0）沒有同步到 osm_facilities 第二套座標實作；
+// 且 truthiness 判斷把 lat=0/lon=0（合法座標）當缺值。
+// ----------------------------------------------------------
+await property('OSM: bbox/sector/circle 任一空白座標欄整組拒絕（K1 跨模組，恆不被靜默當成 0）', { iterations: 200, seed: 20261211 }, (r) => {
+  const ctx = loadOSM();
+  const { calculateShapeCenter } = ctx.sandbox;
+  assert(typeof calculateShapeCenter === 'function', 'loadOSM 組合不完整');
+  const f = () => (r.int(-179, 179) + r.next()).toFixed(4);
+  const bad = r.pick(['', '  ', 'abc', 'NaN']);
+  const [w, s, e, n] = [f(), f(), f(), f()];
+  for (let i = 0; i < 4; i++) {
+    const parts = [w, s, e, n];
+    parts[i] = bad;
+    const c = calculateShapeCenter(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
+    assert(c === null, `bbox 第 ${i} 位為 ${JSON.stringify(bad)} 未整組拒絕：${JSON.stringify(c)}`);
+  }
+  const c2 = calculateShapeCenter(new URLSearchParams(`shape=sector&sector=${f()},${bad},90`));
+  assert(c2 === null, `sector 空白 lat 未被拒絕：${JSON.stringify(c2)}`);
+});
+
+await property('OSM: line/polygon 點清單的空白欄點不參與中心平均（0 不是缺值標記）', { iterations: 200, seed: 20261212 }, (r) => {
+  const ctx = loadOSM();
+  const { calculateShapeCenter } = ctx.sandbox;
+  const pts = [];
+  let sumLng = 0, sumLat = 0;
+  const N = r.int(1, 5);
+  for (let i = 0; i < N; i++) {
+    const lng = Number((r.int(115, 125) + r.next()).toFixed(4));
+    const lat = Number((r.int(20, 28) + r.next()).toFixed(4));
+    pts.push(`${lng},${lat}`);
+    sumLng += lng; sumLat += lat;
+  }
+  const withBlank = pts.concat([`${(r.int(115, 125) + r.next()).toFixed(4)},`]);
+  const c = calculateShapeCenter(new URLSearchParams(`shape=line&line=${withBlank.join(';')}`));
+  assert(c && Math.abs(c.lng - sumLng / N) < 1e-9 && Math.abs(c.lat - sumLat / N) < 1e-9,
+    `空白欄點被當成 0 拉中心：${JSON.stringify(c)}，應為 ${sumLat / N},${sumLng / N}`);
+});
+
+await property('OSM: lat=0 / lon=0 是合法座標——節點不被丟棄、popup 外链不缺', { iterations: 1 }, () => {
+  const ctx = loadOSM();
+  const { toGeoJSON, createPopup } = ctx.sandbox;
+  const data = { elements: [
+    { type: 'node', id: 1, lat: 0, lon: 121.5, tags: { amenity: 'school' } },
+    { type: 'node', id: 2, lat: 24.5, lon: 0, tags: { amenity: 'school' } },
+    { type: 'node', id: 3, lat: 0, lon: 0, tags: { amenity: 'school' } }
+  ] };
+  const fc = toGeoJSON(data, 'school');
+  assert(fc.features.length === 3, `零值節點被丟棄：${fc.features.length}/3`);
+  const popup1 = createPopup(fc.features[0], 'school');
+  assert(popup1.includes('maps?q=0,121.5'), 'lat=0 的 Google Maps 連結被 truthiness 吞掉');
+  const popup2 = createPopup(fc.features[1], 'school');
+  assert(popup2.includes('maps?q=24.5,0'), 'lon=0 的 Google Maps 連結被 truthiness 吞掉');
+  assert(popup2.includes('openstreetmap.org/node/2'), 'lat=24.5/lon=0 的 OSM 連結被吞掉');
+});
+
+await property('OSINT 試算表: 空白架次欄視為缺值恆不計為零；僅收非負整數', { iterations: 200, seed: 20261213 }, (r) => {
+  const ctx = createContext();
+  load(ctx, 'osint_data.js');
+  const parse = ctx.window.OsintData.parseSheetRows;
+  assert(typeof parse === 'function', 'parseSheetRows 匯出缺失');
+  const lines = ['"日期","星期","架次"'];
+  const good = [];
+  for (let i = 0; i < r.int(3, 8); i++) {
+    const m = r.int(1, 12), d = r.int(1, 28), y = 2026, c = r.int(0, 60);
+    lines.push(`"${m}/${d}/${y}","x","${c}"`);
+    good.push(c);
+  }
+  lines.push('"3/15/2026","x",""', '"3/16/2026","x","2.5"', '"3/17/2026","x","-3"', '"3/18/2026","x","abc"');
+  const rows = parse(lines.join('\n'));
+  assert(rows.length === good.length, `缺值/垃圾欄位數不符：${rows.length} vs ${good.length}`);
+  assert(rows.every(row => Number.isInteger(row.count) && row.count >= 0), '非負整數之外的值混入');
+  assert(rows.reduce((a, row) => a + row.count, 0) === good.reduce((a, c) => a + c, 0), '總和不等——缺值被當成數字进出');
 });
 
 process.exit(summary());

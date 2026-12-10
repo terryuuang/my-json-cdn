@@ -213,8 +213,10 @@
     const rows = parseCsv(csv).slice(1);
     return rows.map(cells => {
       const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((cells[0] || '').trim());
-      const count = Number((cells[2] || '').trim());
-      if (!match || !Number.isFinite(count)) return null;
+      // 缺值不等於零：架次欄空白視為缺資料（頁面宣稱「缺日不計為零」）；僅收非負整數
+      const rawCount = (cells[2] || '').trim();
+      const count = Number(rawCount);
+      if (!match || rawCount === '' || !Number.isInteger(count) || count < 0) return null;
       const [, month, day, year] = match;
       return {
         date: `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`,
@@ -384,5 +386,5 @@
       content.replaceChildren(node('p', navigator.onLine ? '資料暫時無法載入，請按「更新」重試。' : '目前離線，請連線後再更新資料。'));
     } finally { clearTimeout(timer); }
   }
-  window.OsintData = { open, close };
+  window.OsintData = { open, close, parseSheetRows };
 })();
