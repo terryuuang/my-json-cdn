@@ -9,6 +9,7 @@
 // ==========================================================
 import { property, assert, summary, Rand } from './harness.mjs';
 import { loadApp, createContext, load } from './load.mjs';
+import { createSwContext, okFetch } from './sw_harness.mjs';
 
 const DEFAULT_RED = '#ef4444';
 
@@ -692,6 +693,152 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
     const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
     assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
   }
+});
+
+// ----------------------------------------------------------
+// Service Worker（sw.js — 2026-12-10 正式審查：203 行快取規則從零測試到行為級覆蓋）
+// ----------------------------------------------------------
+const SW_ORIGIN = 'https://atlas.test';
+
+await property('SW: install 原子預載——全成功時核心資源與主資料入庫（帶快取時間戳）；任一資源失敗 install 拒絕、不換上新版', { iterations: 30 }, async (r) => {
+  const fetchOk = okFetch();
+  const ctx = createSwContext({ fetchImpl: fetchOk });
+  const install = await ctx.fireInstall();
+  await install.done;
+  assert(install.waits.length === 1 && install.waits[0] !== undefined, 'install 未 registration waitUntil');
+  const shell = ctx.stores.get(ctx.scope.CACHE_NAME);
+  assert(shell && shell.size === ctx.scope.ASSETS.length, `預載不完整：${shell && shell.size}/${ctx.scope.ASSETS.length}`);
+  const data = ctx.stores.get(ctx.scope.DATA_CACHE);
+  const mainUrl = SW_ORIGIN + ctx.scope.MAIN_DATA;
+  assert(data && data.has(mainUrl), '主資料未預熱');
+  assert(/^\d{4}-\d{2}-\d{2}T/.test(data.get(mainUrl).headers.get('X-Atlas-Cached-At')), '缺快取時間戳');
+  await install.waits[0];
+
+  const badUrl = new URL(r.pick(ctx.scope.ASSETS), SW_ORIGIN).href;
+  const fetchBad = okFetch({ failOn: url => url === badUrl });
+  const ctx2 = createSwContext({ fetchImpl: fetchBad });
+  const install2 = await ctx2.fireInstall();
+  const results = await install2.done;
+  assert(results.some(s => s.status === 'rejected'), '單點失敗未讓 install 拒絕（原子性破產）');
+});
+
+await property('SW: activate 只清理 apeintel-atlas- 前綴的舊版本快取；資料庫與無關快取保留、完成 claim', { iterations: 30 }, async (r) => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const staleShell = `apeintel-atlas-shell-v0.0.${r.int(1, 9)}`;
+  const staleData = `apeintel-atlas-data-v${r.int(2, 9)}`;
+  ctx.stores.set(staleShell, new Map());
+  ctx.stores.set(staleData, new Map());
+  ctx.stores.set('leaflet-tile-cache', new Map());
+  ctx.stores.set(ctx.scope.DATA_CACHE, new Map());
+  const activate = await ctx.fireActivate();
+  await activate.done;
+  const keys = new Set(ctx.stores.keys());
+  assert(!keys.has(staleShell) && !keys.has(staleData), `舊版本未清理：${[...keys]}`);
+  assert(keys.has(ctx.scope.DATA_CACHE) && keys.has('leaflet-tile-cache'), '不該留的被刪了');
+  assert(ctx.stats.claims === 1, '未 claim');
+});
+
+await property('SW: fetch 路由分類——navigate 回 shell、資源查快取、geojson 無 query 走 SWR；帶 query/data 目錄/外部/非 GET 一律直通', { iterations: 40 }, async (r) => {
+  const fetchImpl = okFetch();
+  const ctx = createSwContext({ fetchImpl });
+  const install = await ctx.fireInstall();
+  await install.done;
+  const mk = (url, init = {}) => new ctx.Request(url, init);
+
+  const nav = ctx.fireFetch(mk(`${SW_ORIGIN}/shape/circle?x=1`, { mode: 'navigate' }));
+  assert(nav.responded, 'navigate 未回應 shell');
+  assert((await nav.responded).status === 200, 'shell 回應異常');
+
+  const assetUrl = new URL(r.pick(ctx.scope.ASSETS), SW_ORIGIN).href;
+  const asset = ctx.fireFetch(mk(assetUrl));
+  assert(asset.responded && (await asset.responded).status === 200, `資產 ${assetUrl} 未從快取服務`);
+
+  const dataPath = `${SW_ORIGIN}/geojson/r${r.int(100, 999)}.geojson`;
+  const before = fetchImpl.calls.length;
+  const data = ctx.fireFetch(mk(dataPath));
+  assert(data.responded, 'geojson 未接管');
+  assert((await data.responded).status === 200, 'geojson 回應異常');
+  await data.done;
+  assert(fetchImpl.calls.length > before, 'SWR 未背景刷新');
+
+  for (const [label, req] of [
+    ['帶 query', mk(`${dataPath}?v=${r.int(1, 9)}`)],
+    ['data 目錄', mk(`${SW_ORIGIN}/data/mnd_activity.json`)],
+    ['外部資源', mk(`https://tiles.example/${r.int(1, 9)}.png`)],
+    ['非 GET', mk(dataPath, { method: 'POST' })],
+    ['非 http', mk('blob:null/xyz')]
+  ]) {
+    const ev = ctx.fireFetch(req);
+    assert(!ev.responded, `${label} 不應被攔截`);
+  }
+});
+
+await property('SW: 資料快取有界——主資料恆留、附加檔僅保留最近 24 筆、最舊先逐出（AGENTS.md 契約）', { iterations: 20 }, async (r) => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const dataStore = new Map();
+  const mainUrl = SW_ORIGIN + ctx.scope.MAIN_DATA;
+  dataStore.set(mainUrl, new Response('{}', { status: 200 }));
+  const extraCount = 24 + r.int(1, 8);
+  const extras = [];
+  for (let i = 0; i < extraCount; i++) {
+    const url = `${SW_ORIGIN}/geojson/e${i}.geojson`;
+    extras.push(url);
+    dataStore.set(url, new Response('{}', { status: 200 }));
+  }
+  ctx.stores.set(ctx.scope.DATA_CACHE, dataStore);
+  const ev = ctx.fireFetch(new ctx.Request(mainUrl));
+  assert((await ev.responded).status === 200, '主資料應命中快取');
+  await ev.done;
+  const live = new Set(dataStore.keys());
+  assert(live.has(mainUrl), '主資料被逐出');
+  const liveExtras = extras.filter(u => live.has(u));
+  assert(liveExtras.length === 24, `附加檔應留 24 筆，實留 ${liveExtras.length}`);
+  assert(!live.has(extras[0]) && live.has(extras[extras.length - 1]), '逐出順序非最舊先');
+});
+
+await property('SW: 通訊協定——GET_VERSION 與快取版本一致、OFFLINE_STATUS 如實回報、CLEAR_CACHE 只清資料庫、CHECK_UPDATE 觸發註冊更新', { iterations: 20 }, async () => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const install = await ctx.fireInstall();
+  await install.done;
+
+  let m = ctx.fireMessage({ type: 'GET_VERSION' });
+  assert(m.messages[0]?.version === ctx.scope.APP_VERSION, '版本回覆不符');
+  assert(ctx.scope.CACHE_NAME.endsWith(`v${ctx.scope.APP_VERSION}`), '快取名稱與版本脫鉤');
+
+  m = ctx.fireMessage({ type: 'OFFLINE_STATUS' });
+  await m.done;
+  assert(m.messages[0]?.ready === true && /^\d{4}-/.test(m.messages[0]?.cachedAt), '離線狀態誤報就緒');
+
+  const fresh = createSwContext({ fetchImpl: okFetch() });
+  m = fresh.fireMessage({ type: 'OFFLINE_STATUS' });
+  await m.done;
+  assert(m.messages[0]?.ready === false, '空庫存誤報就緒');
+
+  m = ctx.fireMessage({ type: 'CLEAR_CACHE' });
+  await m.done;
+  assert(!ctx.stores.has(ctx.scope.DATA_CACHE), 'CLEAR_CACHE 未清資料庫');
+  assert(ctx.stores.has(ctx.scope.CACHE_NAME), 'CLEAR_CACHE 誤刪 shell');
+
+  m = ctx.fireMessage({ type: 'CHECK_UPDATE' });
+  await m.done;
+  assert(ctx.stats.updates === 1, 'CHECK_UPDATE 未觸發 registration.update');
+});
+
+await property('SW: 舊網域退場——install 零預載直接 skipWaiting、activate 清空全部快取並解除註冊、fetch 全直通', { iterations: 10 }, async () => {
+  const probe = createSwContext({ fetchImpl: okFetch() });
+  const fetchImpl = okFetch();
+  const ctx = createSwContext({ hostname: probe.scope.LEGACY_HOST, fetchImpl });
+  const install = await ctx.fireInstall();
+  await install.done;
+  assert(ctx.stats.skips === 1, 'legacy install 未 skipWaiting');
+  assert(fetchImpl.calls.length === 0, 'legacy 不應預載任何資源');
+  ctx.stores.set('apeintel-atlas-shell-v1', new Map());
+  const activate = await ctx.fireActivate();
+  await activate.done;
+  assert(ctx.stores.size === 0, 'legacy activate 未清空快取');
+  assert(ctx.stats.unregistered === 1, '未解除註冊');
+  const ev = ctx.fireFetch(new ctx.Request(`https://${probe.scope.LEGACY_HOST}/`, { mode: 'navigate' }));
+  assert(!ev.responded, 'legacy fetch 不應攔截');
 });
 
 process.exit(summary());

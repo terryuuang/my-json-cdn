@@ -217,16 +217,49 @@ w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧�
 | G2a | 格式化後的文字恆非空 | ⚠️ 打破 | 全空白輸入 → `''`（正確行為，宣稱本身過強） |
 | D3a | 方位角區間判斷無浮點誤差 | ⚠️ 打破 | start=339 → 反算 338.99999999999886（1e-12 度） |
 | K1 | 空白座標欄位不會靜默變成 0 | ✅ 已修復 | `Number('')===0` → v0.8.0 改 `toNum()`，空白→NaN 整組拒絕 |
+| O4 | sw.js 快取規則從零測試到行為級覆蓋 | ✅ 已補測 | 2026-12-10 `sw_harness.mjs` 6 性質；變異驗證（保留數 24→30）抓到反例 |
 
 前四條判定為**可接受的設計取捨**，不修改產品碼；測試斷言按真實邊界改寫，反例由本檔存檔。
 K1 由屬性測試抓出，屬真實 bug，已修復並由測試反轉保護。
 
 ---
 
+## O. Service Worker（`sw.js`）：快取規則的行為不變量（2026-12-10 補測，原零測試）
+
+**O1. ✅ install 預載是原子的：任一核心資源失敗即整個 install 拒絕，
+半套快取不會替換可用的離線安裝；成功時全部資源與主資料入庫，主資料帶快取時間戳。**
+*證明*：`cache.addAll` 的批次拒絕語意＋測試以隨機單點失敗驗證 waitUntil 拒絕；
+成功路徑斷言 shell 庫存恰為 ASSETS 全量、`X-Atlas-Cached-At` 為 ISO 時間。
+測試：`SW: install 原子預載`。
+
+**O2. ✅ activate 只刪 `apeintel-atlas-` 前綴的舊版本快取；當前 shell、資料庫與
+無關快取保留；舊網域（LEGACY_HOST）則清空全部並解除註冊。**
+*證明*：filter 條件 `startsWith('apeintel-atlas-') && key !== CACHE_NAME && key !== DATA_CACHE`；
+測試注入隨機舊版 shell/data 名稱與無關快取驗證邊界。測試：`SW: activate 只清理…`、`SW: 舊網域退場`。
+
+**O3. ✅ fetch 路由完全分類：同源 navigate→shell 快取、精確資產清單→快取、
+本地發佈的 `.geojson/.json`（無 query）→SWR＋背景刷新；帶 query、`/data/` 目錄、
+外部資源、非 GET、非 http 一律直通網路（舊觀測不會偽裝成即時資料）。**
+測試：`SW: fetch 路由分類`。
+
+**O4. ✅ 資料快取有界：主資料（`MAIN_DATA`）恆保留，附加檔案僅留最近 24 筆、最舊先逐出。**
+*證明*：`extras.slice(0, max(0, len-24))`；測試預載 25–32 筆附加檔驗證保留數與逐出順序。
+測試：`SW: 資料快取有界`。變異驗證：保留數 24 改成 30，性質即出反例。
+
+**O5. ✅ 通訊協定欄位恆不變：`GET_VERSION.version === APP_VERSION`（且與快取名稱同版本）、
+`OFFLINE_STATUS` 只在主資料入庫時 ready、`CLEAR_CACHE` 只清資料庫誤不了 shell、
+`CHECK_UPDATE` 觸發 registration.update。**
+測試：`SW: 通訊協定`。改動 `APP_VERSION`/快取名規則時這組測試是守門員。
+
+測試基建：`tests/property/sw_harness.mjs` 把上線 `sw.js` 原檔放進 Node vm，
+注入可控 fetch/caches/self 假件（同 `load.mjs` 的「測上線那份碼」哲學，零依賴）。
+
+---
+
 ## 執行
 
 ```bash
-node tests/property/run.mjs        # 37 個性質、約 4,800 筆隨機樣本，<3 秒
+node tests/property/run.mjs        # 43 個性質（37 純函式＋6 SW 行為）、約 4,800 筆隨機樣本，<3 秒
 python3 -m unittest discover -s tests   # MND 解析器（Python 側）
 ```
 
