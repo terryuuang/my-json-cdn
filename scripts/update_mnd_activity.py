@@ -59,7 +59,19 @@ def parse_report(html, url):
     dates = re.findall(r'(\d{2,3})年(\d{1,2})月(\d{1,2})日', text)
     if len(dates) < 2:
         raise ValueError(f'Missing observation dates: {url}')
-    start, end = [date(int(y) + 1911, int(m), int(d)).isoformat() for y, m, d in dates[:2]]
+
+    def report_date(y, m, d):
+        # 民國年 sanity 守門：西曆「2026年」會被 (\d{2,3})年 貪婪匹配成 '026' → 1937，
+        # 靜默錯年會污染 90 筆視窗與 latest 判日。來源日付格式變動時 fail-closed：
+        # 保留舊快照並讓 workflow 失敗可見，不無聲誤判年代。
+        year = int(y) + 1911
+        if not 1946 <= year <= 2100:
+            raise ValueError(f'Out-of-range Minguo year ({y}年): {url}')
+        return date(year, int(m), int(d)).isoformat()
+
+    start, end = [report_date(y, m, d) for y, m, d in dates[:2]]
+    if start > end:
+        raise ValueError(f'Reversed period dates: {url}')
 
     def number(pattern):
         match = re.search(pattern, text)

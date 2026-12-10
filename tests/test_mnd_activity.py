@@ -37,6 +37,19 @@ class ReportParsingTests(unittest.TestCase):
         row = self.report('<p>共機1架、共艦1艘</p><img src="https://example.com/tracker"><img src="/NewUpload/report.jpg">')
         self.assertEqual(row['imageUrl'], 'https://www.mnd.gov.tw/NewUpload/report.jpg')
 
+    def test_common_era_year_fails_closed_instead_of_silent_era_shift(self):
+        # 西曆 2026年 會被 (\d{2,3})年 只匹配到 '026' → 1937；必須 fail-closed 而非靜默寫成 1937 年
+        with self.assertRaises(ValueError):
+            mnd.parse_report(
+                '<div class="maincontent"><p>2026年12月9日6時至2026年12月10日6時，共機5架次、共艦2艘次。</p></div>',
+                'https://www.mnd.gov.tw/news/plaact/87778')
+
+    def test_reversed_period_dates_fail_closed(self):
+        with self.assertRaises(ValueError):
+            mnd.parse_report(
+                '<div class="maincontent"><p>115年12月10日6時至115年12月9日6時，共機5架次、共艦2艘次。</p></div>',
+                'https://www.mnd.gov.tw/news/plaact/87779')
+
 
 if __name__ == '__main__':
     unittest.main()
