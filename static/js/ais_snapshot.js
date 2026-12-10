@@ -87,8 +87,10 @@
     return !!getRawAisParam();
   }
 
+  // 欄位已在 splitVesselFields 恰好解碼一次（單段編碼或整條編碼二擇一），
+  // 這裡只做數值解析，不再 decodeValue——避免含 % 的船名被二次解析
   function parseNumber(value, fallback = null) {
-    const text = decodeValue(value);
+    const text = String(value ?? '').trim();
     if (text === '') return fallback;
     const num = Number(text);
     return Number.isFinite(num) ? num : fallback;
@@ -112,17 +114,24 @@
   }
 
   function normalizeCog(value) {
-    const num = parseNumber(value, 0);
-    if (!Number.isFinite(num)) return 0;
+    const num = parseNumber(value);
+    if (!Number.isFinite(num)) return null; // 空欄或垃圾值＝未知，不謊報為 0 度正北
     return ((Math.round(num) % 360) + 360) % 360;
   }
 
+  function trimField(value, index) {
+    const maxLength = MAX_FIELD_LENGTHS[index] || 80;
+    return String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, maxLength);
+  }
+
+  // 兩條路徑都「恰好解碼一次」：含冒號代表欄位是各自編碼的（逐欄解碼）；
+  // 不含冒號代表整條記錄被一起編碼（整條解碼後逐欄只做清洗）
   function splitVesselFields(rawRecord) {
     const source = String(rawRecord ?? '').slice(0, MAX_RECORD_LENGTH);
     const normalized = source.replace(/：/g, ':');
     const fields = normalized.includes(':')
       ? normalized.split(':').map((value, index) => cleanField(value, index))
-      : decodeValue(normalized).replace(/：/g, ':').split(':').map((value, index) => cleanField(value, index));
+      : decodeValue(normalized).replace(/：/g, ':').split(':').map((value, index) => trimField(value, index));
     while (fields.length < 11) fields.push('');
     return fields.slice(0, 11);
   }
@@ -142,20 +151,21 @@
       .filter(Boolean)
       .map(record => {
         const [mmsi, name, lon, lat, type, sog, cog, region, cat, ml, ts] = splitVesselFields(record);
-        const vesselType = decodeValue(type).toLowerCase();
-        const vesselRegion = decodeValue(region).toLowerCase();
+        const vesselType = type.toLowerCase();
+        const vesselRegion = region.toLowerCase();
         const vessel = {
-          mmsi: decodeValue(mmsi),
-          name: decodeValue(name),
+          mmsi,
+          name,
           lon: parseBoundedNumber(lon, -180, 180),
           lat: parseBoundedNumber(lat, -90, 90),
           type: VALID_TYPES.has(vesselType) ? vesselType : '',
-          sog: clampNumber(sog, 0, 80, 0),
+          // 缺值（空欄）＝ null，不捏造為 0；顯示層據此隱藏，不出現 0.0 節／000°
+          sog: sog === '' ? null : clampNumber(sog, 0, 80, 0),
           cog: normalizeCog(cog),
           region: VALID_REGIONS.has(vesselRegion) ? vesselRegion : '',
-          cat: decodeValue(cat),
-          ml: decodeValue(ml) === '' ? null : parseNumber(ml),
-          ts: decodeValue(ts) || null
+          cat,
+          ml: ml === '' ? null : parseNumber(ml),
+          ts: ts || null
         };
 
         if (!/^\d{9}$/.test(vessel.mmsi) || !Number.isFinite(vessel.lon) || !Number.isFinite(vessel.lat) || !vessel.type) {
@@ -193,7 +203,7 @@
 
   function formatCog(cog) {
     const normalized = normalizeCog(cog);
-    return `${String(normalized).padStart(3, '0')}°`;
+    return normalized === null ? null : `${String(normalized).padStart(3, '0')}°`;
   }
 
   function formatTimestamp(value) {
@@ -210,11 +220,11 @@
       if (!isNaN(d)) return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-');
     }
 
-    // ISO 8601 / 常見格式：嘗試 Date 解析
-    const d = new Date(s.replace(/\s/, 'T'));
+    // ISO 8601 / 常見格式：嘗試 Date 解析。未標時區者視為臺北時間——
+    // 直接 new Date(裸字串) 會用瀏覽器當地時區，其他時區的訪客會看到錯位的時刻
+    const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/.test(s);
+    const d = new Date(s.replace(/\s/, 'T') + (hasTimezone ? '' : '+08:00'));
     if (!isNaN(d)) {
-      // 若原始字串有時區資訊就保留，否則視為台北時間
-      const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/.test(s);
       const tz = hasTimezone ? 'UTC' : 'Asia/Taipei';
       return d.toLocaleString('zh-TW', { timeZone: tz, hour12: false,
         year: 'numeric', month: '2-digit', day: '2-digit',
@@ -249,7 +259,7 @@
     html += buildPopupField('船名', displayName || '未知');
     html += buildPopupField('類型', typeLabel);
     html += buildPopupField('區域', regionLabel);
-    html += buildPopupField('速度', `${(Number.isFinite(vessel.sog) ? vessel.sog : 0).toFixed(1)} 節`);
+    html += buildPopupField('速度', Number.isFinite(vessel.sog) ? `${vessel.sog.toFixed(1)} 節` : null);
     html += buildPopupField('航向', formatCog(vessel.cog));
 
     if (vessel.type === 'g') {
@@ -326,6 +336,7 @@
     init,
     render,
     hasAisHash,
-    parseVessels
+    parseVessels,
+    formatTimestamp
   };
 })();

@@ -694,4 +694,65 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
   }
 });
 
+// ----------------------------------------------------------
+// AIS 快照（ais_snapshot.js — 2026-12-10 正式審查加固）
+// ----------------------------------------------------------
+function loadAis(hash = '') {
+  const ctx = loadApp({ hash });
+  load(ctx, 'ais_snapshot.js');
+  return ctx.window.AISSnapshot;
+}
+
+function aisRecord(fields) {
+  return fields.map(f => encodeURIComponent(String(f))).join(':');
+}
+
+await property('AIS: 缺欄位之 sog/cog 為 null 而非捏造 0；明確 0 仍是 0（缺值不計為零，OSINT.md 語義）', { iterations: 200 }, (r) => {
+  const sogRaw = r.pick(['0', '3.5', '88', '-4', '']);
+  const cogRaw = r.pick(['0', '90', '400', '-45', '']);
+  const record = aisRecord(['441234567', 'TEST', '121.5', '23.5', 'g', sogRaw, cogRaw, 'w', '', '', '']);
+  const [v] = loadAis('#ais=' + record).parseVessels();
+  assert(v, '合法記錄應可解析');
+  const sogWant = sogRaw === '' ? null : Math.min(80, Math.max(0, Number(sogRaw)));
+  assert(v.sog === sogWant, `sog 語義錯：${sogRaw} → ${v.sog}（應 ${sogWant}）`);
+  const cogWant = cogRaw === '' ? null : ((Math.round(Number(cogRaw)) % 360) + 360) % 360;
+  assert(v.cog === cogWant, `cog 語義錯：${cogRaw} → ${v.cog}（應 ${cogWant}）`);
+});
+
+await property('AIS: 欄位恰好解碼一次（單次 encodeURIComponent 的 name 逐字還原，不再二次解析）', { iterations: 200 }, (r) => {
+  // 字庫含 % : & 空白 CJK emoji；'|' 是記錄分隔符（%7C 會被全域還原成分隔符，
+  // 屬格式本身的限制），故從樣本排除
+  const name = r.text(24).replace(/\|/g, '!');
+  const record = aisRecord(['441234567', name, '121.5', '23.5', 'c', '', '', 'n', '', '', '']);
+  const [v] = loadAis('#ais=' + record).parseVessels();
+  assert(v, `合法記錄解析失敗：${JSON.stringify(name)}`);
+  // cleanField 的既定語義：解碼後 trim 欄位首尾空白、剔除控制字元
+  const expected = name.trim().replace(/[\u0000-\u001f\u007f]/g, '');
+  assert(v.name === expected, `name 未恰好解碼一次：${JSON.stringify(name)} → ${JSON.stringify(v.name)}`);
+});
+
+await property('AIS: 最後紀錄恆以臺北時間呈現（epoch 對照 Intl；naive 字串視為 +08:00 不隨執行環境時區漂移）', { iterations: 200 }, (r) => {
+  const ais = loadAis();
+  const sec = r.int(1735689600, 1798761600); // 2025-01-01 ～ 2027-01-01
+  assert(ais.formatTimestamp(String(sec)) ===
+    new Date(sec * 1000).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-'),
+    'epoch 秒與 Intl 基準不符');
+  const ms = sec * 1000 + r.int(0, 999);
+  assert(ais.formatTimestamp(String(ms)) ===
+    new Date(ms).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-'),
+    'epoch 毫秒與 Intl 基準不符');
+  const p2 = n => String(n).padStart(2, '0');
+  const [ny, nmo, nd, nh, nmi] = [2026, r.int(1, 12), r.int(1, 28), r.int(0, 23), r.int(0, 59)];
+  const naive = `${ny}-${p2(nmo)}-${p2(nd)} ${p2(nh)}:${p2(nmi)}`;
+  // 獨立基準：naive 依約視為 +08:00 → UTC 瞬時為 (h-8)，再以臺北渲染
+  const refNaive = new Date(Date.UTC(ny, nmo - 1, nd, nh - 8, nmi))
+    .toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .replace(/\//g, '-');
+  assert(ais.formatTimestamp(naive) === refNaive, `naive 時刻被移位：${naive} → ${ais.formatTimestamp(naive)}`);
+  const zulu = `2026-${p2(r.int(1, 12))}-${p2(r.int(1, 28))}T${p2(r.int(0, 23))}:00:00Z`;
+  assert(ais.formatTimestamp(zulu) ===
+    new Date(zulu).toLocaleString('zh-TW', { timeZone: 'UTC', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-'),
+    '帶 Z 時標輸出錯亂');
+});
+
 process.exit(summary());
