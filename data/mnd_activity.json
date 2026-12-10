@@ -1,10 +1,21 @@
 {
   "source": "中華民國國防部",
   "sourceUrl": "https://www.mnd.gov.tw/news/plaactlist",
-  "checkedAt": "2026-12-09T12:53:35.229937+00:00",
+  "checkedAt": "2026-12-10T15:25:55.656318+00:00",
   "timezone": "Asia/Taipei",
   "periodNote": "各報告前一日 06:00 至當日 06:00（臺灣時間）；數字為通報架次／艘次，非獨立機艦數或即時位置。",
   "reports": [
+    {
+      "date": "2026-12-10",
+      "periodStart": "2026-12-09",
+      "periodEnd": "2026-12-10",
+      "aircraft": 0,
+      "vessels": 7,
+      "officialShips": 2,
+      "reportedAreaAircraft": null,
+      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/88450",
+      "imageUrl": null
+    },
     {
       "date": "2026-12-09",
       "periodStart": "2026-12-08",
@@ -983,17 +994,6 @@
       "reportedAreaAircraft": 5,
       "sourceUrl": "https://www.mnd.gov.tw/news/plaact/87743",
       "imageUrl": "https://www.mnd.gov.tw/NewUpload/202609/1150912_臺海周邊海、空域活動示意圖_492216.jfif"
-    },
-    {
-      "date": "2026-09-11",
-      "periodStart": "2026-09-10",
-      "periodEnd": "2026-09-11",
-      "aircraft": 11,
-      "vessels": 8,
-      "officialShips": 2,
-      "reportedAreaAircraft": 10,
-      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/87738",
-      "imageUrl": "https://www.mnd.gov.tw/NewUpload/202609/1150911_臺海周邊海、空域活動示意圖_231075.jpg"
     }
   ]
 }
