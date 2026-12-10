@@ -208,6 +208,17 @@ w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧�
 測試：`SHAPE: bbox 恆等 w,s,e,n 位置對應`；垃圾值整組拒絕由
 `SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形` 一併涵蓋。
 
+## N. 資產清單與版本一致性（sw.js 契約，測試反轉保護，2026-12）
+
+**N1. ✅ index.html 引用的每個本機腳本/樣式與釘選 CDN 資源，恆在 sw.js 的
+CORE_ASSETS / CDN_ASSETS 內；APP_VERSION、manifest.json、pwa.js 兜底、index 顯示
+版本四處一致。**
+這是 AGENTS.md:62-63 既有的文字契約（安裝是原子性的：清單缺一，整套離線殼層
+停留舊版；版本不同步則 PWA 更新提示與實際殼層互相說謊），此前只靠人工遵守。
+本性質以純靜態解析反轉保護：新增腳本忘了進 CORE_ASSETS、或只 bump 一處版本號，
+測試立即 RED。測試：`SW: index.html 引用的資產恆在 sw.js 資產清單內；版本號碼四處一致`。
+（漂移演練實測：刪 CORE_ASSETS 一項、改 APP_VERSION 一處，各自 RED。）
+
 ## I. 已知不變量違例總表（反例存檔）
 
 | # | 宣稱 | 狀態 | 反例 |

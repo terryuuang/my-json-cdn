@@ -9,6 +9,8 @@
 // ==========================================================
 import { property, assert, summary, Rand } from './harness.mjs';
 import { loadApp, createContext, load } from './load.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
 const DEFAULT_RED = '#ef4444';
 
@@ -692,6 +694,40 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
     const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
     assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
   }
+});
+
+// ----------------------------------------------------------
+// 10) 資產清單與版本的靜態一致性（AGENTS.md:62-63 契約 — INVARIANTS N）
+// 純靜態檢查：index.html 實際引用的每個本機腳本/樣式與釘選 CDN 資源都必須在
+// sw.js 的 CORE_ASSETS / CDN_ASSETS 裡（離線安裝是原子性的，缺一個全舊）；
+// APP_VERSION、manifest、pwa.js 兜底、index 顯示版本四處必須同步。
+// ----------------------------------------------------------
+await property('SW: index.html 引用的資產恆在 sw.js 資產清單內；版本號碼四處一致', { iterations: 1 }, () => {
+  const root = path.resolve(import.meta.dirname, '../..');
+  const read = f => readFileSync(path.join(root, f), 'utf8');
+  const index = read('index.html');
+  const sw = read('sw.js');
+  const core = sw.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
+  const cdn = sw.match(/const CDN_ASSETS = \[([\s\S]*?)\];/)[1];
+
+  const localRefs = [...index.matchAll(/(?:src|href)="((?!https?:|\/\/|#|data:)[^"]+\.(?:js|css))"/g)]
+    .map(m => '/' + m[1].replace(/^\.?\//, ''));
+  assert(localRefs.length >= 26, `index.html 本機資產抽樣異常：僅 ${localRefs.length} 筆`);
+  for (const ref of new Set(localRefs)) {
+    assert(core.includes(`'${ref}'`), `${ref} 在 index.html 被引用但不在 sw.js CORE_ASSETS——離線安裝會不完整`);
+  }
+  const cdnRefs = [...index.matchAll(/(?:src|href)="(https:\/\/[^"]+)"/g)]
+    .map(m => m[1]).filter(u => !u.includes('watchember.cc'));
+  for (const u of new Set(cdnRefs)) {
+    assert(cdn.includes(u), `${u} 在 index.html 被引用但不在 sw.js CDN_ASSETS`);
+  }
+
+  const swVer = sw.match(/const APP_VERSION = '([^']+)'/)[1];
+  const manifestVer = read('manifest.json').match(/"version":\s*"([^"]+)"/)[1];
+  const pwaVer = read('static/js/pwa.js').match(/let version = '([^']+)'/)[1];
+  const uiVer = index.match(/版本\s+([\d.]+)/)[1];
+  assert(swVer === manifestVer && swVer === pwaVer && swVer === uiVer,
+    `版本漂移：sw=${swVer} manifest=${manifestVer} pwa.js=${pwaVer} index=${uiVer}（AGENTS.md 要求四個位置同步 bump）`);
 });
 
 process.exit(summary());
