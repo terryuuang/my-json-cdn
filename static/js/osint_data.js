@@ -84,26 +84,31 @@
   }
 
   // 只夠用的 CSV 解析：Google 的匯出一律用雙引號包欄位，跳脫是連續兩個雙引號
+  // started 區分「本列出現過任何欄位（含成對空引號）」與「行尾換行之後的空尾段」，
+  // 前者要輸出、後者不是資料列
   function parseCsv(input) {
     const rows = [];
     let row = [];
     let field = '';
     let quoted = false;
+    let started = false;
     for (let i = 0; i < input.length; i++) {
       const char = input[i];
       if (quoted) {
+        started = true;
         if (char !== '"') { field += char; continue; }
         if (input[i + 1] === '"') { field += '"'; i++; continue; }
         quoted = false;
         continue;
       }
-      if (char === '"') { quoted = true; continue; }
+      if (char === '"') { quoted = started = true; continue; }
+      started = true;
       if (char === ',') { row.push(field); field = ''; continue; }
-      if (char === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
+      if (char === '\n') { row.push(field); rows.push(row); row = []; field = ''; started = false; continue; }
       if (char === '\r') continue;
       field += char;
     }
-    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    if (started) { row.push(field); rows.push(row); }
     return rows;
   }
 
@@ -209,12 +214,16 @@
   }
 
   // PLATracker 的「每日 ADIZ 架次」工作表：A=日期(M/D/YYYY)、B=星期、C=當日進入 ADIZ 架次
+  // 回傳一律經篩選：日期或數字欄不合法的列整列丟棄（缺日不計為零）。
+  // 匯出在 window.OsintData 上供屬性測試直接使用（測的就是上線那份碼）。
   function parseSheetRows(csv) {
     const rows = parseCsv(csv).slice(1);
     return rows.map(cells => {
       const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((cells[0] || '').trim());
-      const count = Number((cells[2] || '').trim());
-      if (!match || !Number.isFinite(count)) return null;
+      const raw = (cells[2] || '').trim();
+      const count = Number(raw);
+      // 空欄經 Number('')===0 會偽裝成 0 架次——未填不是零，整列丟棄（K1 同族陷阱）
+      if (!match || raw === '' || !Number.isFinite(count)) return null;
       const [, month, day, year] = match;
       return {
         date: `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`,
@@ -384,5 +393,6 @@
       content.replaceChildren(node('p', navigator.onLine ? '資料暫時無法載入，請按「更新」重試。' : '目前離線，請連線後再更新資料。'));
     } finally { clearTimeout(timer); }
   }
-  window.OsintData = { open, close };
+  // parseCsv / parseSheetRows 匯出 solely 為屬性測試可達（無其他消費者）
+  window.OsintData = { open, close, parseCsv, parseSheetRows };
 })();

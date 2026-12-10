@@ -694,4 +694,46 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
   }
 });
 
+// ----------------------------------------------------------
+// PLATracker 試算表（osint_data.js parseCsv/parseSheetRows — 2026-12-10 正式審查加固）
+// ----------------------------------------------------------
+function loadOsintData() {
+  const ctx = loadApp();
+  load(ctx, 'osint_data.js');
+  return ctx.window.OsintData;
+}
+
+const gvQuote = s => `"${String(s).replace(/"/g, '""')}"`;
+
+await property('SHEET: 空 C 欄列永不變成 0 架次（Number("")===0 陷阱）；合法列逐筆等值保留（缺日不計為零）', { iterations: 200 }, (r) => {
+  const { parseSheetRows } = loadOsintData();
+  const n = r.int(1, 12);
+  const specs = [];
+  const lines = ['"日期","星期","架次"'];
+  for (let i = 0; i < n; i++) {
+    const m = r.int(1, 12), d = r.int(1, 28), y = r.pick([2025, 2026]);
+    const cRaw = r.pick([String(r.int(0, 300)), String(r.int(0, 300)), '', ' ', 'N/A', '12.5']);
+    specs.push({ m, d, y, cRaw });
+    lines.push([gvQuote(`${m}/${d}/${y}`), gvQuote('週一'), gvQuote(cRaw)].join(','));
+  }
+  const out = parseSheetRows(lines.join('\n'));
+  const want = specs
+    .filter(s => s.cRaw.trim() !== '' && Number.isFinite(Number(s.cRaw)))
+    .map(s => ({ date: `${s.y}-${String(s.m).padStart(2, '0')}-${String(s.d).padStart(2, '0')}`, count: Number(s.cRaw) }));
+  assert(JSON.stringify(out) === JSON.stringify(want),
+    `保留集合不符：${JSON.stringify(out)} vs ${JSON.stringify(want)}`);
+});
+
+await property('SHEET: parseCsv 對含逗號/引號/換行的欄位精確還原（Google gviz 雙引號格式）', { iterations: 200 }, (r) => {
+  const { parseCsv } = loadOsintData();
+  const fieldCount = r.int(1, 5);
+  const fields = [];
+  for (let i = 0; i < fieldCount; i++) {
+    fields.push(r.text(16).replace(/[\r\n]/g, '')); // 單行欄位；逗號引號 % & 保留
+  }
+  const rows = parseCsv(fields.map(gvQuote).join(','));
+  assert(rows.length === 1 && JSON.stringify(rows[0]) === JSON.stringify(fields),
+    `CSV 往返不符：${JSON.stringify(fields)} → ${JSON.stringify(rows)}`);
+});
+
 process.exit(summary());
