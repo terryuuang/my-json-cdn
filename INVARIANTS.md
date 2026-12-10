@@ -208,6 +208,19 @@ w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧�
 測試：`SHAPE: bbox 恆等 w,s,e,n 位置對應`；垃圾值整組拒絕由
 `SHAPE: parseFloat 無法解析的座標/不足頂點永不產生圖形` 一併涵蓋。
 
+## L. OSM 第三人 tag 跳脫（osm_facilities.js — 2026-12-10 正式審查加固）
+
+**L1. ✅ marker 標籤、popup 名稱／運營者／OSM 型別等第三人可編輯值，輸出 HTML 恆不含裸 `< > " &`；
+含 ` < > "` 的原文在輸出中不可能再出現。**
+*證明*：這些值來自 Overpass API 回傳的 OSM tag（任何人可在 OSM 編輯），全部在進入
+`L.divIcon(html)` 與 `bindPopup(html)` 字串模板前經 map_state.js 字串版 `escapeHtml`
+（G1 已證其輸出無裸危險字元、四實體反轉 ≡ DOM 語義）。
+Notes 按鈕的 `featureName` 刻意傳原文——notes.js `getNoteButtonHtml` 對屬性值自行跳脫，
+重複跳脫會顯示 `&amp;` 字面。
+⚠️ 曾是漏洞：本次修復前 `name="<img src=x onerror=…>"` 的 OSM 設施一開圖層即在不點擊下
+執行注入（標籤直接渲染於 divIcon）。
+測試：`OSM: marker/popup 第三方值（name/operator）注入點恆等於 escapeHtml 輸出`（200 例含 `& < > "` 與 CJK）。
+
 ## I. 已知不變量違例總表（反例存檔）
 
 | # | 宣稱 | 狀態 | 反例 |
@@ -217,6 +230,7 @@ w/e 或 s/n）；任一欄位無法解析為有限數字 → 整組拒絕，寧�
 | G2a | 格式化後的文字恆非空 | ⚠️ 打破 | 全空白輸入 → `''`（正確行為，宣稱本身過強） |
 | D3a | 方位角區間判斷無浮點誤差 | ⚠️ 打破 | start=339 → 反算 338.99999999999886（1e-12 度） |
 | K1 | 空白座標欄位不會靜默變成 0 | ✅ 已修復 | `Number('')===0` → v0.8.0 改 `toNum()`，空白→NaN 整組拒絕 |
+| L1 | OSM 第三人 tag 值進 popup/標籤 HTML 恆跳脫 | ✅ 已修復 | `name=<img src=x onerror=…>` 曾於開圖層時不點擊直接執行 → 改經 `escapeHtml` |
 
 前四條判定為**可接受的設計取捨**，不修改產品碼；測試斷言按真實邊界改寫，反例由本檔存檔。
 K1 由屬性測試抓出，屬真實 bug，已修復並由測試反轉保護。
@@ -226,7 +240,7 @@ K1 由屬性測試抓出，屬真實 bug，已修復並由測試反轉保護。
 ## 執行
 
 ```bash
-node tests/property/run.mjs        # 37 個性質、約 4,800 筆隨機樣本，<3 秒
+node tests/property/run.mjs        # 38 個性質、約 5,000 筆隨機樣本，<3 秒
 python3 -m unittest discover -s tests   # MND 解析器（Python 側）
 ```
 

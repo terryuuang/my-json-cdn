@@ -64,7 +64,7 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
       addTo() { return this; }, removeLayer() { return this; }
     }),
     latLngBounds: () => ({ isValid: () => false, extend() { return this; } }),
-    divIcon: () => ({}),
+    divIcon: (options) => options,
     DomEvent: { disableClickPropagation() {}, disableScrollPropagation() {} }
   };
   const sandbox = vm.createContext({
@@ -72,7 +72,10 @@ export function createContext({ search = '', hash = '', pathname = '/', innerWid
     URL, URLSearchParams, TextDecoder,
     navigator: { userAgent, onLine: true },
     localStorage, AbortController, DOMParser,
-    setTimeout, clearTimeout, Promise, performance
+    // setInterval 給 osm_facilities.initOSM 用：固定回傳假 id、不排真行程，
+    // 避免測試行程被未清理的 interval 拖住（property 測試不依賴計時）
+    setTimeout, clearTimeout, Promise, performance,
+    setInterval: () => 0, clearInterval: () => {}
   });
   return { sandbox, window, document };
 }

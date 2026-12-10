@@ -694,4 +694,53 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
   }
 });
 
+// ----------------------------------------------------------
+// OSM 設施圖層（osm_facilities.js — 2026-12-10 正式審查加固）
+// ----------------------------------------------------------
+function loadOsm() {
+  const ctx = loadApp();
+  load(ctx, 'osm_facilities.js');
+  return ctx;
+}
+
+await property('OSM: marker/popup 第三方值（name/operator）注入點恆等於 escapeHtml 輸出（模板锚點抽取）', { iterations: 200 }, (r) => {
+  const { sandbox, window } = loadOsm();
+  const name = r.text(30);
+  const operator = r.cjk(8) + r.pick(['', '"', '<', '&', '>', '`']);
+  const s2t = t => window.searchUtils.simplified2Traditional(t);
+  const { escapeHtml } = sandbox;
+  const marker = sandbox.createMarker('school', { name });
+  const feature = {
+    geometry: { type: 'Point', coordinates: [121.5, 24.5] },
+    properties: { name, operator, osmType: 'node', osmId: r.int(1, 999999) }
+  };
+  const popup = sandbox.createPopup(feature, 'school');
+  // 抽取注入點文字：跳脫輸出恆不含裸 <，故 ([^<]*) 恰完整包住注入值；
+  // 若值帶有能提前閉合標籤的位元組，擷取結果將不等於 escapeHtml 輸出
+  const lm = /text-overflow:ellipsis">([^<]*)</.exec(marker.html);
+  if (name) {
+    assert(lm && lm[1] === escapeHtml(name), `marker 標籤非跳脫值：${JSON.stringify(lm && lm[1])}`);
+  } else {
+    assert(!lm, '空 name 不應產生標籤 div');
+  }
+  const nm = /<strong>名稱:<\/strong> ([^<]*)</.exec(popup);
+  if (name) {
+    assert(nm && nm[1] === escapeHtml(s2t(name)), `popup 名稱非跳脫值：${JSON.stringify(nm && nm[1])}`);
+  } else {
+    assert(!nm, '空 name 不應產生名稱列');
+  }
+  const om = /<strong>運營者:<\/strong> ([^<]*)</.exec(popup);
+  if (operator) {
+    assert(om && om[1] === escapeHtml(s2t(operator)), `popup 運營者非跳脫值：${JSON.stringify(om && om[1])}`);
+  } else {
+    assert(!om, '空 operator 不應產生運營者列');
+  }
+  // 跳脫段本身不得殘留裸危險字元（G1 的現場版）
+  for (const seg of [lm && lm[1], nm && nm[1], om && om[1]]) {
+    if (!seg) continue;
+    assert(!/[<>"]/.test(seg), `注入點殘留裸 < > "：${JSON.stringify(seg)}`);
+    assert(!/&(?!amp;|lt;|gt;|quot;)/.test(seg), `注入點殘留裸 &：${JSON.stringify(seg)}`);
+  }
+});
+
 process.exit(summary());
