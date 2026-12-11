@@ -71,3 +71,14 @@
 - `static/js/osint_data.js` / `static/css/osint_data.css` own the in-map public report, source sheet and marine views. See `OSINT.md` for sources and limits.
 - `data/mnd_activity.json` is refreshed by `scripts/update_mnd_activity.py` and `.github/workflows/update_osint.yml`; keep report dates and fetch/check timestamps distinct. Missing values are null, not zero, unless the report explicitly states none were detected. Do not infer aircraft/vessel positions from daily totals.
 - `theater=all|東部戰區|南部戰區|西部戰區|北部戰區|中部戰區` preserves the selected theater overlay.
+
+## Hermes PRs
+
+`hemres/*` branches and Draft PRs titled `[Hemres]` come from Hermes, an auxiliary agent that continuously reviews this repo.
+
+- Before starting work, run `git fetch origin && gh pr list --state open` and read relevant PRs: description, diff, evidence, validation, risks.
+- Treat findings as unverified suggestions. Independently judge whether the problem is real and the change fits the architecture.
+- Real problem, good fix → verify and merge. Real problem, weak fix → fix it or reimplement better, then merge. Not real, or net harmful → don't merge.
+- Review like a mature team: architectural consistency, lean code, performance, reliability, security, maintainability, UX. Back decisions with measurement, regression/property tests, and invariant checks; avoid needless complexity.
+
+Use full judgment; focus on the underlying problem and outcome, not Hermes's implementation.
