@@ -915,6 +915,25 @@ await property('AIS: 漁政船名接受中國拼音前綴並保留原始船名',
   });
 });
 
+await property('AIS: 中國環監閩船名以三位數顯示，保留原始船名', { iterations: 40 }, (r) => {
+  const serial = String(r.int(1, 999));
+  const examples = [
+    ['ZHONGGUOHUANJIANMIN1', '中國環監閩001'],
+    ['zhong guo huan jian min-' + serial, '中國環監閩' + serial.padStart(3, '0')],
+    ['ZHONGGUOHUANJIANMIN1234', 'ZHONGGUOHUANJIANMIN1234'],
+    ['ZHONGGUOHUANJIANYUE1', 'ZHONGGUOHUANJIANYUE1']
+  ];
+  const hash = '#ais=' + examples.map(([name]) => aisRecord(['123456789', name, 0, 0, 'c'])).join('|');
+  const { ais, map, markers } = loadAisPopups(hash, async () => ({ ok: false }));
+  const vessels = ais.init(map);
+  examples.forEach(([name, expected], index) => {
+    const { html } = markers[index];
+    assert(html.includes('class="popup-title">' + expected + '</h3>'), '環監船名顯示格式不符');
+    assert(html.includes('class="popup-field-value">' + name + '</div>') && vessels[index].name === name &&
+      vessels[index].type === 'c', '廣播船名和快照分類應保留');
+  });
+});
+
 await property('AIS: 按需載入人工標註，只在 MMSI 和別名都吻合時顯示', { iterations: 48 }, async (r) => {
   const name = r.pick(['SAMPLE VESSEL', 'sample–vessel', 'ＳＡＭＰＬＥ　ＶＥＳＳＥＬ', '測試船', 'FORMER NAME']);
   const identities = [
