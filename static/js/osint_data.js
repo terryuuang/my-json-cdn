@@ -84,11 +84,13 @@
   }
 
   // 只夠用的 CSV 解析：Google 的匯出一律用雙引號包欄位，跳脫是連續兩個雙引號
+  // 檔尾的成對空引號代表一個空欄位，應保留該列。
   function parseCsv(input) {
     const rows = [];
     let row = [];
     let field = '';
     let quoted = false;
+    let hasQuotedField = false;
     for (let i = 0; i < input.length; i++) {
       const char = input[i];
       if (quoted) {
@@ -97,13 +99,20 @@
         quoted = false;
         continue;
       }
-      if (char === '"') { quoted = true; continue; }
-      if (char === ',') { row.push(field); field = ''; continue; }
-      if (char === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
       if (char === '\r') continue;
+      if (char === '"') { quoted = true; hasQuotedField = true; continue; }
+      if (char === ',') { row.push(field); field = ''; continue; }
+      if (char === '\n') {
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = '';
+        hasQuotedField = false;
+        continue;
+      }
       field += char;
     }
-    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    if (hasQuotedField || field !== '' || row.length) { row.push(field); rows.push(row); }
     return rows;
   }
 
@@ -213,8 +222,9 @@
     const rows = parseCsv(csv).slice(1);
     return rows.map(cells => {
       const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((cells[0] || '').trim());
-      const count = Number((cells[2] || '').trim());
-      if (!match || !Number.isFinite(count)) return null;
+      const raw = (cells[2] || '').trim();
+      const count = Number(raw);
+      if (!match || raw === '' || !Number.isSafeInteger(count) || count < 0) return null;
       const [, month, day, year] = match;
       return {
         date: `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`,
@@ -384,5 +394,5 @@
       content.replaceChildren(node('p', navigator.onLine ? '資料暫時無法載入，請按「更新」重試。' : '目前離線，請連線後再更新資料。'));
     } finally { clearTimeout(timer); }
   }
-  window.OsintData = { open, close };
+  window.OsintData = { open, close, parseCsv, parseSheetRows };
 })();

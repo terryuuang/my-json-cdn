@@ -123,11 +123,11 @@
 
   // 座標字串 → 數字。空白欄位必須是 NaN 而不是 0：Number('') === 0 會讓
   // `bbox=119,,121,26` 這種漏打一個值的連結被靜默畫到赤道/本初子午線上去。
-  const toNum = v => (v === null || v === undefined || String(v).trim() === '') ? NaN : Number(v);
+  const parseCoordinate = v => (v === null || v === undefined || String(v).trim() === '') ? NaN : Number(v);
 
   function parseLngLatList(s) {
     return (s || '').split(';').map(p => p.trim()).filter(Boolean).map(p => {
-      const [lng, lat] = p.split(',').map(toNum);
+      const [lng, lat] = p.split(',').map(parseCoordinate);
       return { lat, lng };
     }).filter(pt => !Number.isNaN(pt.lat) && !Number.isNaN(pt.lng));
   }
@@ -611,7 +611,7 @@ ${items.join('\n')}
 
       urlParams.getAll('circle').forEach((val, idx) => {
         const { value, text: inlineText } = extractInlineText(val || '');
-        const [lng, lat, r] = (value || '').split(',').map(toNum);
+        const [lng, lat, r] = (value || '').split(',').map(parseCoordinate);
         const label = resolveText(inlineText, circleTexts, idx);
         if (Number.isFinite(lat) && Number.isFinite(lng) && Number.isFinite(r)) {
           withColorParam('circle_color', idx, () => pushCircle(lat, lng, r, label));
@@ -629,7 +629,7 @@ ${items.join('\n')}
       });
       urlParams.getAll('sector').forEach((val, idx) => {
         const { value, text: inlineText } = extractInlineText(val || '');
-        const [lng, lat, r, start, end] = (value || '').split(',').map(toNum);
+        const [lng, lat, r, start, end] = (value || '').split(',').map(parseCoordinate);
         const label = resolveText(inlineText, sectorTexts, idx);
         if ([lat, lng, r, start, end].every(Number.isFinite)) {
           withColorParam('sector_color', idx, () => pushSector(lat, lng, r, start, end, label));
@@ -647,7 +647,7 @@ ${items.join('\n')}
       } else if (shape === 'polygon') {
         withColorParam('color', 0, () => pushPoly(parseLngLatList(urlParams.get('poly') || ''), text));
       } else if (shape === 'bbox') {
-        const [w, s, e, n] = (urlParams.get('bbox') || '').split(',').map(toNum);
+        const [w, s, e, n] = (urlParams.get('bbox') || '').split(',').map(parseCoordinate);
         withColorParam('color', 0, () => pushBbox(w, s, e, n, text));
       } else if (shape === 'circle') {
         const lat = parseFloat(urlParams.get('lat'));
@@ -703,6 +703,7 @@ ${items.join('\n')}
     buildShapePathStyle,
     colorToKmlAbgr,
     unitToKm,
+    parseCoordinate,
     parseLngLatList,
     pointInPolygon,
     distancePointToPolylineKm,

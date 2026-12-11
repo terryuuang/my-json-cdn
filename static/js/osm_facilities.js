@@ -296,15 +296,15 @@ function getCurrentSearchContext(map) {
   const shapeType = urlParams.get('shape');
   if (shapeType) {
     center = calculateShapeCenter(urlParams);
-    radius = !isNaN(urlRadius) ? urlRadius : 50;
+    radius = Number.isFinite(urlRadius) ? urlRadius : 50;
   }
 
   if (!center) {
     const lat = parseFloat(urlParams.get('lat'));
     const lng = parseFloat(urlParams.get('lng'));
-    if (!isNaN(lat) && !isNaN(lng)) {
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
       center = { lat, lng };
-      if (!isNaN(urlRadius)) radius = urlRadius;
+      if (Number.isFinite(urlRadius)) radius = urlRadius;
     }
   }
 
@@ -316,9 +316,9 @@ function getCurrentSearchContext(map) {
     const inputLng = parseFloat(lngInput?.value);
     const inputRadius = parseFloat(radiusInput?.value);
 
-    if (!isNaN(inputLat) && !isNaN(inputLng)) {
+    if (Number.isFinite(inputLat) && Number.isFinite(inputLng)) {
       center = { lat: inputLat, lng: inputLng };
-      if (!isNaN(inputRadius)) radius = inputRadius;
+      if (Number.isFinite(inputRadius)) radius = inputRadius;
     }
   }
 
@@ -341,15 +341,16 @@ function toGeoJSON(overpassData, facilityType) {
   const features = [];
   overpassData.elements.forEach(el => {
     // Recurse output also contains runway/building nodes; keep only the requested facility.
-    if (!FACILITY_TYPES[facilityType].tags.some(tag => el.tags?.[tag.key] === tag.value)) return;
+    if (!Number.isSafeInteger(el.id) || el.id <= 0 ||
+        !FACILITY_TYPES[facilityType].tags.some(tag => el.tags?.[tag.key] === tag.value)) return;
 
     let geometry = null;
-    if (el.type === 'node' && el.lat && el.lon) {
+    if (el.type === 'node' && Number.isFinite(el.lat) && Number.isFinite(el.lon)) {
       geometry = { type: 'Point', coordinates: [el.lon, el.lat] };
     } else if (el.type === 'way' && el.nodes?.length >= 2) {
       const coords = el.nodes.map(id => {
         const n = nodeMap.get(id);
-        return n ? [n.lon, n.lat] : null;
+        return Number.isFinite(n?.lon) && Number.isFinite(n?.lat) ? [n.lon, n.lat] : null;
       }).filter(c => c);
       
       if (coords.length >= 2) {
@@ -358,7 +359,7 @@ function toGeoJSON(overpassData, facilityType) {
           ? { type: 'Polygon', coordinates: [coords] }
           : { type: 'LineString', coordinates: coords };
       }
-    } else if (el.type === 'relation' && el.center) {
+    } else if (el.type === 'relation' && Number.isFinite(el.center?.lon) && Number.isFinite(el.center?.lat)) {
       geometry = { type: 'Point', coordinates: [el.center.lon, el.center.lat] };
     }
 
@@ -399,7 +400,7 @@ function initLayers(map) {
 function createMarker(type, props) {
   const def = FACILITY_TYPES[type];
   const iconClass = ICON_CLASSES[type] || 'bi-geo-fill';
-  const label = props.name || '';
+  const label = escapeHtml(props.name || '');
   
   return L.divIcon({
     html: `<div style="position:relative"><div style="background:${def.color};width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid white;box-shadow:0 2px 4px rgba(0,0,0,0.3)"><i class="bi ${iconClass}" style="font-size:13px;color:white;"></i></div>${label ? `<div style="position:absolute;top:32px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.75);color:white;padding:2px 6px;border-radius:3px;font-size:10px;white-space:nowrap;max-width:100px;overflow:hidden;text-overflow:ellipsis">${label}</div>` : ''}</div>`,
@@ -427,7 +428,8 @@ function createPopup(feature, type) {
 
   // 轉換設施名稱和運營者為繁體中文
   const displayName = toTraditional(props.name || def.name);
-  const displayOperator = props.operator ? toTraditional(props.operator) : null;
+  const safeName = escapeHtml(displayName);
+  const safeOperator = escapeHtml(toTraditional(props.operator || ''));
 
   let coord = null;
   if (feature.geometry.type === 'Point') coord = feature.geometry.coordinates;
@@ -436,10 +438,11 @@ function createPopup(feature, type) {
 
   const lat = coord ? coord[1] : null;
   const lon = coord ? coord[0] : null;
+  const hasCoordinates = Number.isFinite(lat) && Number.isFinite(lon);
 
   // 建立筆記按鈕 HTML
   let noteButtonHtml = '';
-  if (lat && lon && window.Notes && typeof window.Notes.getNoteButtonHtml === 'function') {
+  if (hasCoordinates && window.Notes && typeof window.Notes.getNoteButtonHtml === 'function') {
     const featureId = `osm_${props.osmType}_${props.osmId}`;
     noteButtonHtml = window.Notes.getNoteButtonHtml({
       type: 'osm',
@@ -451,7 +454,7 @@ function createPopup(feature, type) {
     });
   }
 
-  return `<div class="osm-popup" style="min-width:250px"><h3 style="margin:0 0 10px 0;color:${def.color};font-size:16px;display:flex;align-items:center"><i class="bi ${iconClass}" style="font-size:20px;margin-right:6px;"></i>${displayName}</h3><div style="margin:10px 0;font-size:13px">${props.name ? `<div><strong>名稱:</strong> ${displayName}</div>` : ''}${displayOperator ? `<div><strong>運營者:</strong> ${displayOperator}</div>` : ''}</div><div style="margin:10px 0;padding-top:10px;border-top:1px solid #ddd;font-size:12px;color:#666"><div><strong>來源:</strong> OpenStreetMap</div><div><strong>ID:</strong> ${props.osmType}/${props.osmId}</div></div>${lat && lon ? `<div style="margin-top:12px;display:flex;gap:8px"><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" style="flex:1;padding:8px;background:#4285f4;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">Google Maps</a><a href="https://www.openstreetmap.org/${props.osmType}/${props.osmId}" target="_blank" style="flex:1;padding:8px;background:#7ebc6f;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">OSM</a></div>` : ''}${noteButtonHtml ? `<div class="popup-actions">${noteButtonHtml}</div>` : ''}</div>`;
+  return `<div class="osm-popup" style="min-width:250px"><h3 style="margin:0 0 10px 0;color:${def.color};font-size:16px;display:flex;align-items:center"><i class="bi ${iconClass}" style="font-size:20px;margin-right:6px;"></i>${safeName}</h3><div style="margin:10px 0;font-size:13px">${props.name ? `<div><strong>名稱:</strong> ${safeName}</div>` : ''}${safeOperator ? `<div><strong>運營者:</strong> ${safeOperator}</div>` : ''}</div><div style="margin:10px 0;padding-top:10px;border-top:1px solid #ddd;font-size:12px;color:#666"><div><strong>來源:</strong> OpenStreetMap</div><div><strong>ID:</strong> ${props.osmType}/${props.osmId}</div></div>${hasCoordinates ? `<div style="margin-top:12px;display:flex;gap:8px"><a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank" style="flex:1;padding:8px;background:#4285f4;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">Google Maps</a><a href="https://www.openstreetmap.org/${props.osmType}/${props.osmId}" target="_blank" style="flex:1;padding:8px;background:#7ebc6f;color:white;text-decoration:none;border-radius:4px;text-align:center;font-size:12px">OSM</a></div>` : ''}${noteButtonHtml ? `<div class="popup-actions">${noteButtonHtml}</div>` : ''}</div>`;
 }
 
 // 渲染圖層到地圖
@@ -510,6 +513,7 @@ function calculateBounds(center, radiusKm) {
 // 計算 SHAPE 的中心點
 function calculateShapeCenter(urlParams) {
   const shapeType = urlParams.get('shape');
+  const { parseLngLatList, parseCoordinate, parseShapeParams } = window.shapeUtils;
 
   const averagePoints = (points) => {
     const validPoints = (points || []).filter(p => Number.isFinite(p?.lat) && Number.isFinite(p?.lng));
@@ -520,82 +524,67 @@ function calculateShapeCenter(urlParams) {
     };
   };
 
-  const parsePointList = (value) => {
-    return (value || '').split(';').map(p => {
-      const [lng, lat] = p.split(',').map(Number);
-      return { lat, lng };
-    }).filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));
-  };
-
-  if (shapeType === 'circle') {
+  if (shapeType === 'circle' || shapeType === 'sector') {
     const lat = parseFloat(urlParams.get('lat'));
     const lng = parseFloat(urlParams.get('lng'));
-    if (!isNaN(lat) && !isNaN(lng)) {
-      return { lat, lng };
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+    if (shapeType === 'sector') {
+      const [legacyLng, legacyLat] = (urlParams.get('sector') || '').split(',').map(parseCoordinate);
+      if (Number.isFinite(legacyLat) && Number.isFinite(legacyLng)) return { lat: legacyLat, lng: legacyLng };
     }
   } else if (shapeType === 'line') {
-    return averagePoints(parsePointList(urlParams.get('line')));
+    return averagePoints(parseLngLatList(urlParams.get('line')));
   } else if (shapeType === 'polygon') {
-    return averagePoints(parsePointList(urlParams.get('poly') || urlParams.get('polygon')));
-  } else if (shapeType === 'sector') {
-    const sectorStr = urlParams.get('sector');
-    if (sectorStr) {
-      const [lng, lat] = sectorStr.split(',').map(Number);
-      if (!isNaN(lat) && !isNaN(lng)) {
-        return { lat, lng };
-      }
-    }
+    return averagePoints(parseLngLatList(urlParams.get('poly') || urlParams.get('polygon')));
   } else if (shapeType === 'bbox') {
     const bbox = urlParams.get('bbox');
     if (bbox) {
-      const [w, s, e, n] = bbox.split(',').map(Number);
-      if (!isNaN(w) && !isNaN(s) && !isNaN(e) && !isNaN(n)) {
+      const [w, s, e, n] = bbox.split(',').map(parseCoordinate);
+      if ([w, s, e, n].every(Number.isFinite)) {
         return { lat: (s + n) / 2, lng: (w + e) / 2 };
       }
     }
   } else if (shapeType === 'multi') {
-    if (window.shapeUtils && typeof window.shapeUtils.parseShapeParams === 'function') {
-      const shapeSpec = window.shapeUtils.parseShapeParams(urlParams);
-      const centers = [];
-      (shapeSpec.shapes || []).forEach(shape => {
-        if (shape.center && Number.isFinite(shape.center.lat) && Number.isFinite(shape.center.lng)) {
-          centers.push(shape.center);
-          return;
-        }
-        if (Array.isArray(shape.coords)) {
-          centers.push(...shape.coords);
-          return;
-        }
-        if (shape.bounds) {
-          centers.push({
-            lat: (shape.bounds.south + shape.bounds.north) / 2,
-            lng: (shape.bounds.west + shape.bounds.east) / 2
-          });
-        }
-      });
-      const averaged = averagePoints(centers);
-      if (averaged) return averaged;
-    }
+    const shapeSpec = parseShapeParams(urlParams);
+    const centers = [];
+    (shapeSpec.shapes || []).forEach(shape => {
+      if (shape.center && Number.isFinite(shape.center.lat) && Number.isFinite(shape.center.lng)) {
+        centers.push(shape.center);
+        return;
+      }
+      if (Array.isArray(shape.coords)) {
+        centers.push(...shape.coords);
+        return;
+      }
+      if (shape.bounds) {
+        centers.push({
+          lat: (shape.bounds.south + shape.bounds.north) / 2,
+          lng: (shape.bounds.west + shape.bounds.east) / 2
+        });
+      }
+    });
+    const averaged = averagePoints(centers);
+    if (averaged) return averaged;
 
     const allPolyPoints = urlParams.getAll('poly').flatMap(raw => {
       const [value] = String(raw || '').split('|');
-      return parsePointList(value);
+      return parseLngLatList(value);
     });
     const averagedPolys = averagePoints(allPolyPoints);
     if (averagedPolys) return averagedPolys;
 
     const circleStr = urlParams.get('circle');
     if (circleStr) {
-      const [lng, lat] = circleStr.split(',').map(Number);
-      if (!isNaN(lat) && !isNaN(lng)) {
+      const [lng, lat] = circleStr.split(',').map(parseCoordinate);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
         return { lat, lng };
       }
     }
 
     const sectorStr = urlParams.get('sector');
     if (sectorStr) {
-      const [lng, lat] = sectorStr.split(',').map(Number);
-      if (!isNaN(lat) && !isNaN(lng)) {
+      const [lng, lat] = sectorStr.split(',').map(parseCoordinate);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
         return { lat, lng };
       }
     }

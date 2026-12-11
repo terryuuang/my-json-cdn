@@ -56,10 +56,21 @@ def parse_report(html, url):
     parser = ReportParser()
     parser.feed(html)
     text = re.sub(r'\s+', ' ', ''.join(parser.parts)).strip()
-    dates = re.findall(r'(\d{2,3})年(\d{1,2})月(\d{1,2})日', text)
+    dates = re.findall(r'(\d+)年(\d{1,2})月(\d{1,2})日', text)
     if len(dates) < 2:
         raise ValueError(f'Missing observation dates: {url}')
-    start, end = [date(int(y) + 1911, int(m), int(d)).isoformat() for y, m, d in dates[:2]]
+
+    def report_date(y, m, d):
+        # Validate the entire year before converting from the Minguo calendar.
+        if len(y) not in (2, 3):
+            raise ValueError(f'Unsupported Minguo year ({y}年): {url}')
+        return date(int(y) + 1911, int(m), int(d))
+
+    start, end = [report_date(y, m, d) for y, m, d in dates[:2]]
+    if start > end:
+        raise ValueError(f'Reversed period dates: {url}')
+
+    start, end = start.isoformat(), end.isoformat()
 
     def number(pattern):
         match = re.search(pattern, text)

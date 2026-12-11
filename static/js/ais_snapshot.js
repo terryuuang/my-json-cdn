@@ -10,7 +10,7 @@
   const MAX_HASH_LENGTH = 90000;
   const MAX_VESSELS = 1000;
   const MAX_RECORD_LENGTH = 700;
-  const MAX_FIELD_LENGTHS = [16, 80, 16, 16, 4, 8, 8, 8, 40, 16, 20];
+  const MAX_FIELD_LENGTHS = [16, 80, 16, 16, 4, 8, 8, 8, 40, 16, 35];
   const DEFAULT_AIS_CENTER = [23.75, 121.0];
   const DEFAULT_AIS_ZOOM = 7;
 
@@ -87,16 +87,16 @@
     return !!getRawAisParam();
   }
 
-  function parseNumber(value, fallback = null) {
-    const text = decodeValue(value);
-    if (text === '') return fallback;
+  function parseNumber(value) {
+    const text = String(value ?? '').trim();
+    if (text === '') return null;
     const num = Number(text);
-    return Number.isFinite(num) ? num : fallback;
+    return Number.isFinite(num) ? num : null;
   }
 
-  function clampNumber(value, min, max, fallback = null) {
-    const num = parseNumber(value, fallback);
-    if (!Number.isFinite(num)) return fallback;
+  function clampNumber(value, min, max) {
+    const num = parseNumber(value);
+    if (num === null) return null;
     return Math.min(max, Math.max(min, num));
   }
 
@@ -106,25 +106,21 @@
     return num;
   }
 
-  function cleanField(value, index) {
-    const maxLength = MAX_FIELD_LENGTHS[index] || 80;
-    return decodeValue(value).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, maxLength);
-  }
-
   function normalizeCog(value) {
-    const num = parseNumber(value, 0);
-    if (!Number.isFinite(num)) return 0;
+    const num = parseNumber(value);
+    if (num === null) return null;
     return ((Math.round(num) % 360) + 360) % 360;
   }
 
   function splitVesselFields(rawRecord) {
-    const source = String(rawRecord ?? '').slice(0, MAX_RECORD_LENGTH);
-    const normalized = source.replace(/：/g, ':');
-    const fields = normalized.includes(':')
-      ? normalized.split(':').map((value, index) => cleanField(value, index))
-      : decodeValue(normalized).replace(/：/g, ':').split(':').map((value, index) => cleanField(value, index));
+    const record = rawRecord.slice(0, MAX_RECORD_LENGTH).replace(/：/g, ':');
+    const decodeFields = record.includes(':');
+    const fields = (decodeFields ? record : decodeValue(record).replace(/：/g, ':')).split(':');
+    // A whole-record encoding can leave literal colons in the final timestamp.
+    if (fields.length > 11) fields[10] = fields.splice(10).join(':');
     while (fields.length < 11) fields.push('');
-    return fields.slice(0, 11);
+    return fields.map((value, index) => (decodeFields ? decodeValue(value) : value.trim())
+      .replace(/[\u0000-\u001f\u007f]/g, '').slice(0, MAX_FIELD_LENGTHS[index]));
   }
 
   function parseVessels() {
@@ -142,20 +138,20 @@
       .filter(Boolean)
       .map(record => {
         const [mmsi, name, lon, lat, type, sog, cog, region, cat, ml, ts] = splitVesselFields(record);
-        const vesselType = decodeValue(type).toLowerCase();
-        const vesselRegion = decodeValue(region).toLowerCase();
+        const vesselType = type.toLowerCase();
+        const vesselRegion = region.toLowerCase();
         const vessel = {
-          mmsi: decodeValue(mmsi),
-          name: decodeValue(name),
+          mmsi,
+          name,
           lon: parseBoundedNumber(lon, -180, 180),
           lat: parseBoundedNumber(lat, -90, 90),
           type: VALID_TYPES.has(vesselType) ? vesselType : '',
-          sog: clampNumber(sog, 0, 80, 0),
+          sog: clampNumber(sog, 0, 80),
           cog: normalizeCog(cog),
           region: VALID_REGIONS.has(vesselRegion) ? vesselRegion : '',
-          cat: decodeValue(cat),
-          ml: decodeValue(ml) === '' ? null : parseNumber(ml),
-          ts: decodeValue(ts) || null
+          cat,
+          ml: parseNumber(ml),
+          ts: ts || null
         };
 
         if (!/^\d{9}$/.test(vessel.mmsi) || !Number.isFinite(vessel.lon) || !Number.isFinite(vessel.lat) || !vessel.type) {
@@ -192,8 +188,7 @@
   }
 
   function formatCog(cog) {
-    const normalized = normalizeCog(cog);
-    return `${String(normalized).padStart(3, '0')}°`;
+    return cog === null ? null : `${String(cog).padStart(3, '0')}°`;
   }
 
   function formatTimestamp(value) {
@@ -210,11 +205,11 @@
       if (!isNaN(d)) return d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-');
     }
 
-    // ISO 8601 / 常見格式：嘗試 Date 解析
-    const d = new Date(s.replace(/\s/, 'T'));
+    // 有時區的時間維持 UTC 顯示。無時區的時間以臺北當地時間解析。
+    const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/i.test(s);
+    const iso = /^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T00:00' : s.replace(/\s+/, 'T');
+    const d = new Date(iso + (hasTimezone ? '' : '+08:00'));
     if (!isNaN(d)) {
-      // 若原始字串有時區資訊就保留，否則視為台北時間
-      const hasTimezone = /Z$|[+-]\d{2}:?\d{2}$/.test(s);
       const tz = hasTimezone ? 'UTC' : 'Asia/Taipei';
       return d.toLocaleString('zh-TW', { timeZone: tz, hour12: false,
         year: 'numeric', month: '2-digit', day: '2-digit',
@@ -249,7 +244,7 @@
     html += buildPopupField('船名', displayName || '未知');
     html += buildPopupField('類型', typeLabel);
     html += buildPopupField('區域', regionLabel);
-    html += buildPopupField('速度', `${(Number.isFinite(vessel.sog) ? vessel.sog : 0).toFixed(1)} 節`);
+    html += buildPopupField('速度', Number.isFinite(vessel.sog) ? `${vessel.sog.toFixed(1)} 節` : null);
     html += buildPopupField('航向', formatCog(vessel.cog));
 
     if (vessel.type === 'g') {
@@ -326,6 +321,7 @@
     init,
     render,
     hasAisHash,
-    parseVessels
+    parseVessels,
+    formatTimestamp
   };
 })();

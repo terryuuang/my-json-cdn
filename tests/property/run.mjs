@@ -7,8 +7,10 @@
 //
 // 每個 property 名稱都標註它保護的修复/不變量，對應說明見 INVARIANTS.md。
 // ==========================================================
+import { existsSync, readFileSync } from 'node:fs';
 import { property, assert, summary, Rand } from './harness.mjs';
 import { loadApp, createContext, load } from './load.mjs';
+import { createSwContext, okFetch } from './sw_harness.mjs';
 
 const DEFAULT_RED = '#ef4444';
 
@@ -692,6 +694,357 @@ await property('SHAPE: bbox 恆等 w,s,e,n 位置對應（不做自動交換）�
     const p2 = shapeUtils.parseShapeParams(new URLSearchParams(`shape=bbox&bbox=${parts.join(',')}`));
     assert(p2.shapes.length === 0, `第 ${i} 位垃圾值未整組拒絕：${parts}`);
   }
+});
+
+// ----------------------------------------------------------
+// Service Worker（sw.js — 2026-12-10 正式審查：203 行快取規則從零測試到行為級覆蓋）
+// ----------------------------------------------------------
+const SW_ORIGIN = 'https://atlas.test';
+
+await property('SW: install 原子預載——全成功時核心資源與主資料入庫（帶快取時間戳）；任一資源失敗 install 拒絕、不換上新版', { iterations: 30 }, async (r) => {
+  const fetchOk = okFetch();
+  const ctx = createSwContext({ fetchImpl: fetchOk });
+  const install = await ctx.fireInstall();
+  await install.done;
+  assert(install.waits.length === 1 && install.waits[0] !== undefined, 'install 未 registration waitUntil');
+  const shell = ctx.stores.get(ctx.scope.CACHE_NAME);
+  assert(ctx.stats.skips === 0, '一般更新應等待使用者啟用');
+  assert(shell && shell.size === ctx.scope.ASSETS.length, `預載不完整：${shell && shell.size}/${ctx.scope.ASSETS.length}`);
+  const data = ctx.stores.get(ctx.scope.DATA_CACHE);
+  const mainUrl = SW_ORIGIN + ctx.scope.MAIN_DATA;
+  assert(data && data.has(mainUrl), '主資料未預熱');
+  assert(/^\d{4}-\d{2}-\d{2}T/.test(data.get(mainUrl).headers.get('X-Atlas-Cached-At')), '缺快取時間戳');
+  await install.waits[0];
+
+  const badUrl = new URL(r.pick(ctx.scope.ASSETS), SW_ORIGIN).href;
+  const fetchBad = okFetch({ failOn: url => url === badUrl });
+  const ctx2 = createSwContext({ fetchImpl: fetchBad });
+  const oldCache = 'apeintel-atlas-shell-v0.0.0';
+  ctx2.stores.set(oldCache, new Map([[SW_ORIGIN + '/', new Response('old shell')]]));
+  const install2 = await ctx2.fireInstall();
+  const results = await install2.done;
+  assert(results.some(result => result.status === 'rejected'), '單點失敗應拒絕 install');
+  assert(ctx2.stores.get(oldCache)?.size === 1 && ctx2.stats.skips === 0, '失敗更新應保留舊殼層');
+});
+
+await property('SW: activate 只清理 apeintel-atlas- 前綴的舊版本快取；資料庫與無關快取保留、完成 claim', { iterations: 30 }, async (r) => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const staleShell = `apeintel-atlas-shell-v0.0.${r.int(1, 9)}`;
+  const staleData = `apeintel-atlas-data-v${r.int(2, 9)}`;
+  ctx.stores.set(staleShell, new Map());
+  ctx.stores.set(staleData, new Map());
+  ctx.stores.set('leaflet-tile-cache', new Map());
+  ctx.stores.set(ctx.scope.DATA_CACHE, new Map());
+  const activate = await ctx.fireActivate();
+  await activate.done;
+  const keys = new Set(ctx.stores.keys());
+  assert(!keys.has(staleShell) && !keys.has(staleData), `舊版本未清理：${[...keys]}`);
+  assert(keys.has(ctx.scope.DATA_CACHE) && keys.has('leaflet-tile-cache'), '不該留的被刪了');
+  assert(ctx.stats.claims === 1, '未 claim');
+});
+
+await property('SW: fetch 路由分類——navigate 回 shell、資源查快取、geojson 無 query 走 SWR；帶 query/data 目錄/外部/非 GET 一律直通', { iterations: 40 }, async (r) => {
+  const fetchImpl = okFetch();
+  const ctx = createSwContext({ fetchImpl });
+  const install = await ctx.fireInstall();
+  await install.done;
+  const mk = (url, init = {}) => new ctx.Request(url, init);
+
+  const cachedRequests = fetchImpl.calls.length;
+  const nav = ctx.fireFetch(mk(`${SW_ORIGIN}/shape/circle?x=1`, { mode: 'navigate' }));
+  assert(nav.responded, 'navigate 未回應 shell');
+  assert((await nav.responded).status === 200, 'shell 回應異常');
+
+  const assetUrl = new URL(r.pick(ctx.scope.ASSETS), SW_ORIGIN).href;
+  const asset = ctx.fireFetch(mk(assetUrl));
+  assert(asset.responded && (await asset.responded).status === 200, `資產 ${assetUrl} 未從快取服務`);
+
+  assert(fetchImpl.calls.length === cachedRequests, '殼層與預載資產應直接命中快取');
+
+  const dataPath = `${SW_ORIGIN}/geojson/r${r.int(100, 999)}.geojson`;
+  const before = fetchImpl.calls.length;
+  const data = ctx.fireFetch(mk(dataPath));
+  assert(data.responded && (await data.responded).status === 200, 'geojson 快取未命中時應回傳網路資料');
+  await data.done;
+  const dataset = ctx.stores.get(ctx.scope.DATA_CACHE);
+  assert(dataset?.has(dataPath) && fetchImpl.calls[before] === dataPath, '應下載並快取本地 geojson');
+
+  dataset.set(dataPath, new Response('cached dataset'));
+  const swr = ctx.fireFetch(mk(dataPath));
+  assert(await (await swr.responded).text() === 'cached dataset', 'SWR 應先回傳已快取資料');
+  await swr.done;
+  assert(await dataset.get(dataPath).text() === '{}', 'SWR 應在背景更新快取');
+
+  for (const [label, req] of [
+    ['帶 query', mk(`${dataPath}?v=${r.int(1, 9)}`)],
+    ['data 目錄', mk(`${SW_ORIGIN}/data/mnd_activity.json`)],
+    ['外部資源', mk(`https://tiles.example/${r.int(1, 9)}.png`)],
+    ['非 GET', mk(dataPath, { method: 'POST' })],
+    ['非 http', mk('blob:null/xyz')]
+  ]) {
+    const ev = ctx.fireFetch(req);
+    assert(!ev.responded, `${label} 不應被攔截`);
+  }
+});
+
+await property('SW: 資料快取有界——主資料恆留、附加檔僅保留最近 24 筆、最舊先逐出（AGENTS.md 契約）', { iterations: 20 }, async (r) => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const dataStore = new Map();
+  const mainUrl = SW_ORIGIN + ctx.scope.MAIN_DATA;
+  dataStore.set(mainUrl, new Response('{}', { status: 200 }));
+  const extraCount = 24 + r.int(1, 8);
+  const extras = [];
+  for (let i = 0; i < extraCount; i++) {
+    const url = `${SW_ORIGIN}/geojson/e${i}.geojson`;
+    extras.push(url);
+    dataStore.set(url, new Response('{}', { status: 200 }));
+  }
+  ctx.stores.set(ctx.scope.DATA_CACHE, dataStore);
+  const ev = ctx.fireFetch(new ctx.Request(mainUrl));
+  assert((await ev.responded).status === 200, '主資料應命中快取');
+  await ev.done;
+  const live = new Set(dataStore.keys());
+  assert(live.has(mainUrl), '主資料被逐出');
+  const liveExtras = extras.filter(u => live.has(u));
+  assert(liveExtras.length === 24, `附加檔應留 24 筆，實留 ${liveExtras.length}`);
+  assert(!live.has(extras[0]) && live.has(extras[extras.length - 1]), '逐出順序非最舊先');
+});
+
+await property('SW: 通訊協定——GET_VERSION 與快取版本一致、OFFLINE_STATUS 如實回報、CLEAR_CACHE 只清資料庫、CHECK_UPDATE 觸發註冊更新', { iterations: 20 }, async () => {
+  const ctx = createSwContext({ fetchImpl: okFetch() });
+  const install = await ctx.fireInstall();
+  await install.done;
+
+  let m = ctx.fireMessage({ type: 'GET_VERSION' });
+  assert(m.messages[0]?.version === ctx.scope.APP_VERSION, '版本回覆不符');
+  assert(ctx.scope.CACHE_NAME.endsWith(`v${ctx.scope.APP_VERSION}`), '快取名稱與版本脫鉤');
+
+  m = ctx.fireMessage({ type: 'OFFLINE_STATUS' });
+  await m.done;
+  assert(m.messages[0]?.ready === true && /^\d{4}-/.test(m.messages[0]?.cachedAt), '離線狀態誤報就緒');
+
+  const fresh = createSwContext({ fetchImpl: okFetch() });
+  m = fresh.fireMessage({ type: 'OFFLINE_STATUS' });
+  await m.done;
+  assert(m.messages[0]?.ready === false, '空庫存誤報就緒');
+
+  m = ctx.fireMessage({ type: 'CLEAR_CACHE' });
+  await m.done;
+  assert(!ctx.stores.has(ctx.scope.DATA_CACHE), 'CLEAR_CACHE 未清資料庫');
+  assert(ctx.stores.has(ctx.scope.CACHE_NAME), 'CLEAR_CACHE 誤刪 shell');
+
+  m = ctx.fireMessage({ type: 'CHECK_UPDATE' });
+  await m.done;
+  assert(ctx.stats.updates === 1, 'CHECK_UPDATE 未觸發 registration.update');
+});
+
+await property('SW: 舊網域退場——install 零預載直接 skipWaiting、activate 清空全部快取並解除註冊、fetch 全直通', { iterations: 10 }, async () => {
+  const probe = createSwContext({ fetchImpl: okFetch() });
+  const fetchImpl = okFetch();
+  const ctx = createSwContext({ hostname: probe.scope.LEGACY_HOST, fetchImpl });
+  const install = await ctx.fireInstall();
+  await install.done;
+  assert(ctx.stats.skips === 1, 'legacy install 未 skipWaiting');
+  assert(fetchImpl.calls.length === 0, 'legacy 不應預載任何資源');
+  ctx.stores.set('apeintel-atlas-shell-v1', new Map());
+  const activate = await ctx.fireActivate();
+  await activate.done;
+  assert(ctx.stores.size === 0, 'legacy activate 未清空快取');
+  assert(ctx.stats.unregistered === 1, '未解除註冊');
+  const ev = ctx.fireFetch(new ctx.Request(`https://${probe.scope.LEGACY_HOST}/`, { mode: 'navigate' }));
+  assert(!ev.responded, 'legacy fetch 不應攔截');
+});
+
+function loadAis(hash = '') {
+  const ctx = loadApp({ hash });
+  load(ctx, 'ais_snapshot.js');
+  return ctx.window.AISSnapshot;
+}
+
+function aisRecord(fields) {
+  return fields.map(f => encodeURIComponent(String(f))).join(':');
+}
+
+await property('AIS: 缺欄位之 sog/cog 為 null 而非捏造 0；明確 0 仍是 0（缺值不計為零，OSINT.md 語義）', { iterations: 200 }, (r) => {
+  const sogRaw = r.pick(['0', '3.5', '88', '-4', '', ' ', 'bad', 'Infinity']);
+  const cogRaw = r.pick(['0', '90', '400', '-45', '', ' ', 'bad', 'Infinity']);
+  const record = aisRecord(['441234567', 'TEST', '121.5', '23.5', 'g', sogRaw, cogRaw, 'w', '', '', '']);
+  const [v] = loadAis('#ais=' + record).parseVessels();
+  assert(v, '合法記錄應可解析');
+  const sogWant = !sogRaw.trim() || !Number.isFinite(Number(sogRaw)) ? null : Math.min(80, Math.max(0, Number(sogRaw)));
+  assert(v.sog === sogWant, `sog 語義錯：${sogRaw} → ${v.sog}（應 ${sogWant}）`);
+  const cogWant = !cogRaw.trim() || !Number.isFinite(Number(cogRaw)) ? null : ((Math.round(Number(cogRaw)) % 360) + 360) % 360;
+  assert(v.cog === cogWant, `cog 語義錯：${cogRaw} → ${v.cog}（應 ${cogWant}）`);
+});
+
+await property('AIS: 欄位恰好解碼一次（單次 encodeURIComponent 的 name 逐字還原，不再二次解析）', { iterations: 200 }, (r) => {
+  // 字庫含 % : & 空白 CJK emoji；'|' 是記錄分隔符（%7C 會被全域還原成分隔符，
+  // 屬格式本身的限制），故從樣本排除
+  const name = r.text(24).replace(/\|/g, '!');
+  const record = aisRecord(['441234567', name, '121.5', '23.5', 'c', '', '', 'n', '', '', '']);
+  const [v] = loadAis('#ais=' + record).parseVessels();
+  assert(v, `合法記錄解析失敗：${JSON.stringify(name)}`);
+  // cleanField 的既定語義：解碼後 trim 欄位首尾空白、剔除控制字元
+  const expected = name.trim().replace(/[\u0000-\u001f\u007f]/g, '');
+  assert(v.name === expected, `name 未恰好解碼一次：${JSON.stringify(name)} → ${JSON.stringify(v.name)}`);
+});
+
+await property('AIS: Unix 與無時區時間以臺北顯示，帶時區的 ISO 時間以 UTC 顯示', { iterations: 200 }, (r) => {
+  const ais = loadAis();
+  const sec = r.int(1735689600, 1798761600); // 2025-01-01 ～ 2027-01-01
+  assert(ais.formatTimestamp(String(sec)) ===
+    new Date(sec * 1000).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-'),
+    'epoch 秒與 Intl 基準不符');
+  const ms = sec * 1000 + r.int(0, 999);
+  assert(ais.formatTimestamp(String(ms)) ===
+    new Date(ms).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }).replace(/\//g, '-'),
+    'epoch 毫秒與 Intl 基準不符');
+  const p2 = n => String(n).padStart(2, '0');
+  const [ny, nmo, nd, nh, nmi] = [2026, r.int(1, 12), r.int(1, 28), r.int(0, 23), r.int(0, 59)];
+  const naive = `${ny}-${p2(nmo)}-${p2(nd)} ${p2(nh)}:${p2(nmi)}`;
+  // 獨立基準：naive 依約視為 +08:00 → UTC 瞬時為 (h-8)，再以臺北渲染
+  const refNaive = new Date(Date.UTC(ny, nmo - 1, nd, nh - 8, nmi))
+    .toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .replace(/\//g, '-');
+  assert(ais.formatTimestamp(naive) === refNaive, `naive 時刻被移位：${naive} → ${ais.formatTimestamp(naive)}`);
+  const zulu = `2026-${p2(r.int(1, 12))}-${p2(r.int(1, 28))}T${p2(r.int(0, 23))}:00:00Z`;
+  assert(ais.formatTimestamp(zulu) ===
+    new Date(zulu).toLocaleString('zh-TW', { timeZone: 'UTC', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-'),
+    '帶 Z 時標輸出錯亂');
+});
+
+function loadOsintData() {
+  const ctx = loadApp();
+  load(ctx, 'osint_data.js');
+  return ctx.window.OsintData;
+}
+
+const gvQuote = s => `"${String(s).replace(/"/g, '""')}"`;
+
+await property('SHEET: 空 C 欄列永不變成 0 架次（Number("")===0 陷阱）；合法列逐筆等值保留（缺日不計為零）', { iterations: 200 }, (r) => {
+  const { parseSheetRows } = loadOsintData();
+  const n = r.int(1, 12);
+  const specs = [];
+  const lines = ['"日期","星期","架次"'];
+  for (let i = 0; i < n; i++) {
+    const m = r.int(1, 12), d = r.int(1, 28), y = r.pick([2025, 2026]);
+    const cRaw = r.pick([String(r.int(0, 300)), '0', '', ' ', 'N/A', '12.5', '-1', '9007199254740992']);
+    specs.push({ m, d, y, cRaw });
+    lines.push([gvQuote(`${m}/${d}/${y}`), gvQuote('週一'), gvQuote(cRaw)].join(','));
+  }
+  const out = parseSheetRows(lines.join('\n'));
+  const want = specs
+    .filter(s => s.cRaw.trim() !== '' && Number.isSafeInteger(Number(s.cRaw)) && Number(s.cRaw) >= 0)
+    .map(s => ({ date: `${s.y}-${String(s.m).padStart(2, '0')}-${String(s.d).padStart(2, '0')}`, count: Number(s.cRaw) }));
+  assert(JSON.stringify(out) === JSON.stringify(want),
+    `保留集合不符：${JSON.stringify(out)} vs ${JSON.stringify(want)}`);
+});
+
+await property('SHEET: parseCsv 對含逗號/引號/換行的欄位精確還原（Google gviz 雙引號格式）', { iterations: 200 }, (r) => {
+  const { parseCsv } = loadOsintData();
+  const expected = [[''], ...Array.from({ length: r.int(1, 5) }, () =>
+    Array.from({ length: r.int(1, 5) }, () => r.pick(['', 'a\r\nb', '\n', r.text(16)]))), ['']];
+  const newline = r.pick(['\n', '\r\n']);
+  const csv = expected.map(row => row.map(gvQuote).join(',')).join(newline);
+  for (const input of [csv, csv + newline]) {
+    const rows = parseCsv(input);
+    assert(JSON.stringify(rows) === JSON.stringify(expected), 'CSV 欄位或換行往返不符');
+  }
+});
+
+await property('AIS: 兩種分享連結編碼都保留完整時間戳與文字中的百分號', { iterations: 60 }, (r) => {
+  const hour = String(r.int(0, 23)).padStart(2, '0');
+  const timestamp = '2026-12-11T' + hour + ':12:30+08:00';
+  const name = 'Harbor %20 Ferry';
+  const fields = ['441234567', name, '0', '0', 'c', '0', '0', 'n', '', '', timestamp];
+  for (const record of [aisRecord(fields), encodeURIComponent(fields.join(':'))]) {
+    const [vessel] = loadAis('#ais=' + record).parseVessels();
+    assert(vessel?.name === name && vessel.ts === timestamp, '船名或有時區的時間戳被截斷或二次解碼');
+  }
+});
+
+function loadOsm(env) {
+  const ctx = createContext(env);
+  ctx.sandbox.setInterval = () => 0;
+  ctx.sandbox.L.divIcon = options => options;
+  for (const file of ['url_params.js', 'shape_utils.js', 'map_state.js', 'osm_facilities.js']) load(ctx, file);
+  return ctx;
+}
+
+await property('OSM: 空白與非有限座標不參與圖形中心計算', { iterations: 120 }, (r) => {
+  const { calculateShapeCenter, getCurrentSearchContext } = loadOsm({ search: '?shape=circle&lat=Infinity&lng=0&radius=Infinity' }).sandbox;
+  const zero = r.pick(['0', ' 0 ']);
+  const bad = r.pick(['', ' ', 'Infinity', '-Infinity', 'bad']);
+  const bbox = [120, 23, 124, 27];
+  bbox[r.int(0, bbox.length - 1)] = bad;
+  for (const params of [
+    { shape: 'bbox', bbox: bbox.join(',') },
+    { shape: 'sector', sector: [zero, bad].join(',') },
+    { shape: 'multi', circle: [bad, zero, 5].join(',') },
+    { shape: 'multi', sector: [zero, bad, 5, 0, 90].join(',') }
+  ]) assert(calculateShapeCenter(new URLSearchParams(params)) === null, '收到含遺漏或無效座標的圖形中心');
+  for (const [shape, key] of [['line', 'line'], ['polygon', 'poly']]) {
+    const center = calculateShapeCenter(new URLSearchParams({ shape, [key]: '120,20;124,24;125,' + bad }));
+    assert(center?.lat === 22 && center.lng === 122, '無效頂點改變了中心點');
+  }
+  const sector = calculateShapeCenter(new URLSearchParams({ shape: 'sector', lat: zero, lng: '120', radius: '20', start: '0', end: '45' }));
+  assert(sector?.lat === 0 && sector.lng === 120, '標準扇形參數未保留零座標');
+  const fallback = getCurrentSearchContext({ getCenter: () => ({ lat: 12, lng: 20 }) });
+  assert(fallback.center.lat === 12 && fallback.center.lng === 20 && fallback.radius === 50,
+    '非有限 URL 座標及半徑應退回地圖中心與預設半徑');
+});
+
+await property('OSM: 零座標保留於圖層、彈窗連結與筆記，外部名稱顯示為純文字', { iterations: 60 }, (r) => {
+  const ctx = loadOsm();
+  const { toGeoJSON, createMarker, createPopup } = ctx.sandbox;
+  const lat = r.pick([0, r.int(-90, 90)]);
+  const lon = lat === 0 ? r.int(-180, 180) : 0;
+  const name = '港口 & 海岸 <第' + r.int(1, 99) + '區>';
+  const tags = { amenity: 'school', name, operator: '海岸 & 港灣' };
+  const { features } = toGeoJSON({ elements: [
+    { id: 1, type: 'node', lat, lon, tags },
+    { id: 2, type: 'node', lat, lon: null, tags }
+  ] }, 'school');
+  assert(features.length === 1, '零是合法座標，缺值則應淘汰');
+  let note;
+  ctx.window.Notes = { getNoteButtonHtml(options) { note = options; return '筆記'; } };
+  const popup = createPopup(features[0], 'school');
+  const marker = createMarker('school', features[0].properties);
+  const escapeName = name.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
+  assert(marker.html.includes(escapeName) && popup.split(escapeName).length === 3 &&
+    popup.includes('海岸 &amp; 港灣'), '標記與彈窗的外部文字應跳脫');
+  assert(note?.lat === lat && note.lng === lon && note.featureName === name &&
+    popup.includes('maps?q=' + lat + ',' + lon), '地圖連結與筆記應保留有效座標和原始名稱');
+});
+
+await property('SW: 頁面所需資產已預載，殼層版本與頁面版本同步', { iterations: 1 }, () => {
+  const root = new URL('../../', import.meta.url);
+  const read = name => readFileSync(new URL(name, root), 'utf8');
+  const index = read('index.html');
+  const manifest = JSON.parse(read('manifest.json'));
+  const { scope } = createSwContext({ fetchImpl: okFetch() });
+  const core = new Set(scope.CORE_ASSETS);
+  const cdn = new Set(scope.CDN_ASSETS);
+  assert(core.has('/') && core.has('/manifest.json'), '殼層缺首頁或 manifest');
+  for (const icon of manifest.icons) {
+    assert(existsSync(new URL(icon.src, root)), 'manifest 圖示在專案中不存在 ' + icon.src);
+  }
+  for (const name of core) {
+    assert(existsSync(new URL(name.slice(1) || 'index.html', root)), '殼層資產在專案中不存在 ' + name);
+  }
+  const scriptOrStyle = /<script\b[^>]*>|<link\b(?=[^>]*\brel\s*=\s*['"]stylesheet['"])[^>]*>/gi;
+  for (const [tag] of index.matchAll(scriptOrStyle)) {
+    const ref = tag.match(/\b(?:src|href)\s*=\s*(['"])(.*?)\1/i)?.[2];
+    if (!ref) continue;
+    const url = new URL(ref, SW_ORIGIN);
+    assert(url.origin === SW_ORIGIN ? core.has(url.pathname + url.search) : cdn.has(url.href), '殼層缺頁面資產 ' + ref);
+  }
+  const version = scope.APP_VERSION;
+  assert(manifest.version === version && read('static/js/pwa.js').match(/\blet version = '([^']+)'/)?.[1] === version &&
+    index.match(/id="app-version"[^>]*>版本 ([\d.]+)/)?.[1] === version &&
+    index.match(/id="app-changelog-latest"[^>]*>v([\d.]+)/)?.[1] === version &&
+    read('static/js/map_state.js').match(/description: 'v([\d.]+)/)?.[1] === version,
+    '殼層、manifest、App 版本與更新資訊應一致');
 });
 
 process.exit(summary());
