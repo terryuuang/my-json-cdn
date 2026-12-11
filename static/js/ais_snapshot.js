@@ -13,9 +13,12 @@
   const MAX_FIELD_LENGTHS = [16, 80, 16, 16, 4, 8, 8, 8, 40, 16, 35];
   const DEFAULT_AIS_CENTER = [23.75, 121.0];
   const DEFAULT_AIS_ZOOM = 7;
+  const MANUAL_ANNOTATIONS_URL = '/data/ais_vessel_aliases.json';
 
   let layerGroup = null;
   let mapRef = null;
+  let manualAnnotations = null;
+  let annotationRequest = null;
 
   function escapeHtml(value) {
     const div = document.createElement('div');
@@ -65,6 +68,57 @@
       if (match) return replace(match);
     }
     return name;
+  }
+
+  function normalizeAnnotationName(value) {
+    return typeof value === 'string' ? value.normalize('NFKC').toUpperCase().replace(/[\s\p{Dash_Punctuation}]+/gu, '') : '';
+  }
+
+  function indexManualAnnotations(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('AIS 標註資料必須是陣列');
+    const index = new Map();
+    const seen = new Set();
+    for (const row of rows) {
+      if (typeof row?.mmsi !== 'string' || !/^\d{9}$/.test(row.mmsi)) continue;
+      if (seen.has(row.mmsi)) {
+        index.delete(row.mmsi);
+        continue;
+      }
+      seen.add(row.mmsi);
+      if (!Array.isArray(row.aisNames)) continue;
+      const name = typeof row.name === 'string' ? row.name.trim() : '';
+      const note = typeof row.note === 'string' ? row.note.trim() : '';
+      if (!name && !note) continue;
+      const aliases = new Set(row.aisNames.filter(value => typeof value === 'string')
+        .map(normalizeAnnotationName).filter(Boolean));
+      if (!aliases.size) continue;
+      if (name) aliases.add(normalizeAnnotationName(name));
+      index.set(row.mmsi, { aliases, name, note });
+    }
+    return index;
+  }
+
+  function loadManualAnnotations() {
+    if (!annotationRequest) {
+      annotationRequest = (async () => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        try {
+          const response = await fetch(MANUAL_ANNOTATIONS_URL, { signal: controller.signal });
+          if (response.ok) manualAnnotations = indexManualAnnotations(await response.json());
+        } catch (_) {
+          // AIS 快照可獨立顯示，下次開啟有船舶的快照時再試。
+        } finally {
+          clearTimeout(timeout);
+        }
+      })().finally(() => { annotationRequest = null; });
+    }
+    return annotationRequest;
+  }
+
+  function findManualAnnotation(vessel) {
+    const entry = manualAnnotations?.get(vessel.mmsi);
+    return entry?.aliases.has(normalizeAnnotationName(vessel.name)) ? entry : null;
   }
 
   function decodeValue(value) {
@@ -231,7 +285,8 @@
     const typeLabel = TYPE_LABELS[vessel.type] || vessel.type || '未知';
     const regionLabel = REGION_LABELS[vessel.region] || '';
     const color = TYPE_COLORS[vessel.type] || DEFAULT_COLOR;
-    const displayName = toDisplayVesselName(vessel.name);
+    const annotation = findManualAnnotation(vessel);
+    const displayName = annotation?.name || toDisplayVesselName(vessel.name);
 
     let html = `
       <div class="popup-header">
@@ -241,7 +296,12 @@
     `;
 
     html += buildPopupField('MMSI', vessel.mmsi);
-    html += buildPopupField('船名', displayName || '未知');
+    html += buildPopupField('AIS 原始船名', vessel.name || '未知');
+    if (annotation?.name || annotation?.note) {
+      html += buildPopupField('人工名稱', annotation.name);
+      html += buildPopupField('人工備註', annotation.note);
+      html += buildPopupField('標註來源', '人工歷史清單，船名及識別資訊可能已變更');
+    }
     html += buildPopupField('類型', typeLabel);
     html += buildPopupField('區域', regionLabel);
     html += buildPopupField('速度', Number.isFinite(vessel.sog) ? `${vessel.sog.toFixed(1)} 節` : null);
@@ -279,7 +339,7 @@
       return [];
     }
 
-    vessels.forEach(vessel => {
+    const markers = vessels.map(vessel => {
       const latlng = [vessel.lat, vessel.lon];
       const marker = L.marker(latlng, { icon: buildVesselIcon(vessel), zIndexOffset: 500 });
       marker.bindPopup(buildPopup(vessel), {
@@ -288,7 +348,19 @@
         minWidth: Math.min(300, window.innerWidth - 48)
       });
       layerGroup.addLayer(marker);
+      return { marker, vessel };
     });
+
+    if (!manualAnnotations) {
+      loadManualAnnotations().then(() => {
+        if (!manualAnnotations?.size) return;
+        for (const { marker, vessel } of markers) {
+          if (layerGroup.hasLayer(marker) && findManualAnnotation(vessel)) {
+            marker.setPopupContent(buildPopup(vessel));
+          }
+        }
+      });
+    }
 
     layerGroup.addTo(mapRef);
 

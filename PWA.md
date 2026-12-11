@@ -18,7 +18,7 @@ hashes remain intact. Notes continue to use their existing IndexedDB storage.
 The App panel reports whether the main dataset exists and when it was cached;
 this is a download timestamp, not a source publication timestamp.
 
-Only published local files under `geojson/` and `static/geojson/` are cached as data.
+The data cache stores published files under `geojson/` and `static/geojson/`, plus the historical AIS vessel annotation list. The list is fetched when a snapshot contains vessels and is available offline after it has been cached.
 The main dataset is retained with at most 24 additional files. Google tiles,
 weather, AIS, remote searches, analytics and other external requests are not
 archived. Offline point overlays can therefore appear without a basemap. Browser

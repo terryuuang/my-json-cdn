@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月11日',
+    description: 'v0.8.3：AIS 快照按需讀取可獨立更新的繁體船名清單，並保留原始廣播船名。'
+  },
+  {
+    date: '2026年12月11日',
     description: 'v0.8.1：修正 OSM 設施名稱顯示與座標判讀、AIS 快照的缺值與時間解析，以及試算表架次統計。'
   },
   {

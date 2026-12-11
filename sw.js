@@ -1,5 +1,5 @@
 /** App shell updates are atomic; live APIs and map tiles are never archived. */
-const APP_VERSION = '0.8.1';
+const APP_VERSION = '0.8.3';
 // 退場中的舊網域：不預載、不攔截、主動註銷，讓訪客拿到帶有導向邏輯的最新頁面。
 const LEGACY_HOST = 'rnap.riotoolkit.cc';
 const IS_LEGACY_HOST = self.location.hostname === LEGACY_HOST;
@@ -65,6 +65,7 @@ const CDN_ASSETS = [
 const ASSETS = [...CORE_ASSETS, ...CDN_ASSETS];
 const assetURLs = new Set(ASSETS.map(path => new URL(path, self.location.origin).href));
 const MAIN_DATA = '/geojson/joseph_w.geojson';
+const AIS_ANNOTATIONS = '/data/ais_vessel_aliases.json';
 
 self.addEventListener('install', event => {
   if (IS_LEGACY_HOST) {
@@ -153,10 +154,12 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-  // Only local, published datasets. AIS, weather, search, analytics and tiles
+  // Only published local datasets, including historical vessel annotations.
+  // Live AIS, weather, search, analytics and tiles
   // pass through to the network so old observations cannot look like live data.
-  if (url.origin === self.location.origin &&
-      /^\/(?:geojson|static\/geojson)\/[^?]+\.(?:geojson|json)$/.test(url.pathname) && !url.search) {
+  const isPublishedData = url.pathname === AIS_ANNOTATIONS ||
+    /^\/(?:geojson|static\/geojson)\/[^?]+\.(?:geojson|json)$/.test(url.pathname);
+  if (url.origin === self.location.origin && isPublishedData && !url.search) {
     const report = async online => {
       if (url.pathname !== MAIN_DATA) return;
       const client = await self.clients.get(event.clientId);

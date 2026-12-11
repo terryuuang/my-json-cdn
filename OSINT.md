@@ -34,6 +34,10 @@
 
 前端直接呼叫公開 Marine API，查詢五個固定座標的 current wave_height、wave_direction、wave_period，以臺灣時間呈現。數據採 CC BY 4.0 標示來源。模型格點可能與所選座標不同，近岸解析度有限；這是環境背景資料，不是實測船位、軍事動態或航行指引。開啟／按更新時抓取，不做背景輪詢或離線快取。資料中缺值顯示「未提供」，全部缺值則顯示載入失敗。
 
+### AIS 人工船名標註
+
+編輯 [`data/ais_vessel_aliases.json`](data/ais_vessel_aliases.json) 即可維護清單。每個 MMSI 使用一筆紀錄，`mmsi` 為九位數字字串，`aisNames` 可列多個已知廣播船名，`name` 與 `note` 填寫繁體中文。快照在 MMSI 和船名一致時顯示人工歷史標註，並保留原始廣播船名。清單可獨立發布，無須升級 app shell。
+
 ## QA
 
 執行 `python3 -m unittest discover -s tests -p 'test_mnd_activity.py'` 驗證日報解析與缺值規則。

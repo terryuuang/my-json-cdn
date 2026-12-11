@@ -775,9 +775,15 @@ await property('SW: fetch 路由分類——navigate 回 shell、資源查快取
   await swr.done;
   assert(await dataset.get(dataPath).text() === '{}', 'SWR 應在背景更新快取');
 
+  const annotationPath = SW_ORIGIN + '/data/ais_vessel_aliases.json';
+  const annotation = ctx.fireFetch(mk(annotationPath));
+  assert(annotation.responded && (await annotation.responded).ok, '人工船名清單應走可選資料快取');
+  await annotation.done;
+  assert(dataset.has(annotationPath), '人工船名清單應可於離線時重用');
+
   for (const [label, req] of [
     ['帶 query', mk(`${dataPath}?v=${r.int(1, 9)}`)],
-    ['data 目錄', mk(`${SW_ORIGIN}/data/mnd_activity.json`)],
+    ['通報資料', mk(`${SW_ORIGIN}/data/mnd_activity.json`)],
     ['外部資源', mk(`https://tiles.example/${r.int(1, 9)}.png`)],
     ['非 GET', mk(dataPath, { method: 'POST' })],
     ['非 http', mk('blob:null/xyz')]
@@ -864,6 +870,93 @@ function loadAis(hash = '') {
 function aisRecord(fields) {
   return fields.map(f => encodeURIComponent(String(f))).join(':');
 }
+
+function loadAisPopups(hash, fetchAnnotations) {
+  const ctx = loadApp({ hash });
+  ctx.window.L = ctx.sandbox.L;
+  ctx.sandbox.fetch = fetchAnnotations;
+  const markers = [];
+  ctx.sandbox.L.marker = () => {
+    const marker = {
+      html: '',
+      bindPopup(html) { this.html = html; },
+      setPopupContent(html) { this.html = html; }
+    };
+    markers.push(marker);
+    return marker;
+  };
+  const createGroup = ctx.sandbox.L.layerGroup;
+  ctx.sandbox.L.layerGroup = () => {
+    const group = createGroup();
+    group.hasLayer = marker => group.getLayers().includes(marker);
+    return group;
+  };
+  ctx.document.createElement = () => ({ get innerHTML() { return this.textContent; } });
+  load(ctx, 'ais_snapshot.js');
+  return { ais: ctx.window.AISSnapshot, map: { setView() {} }, markers };
+}
+
+await property('AIS: 按需載入人工標註，只在 MMSI 和別名都吻合時顯示', { iterations: 48 }, async (r) => {
+  const name = r.pick(['SAMPLE VESSEL', 'sample–vessel', 'ＳＡＭＰＬＥ　ＶＥＳＳＥＬ', '測試船', 'FORMER NAME']);
+  const identities = [
+    ['123456789', name], ['123456789', 'OTHER VESSEL'], ['123456780', name],
+    ['123456789', ''], ['123456781', 'NOTE ONLY'], ['123456782', 'DUPLICATE']
+  ];
+  const data = [
+    { mmsi: '123456789', aisNames: ['SAMPLEVESSEL', 'FORMER NAME'], name: '測試船', note: '搜救船' },
+    { mmsi: '123456781', aisNames: ['NOTE ONLY'], note: '人工備註範例' },
+    { mmsi: '123456782', aisNames: ['DUPLICATE'], name: '重複一' },
+    { mmsi: '123456782', aisNames: ['DUPLICATE'], name: '重複二' },
+    null,
+    { mmsi: 123456780, aisNames: [false], name: '不合格式' }
+  ];
+  const hash = '#ais=' + identities.map(([mmsi, name]) => aisRecord([mmsi, name, 0, 0, 'c'])).join('|');
+  let requests = 0;
+  let finish;
+  const { ais, map, markers } = loadAisPopups(hash, () => {
+    requests++;
+    return new Promise(resolve => { finish = resolve; });
+  });
+  const vessels = ais.init(map);
+  assert(vessels[0].name === name && !markers[0].html.includes('人工名稱'), '載入清單前仍應顯示原始快照');
+  ais.render(vessels);
+  assert(requests === 1, '同時渲染應共用同一個資料請求');
+  finish({ ok: true, json: async () => data });
+  await new Promise(resolve => setImmediate(resolve));
+
+  const [match, wrongName, wrongMmsi, blank, noteOnly, duplicate] = markers.slice(identities.length);
+  assert(!markers[0].html.includes('人工名稱'), '已移除的標記不應被異步更新');
+  assert(match.html.includes(name) && match.html.includes('測試船') && match.html.includes('搜救船'),
+    '別名比對成功時應顯示人工欄位及廣播船名');
+  assert([wrongName, wrongMmsi, blank, duplicate].every(marker => !marker.html.includes('人工歷史清單')),
+    '名稱或 MMSI 不符或資料有重複時應忽略人工註記');
+  assert(noteOnly.html.includes('人工備註範例') && !noteOnly.html.includes('人工名稱'), '備註可獨立顯示');
+});
+
+await property('AIS: 缺少或損壞人工清單時仍顯示快照，可重試', { iterations: 1 }, async () => {
+  const errors = [
+    () => { throw new Error('offline'); },
+    () => ({ ok: false }),
+    () => ({ ok: true, json: async () => ({ malformed: true }) })
+  ];
+  for (const loadFailure of errors) {
+    let requests = 0;
+    const { ais, map, markers } = loadAisPopups('', async () => {
+      requests++;
+      if (requests === 1) return loadFailure();
+      return { ok: true, json: async () => [{ mmsi: '123456789', aisNames: ['SAMPLE'], name: '測試船' }] };
+    });
+    ais.init(map);
+    assert(requests === 0, '無快照時不應載入清單');
+    const vessels = [{ mmsi: '123456789', name: 'SAMPLE', lon: 0, lat: 0, type: 'c', sog: null, cog: null }];
+    ais.render(vessels);
+    await new Promise(resolve => setImmediate(resolve));
+    assert(markers[0].html.includes('SAMPLE') && !markers[0].html.includes('人工名稱'), '載入失敗時保留原始船名');
+    ais.render(vessels);
+    await new Promise(resolve => setImmediate(resolve));
+    assert(requests === 2 && markers[1].html.includes('測試船'), '下次開啟快照應能重試清單');
+  }
+});
 
 await property('AIS: 缺欄位之 sog/cog 為 null 而非捏造 0；明確 0 仍是 0（缺值不計為零，OSINT.md 語義）', { iterations: 200 }, (r) => {
   const sogRaw = r.pick(['0', '3.5', '88', '-4', '', ' ', 'bad', 'Infinity']);
