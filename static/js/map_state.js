@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月11日',
+    description: 'v0.8.4：AIS 快照支援將完整的中國漁政拼音船名轉成繁體中文。'
+  },
+  {
+    date: '2026年12月11日',
     description: 'v0.8.3：AIS 快照按需讀取可獨立更新的繁體船名清單，並保留原始廣播船名。'
   },
   {

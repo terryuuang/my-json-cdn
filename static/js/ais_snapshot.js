@@ -46,9 +46,10 @@
     { pattern: /^CHINA\s*MARINE\s*SURVEILLANCE\s*0*(\d+)$/i, replace: (m) => `海監${m[1]}` },
     { pattern: /^HAIJIAN\s*-?\s*0*(\d+)$/i, replace: (m) => `海監${m[1]}` },
 
-    // 中國漁政船（舊制，現多併入海警局）：CHINAFISHERYLAWENFORCEMENT88 / YUZHENG88 → 漁政88
+    // 漁政船名：CHINAFISHERYLAWENFORCEMENT88 / YUZHENG88 → 漁政88
+    // ZHONGGUOYUZHENG35405 → 中國漁政35405
     { pattern: /^CHINA\s*FISHERY\s*LAW\s*ENFORCEMENT\s*0*(\d+)$/i, replace: (m) => `漁政${m[1]}` },
-    { pattern: /^YUZHENG\s*-?\s*0*(\d+)$/i, replace: (m) => `漁政${m[1]}` },
+    { pattern: /^(ZHONG\s*GUO\s*-?\s*)?YU\s*ZHENG\s*-?\s*0*(\d+)$/i, replace: (m) => `${m[1] ? '中國' : ''}漁政${m[2]}` },
 
     // 解放軍海軍軍艦：PLAN／PLA NAVY + 舷號 → 海軍<舷號>；
     // CNS（Chinese/China Naval Ship）+ 艦名 的英文標示慣例，艦名本身不硬翻譯，只轉換字首
