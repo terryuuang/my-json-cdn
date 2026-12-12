@@ -1,10 +1,32 @@
 {
   "source": "中華民國國防部",
   "sourceUrl": "https://www.mnd.gov.tw/news/plaactlist",
-  "checkedAt": "2026-12-10T15:25:55.656318+00:00",
+  "checkedAt": "2026-12-12T15:39:00.784804+00:00",
   "timezone": "Asia/Taipei",
   "periodNote": "各報告前一日 06:00 至當日 06:00（臺灣時間）；數字為通報架次／艘次，非獨立機艦數或即時位置。",
   "reports": [
+    {
+      "date": "2026-12-12",
+      "periodStart": "2026-12-11",
+      "periodEnd": "2026-12-12",
+      "aircraft": 0,
+      "vessels": 7,
+      "officialShips": 2,
+      "reportedAreaAircraft": null,
+      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/88456",
+      "imageUrl": null
+    },
+    {
+      "date": "2026-12-11",
+      "periodStart": "2026-12-10",
+      "periodEnd": "2026-12-11",
+      "aircraft": 2,
+      "vessels": 6,
+      "officialShips": 2,
+      "reportedAreaAircraft": 2,
+      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/88453",
+      "imageUrl": "https://www.mnd.gov.tw/NewUpload/202612/1151211_臺海周邊海、空域活動示意圖_182423.jpg"
+    },
     {
       "date": "2026-12-10",
       "periodStart": "2026-12-09",
@@ -972,28 +994,6 @@
       "reportedAreaAircraft": 2,
       "sourceUrl": "https://www.mnd.gov.tw/news/plaact/87754",
       "imageUrl": "https://www.mnd.gov.tw/NewUpload/202609/1150914_臺海周邊海、空域活動示意圖_033914.jpg"
-    },
-    {
-      "date": "2026-09-13",
-      "periodStart": "2026-09-12",
-      "periodEnd": "2026-09-13",
-      "aircraft": 5,
-      "vessels": 5,
-      "officialShips": 2,
-      "reportedAreaAircraft": 3,
-      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/87744",
-      "imageUrl": "https://www.mnd.gov.tw/NewUpload/202609/1150913_臺海周邊海、空域活動示意圖_512972.jfif"
-    },
-    {
-      "date": "2026-09-12",
-      "periodStart": "2026-09-11",
-      "periodEnd": "2026-09-12",
-      "aircraft": 7,
-      "vessels": 6,
-      "officialShips": 2,
-      "reportedAreaAircraft": 5,
-      "sourceUrl": "https://www.mnd.gov.tw/news/plaact/87743",
-      "imageUrl": "https://www.mnd.gov.tw/NewUpload/202609/1150912_臺海周邊海、空域活動示意圖_492216.jfif"
     }
   ]
 }
