@@ -4307,7 +4307,7 @@ select.input-field:hover{
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: conic-gradient(#ef4444, #d97706, #16a34a, #0891b2, #2563eb, #9333ea, #ef4444);
+    background: conic-gradient(#ef4444, #ea580c, #eab308, #16a34a, #0891b2, #2563eb, #9333ea, #ef4444);
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;

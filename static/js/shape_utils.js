@@ -9,11 +9,12 @@
   // popup 內顏色選擇器的預設色票。
   // 以預設紅 #ef4444 的濃度為基準（感知亮度約 0.47），其餘色相取相同深度的一階，
   // 讓整排色票在衛星影像上的份量一致，不會有幾顆特別跳、特別淡。
-  // 只保留 6 個色相夠分開的重點色（任兩顆相差 ≥38°），避免色票之間互相雷同；
+  // 依彩虹順序（紅→橙→黃→綠→青→藍→紫）提供 7 個重點色；
   // 其餘顏色仍可由自訂色盤或 color= 參數指定。
   const SHAPE_COLOR_PRESETS = [
     { value: '#ef4444', label: '警戒紅' },
-    { value: '#d97706', label: '警示黃' },
+    { value: '#ea580c', label: '警示橙' },
+    { value: '#eab308', label: '警示黃' },
     { value: '#16a34a', label: '行動綠' },
     { value: '#0891b2', label: '海洋青' },
     { value: '#2563eb', label: '戰術藍' },
@@ -23,7 +24,7 @@
   // 允許外部 API 直接帶語意化色名（比 %23ef4444 好讀好寫）
   // 主要色名與上方色票同深度；white/black 保留原本的極端值供需要高反差時使用
   const SHAPE_COLOR_ALIASES = {
-    red: '#ef4444', orange: '#ea580c', amber: '#d97706', yellow: '#d97706',
+    red: '#ef4444', orange: '#ea580c', amber: '#d97706', yellow: '#eab308',
     green: '#16a34a', emerald: '#059669', teal: '#0d9488', cyan: '#0891b2',
     blue: '#2563eb', indigo: '#4f46e5', violet: '#7c3aed', purple: '#9333ea',
     pink: '#db2777', magenta: '#db2777', rose: '#e11d48',
