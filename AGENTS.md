@@ -9,7 +9,7 @@
 - `static/js/shape_utils.js`: Shared helpers for shape parsing, geodesic calculations, colour normalisation, and KML building.
 - `static/js/shape_color.js`: Runtime colour customisation for shape overlays (popup picker, URL sync). Depends on `shape_utils.js`.
 - `static/css/main.css`: UI styles for map, popups, controls, and mobile.
-- Data: `joseph_w.geojson` (primary) and `submarinecablemap-cdn-json-20250618.json` at the repo root (CDN copies); the live app reads `geojson/joseph_w.geojson`, `geojson/PLA_Theater_Commands.geojson`, and `geojson/submarinecablemap.json`.
+- Data: `joseph_w.geojson` at the repo root (CDN copy); the live app reads `geojson/joseph_w.geojson`, `geojson/PLA_Theater_Commands.geojson`, and `geojson/submarinecablemap.json`.
 - Utilities: `download_googlemap.js` (bookmarklet to export Google Maps data as GeoJSON), `classify_layer.py` (lists GeoJSON layer names).
 - Assets: `static/assets/`, `favicon.ico`, `robots.txt`.
 
@@ -65,10 +65,10 @@
 - Updates wait for explicit activation or closure of all previous tabs. Only the tab requesting an update reloads. Cache clearing must preserve the shell and IndexedDB notes.
 - `static/js/pwa.js` and `static/css/pwa.css` implement the App dialog, installation guidance, connectivity feedback and update controls. Use text or Bootstrap Icons, not decorative Emoji.
 - `static/assets/atlas-companion.webp` is AI-generated artwork derived from `APP_LOGO_512x512.png` (2026-09-08, approximately 44 KB). `app-maskable.svg` embeds the unchanged logo inside the maskable safe circle; `app-maskable-512.png` is its rendered manifest icon. `launch-*.png` are branded iOS startup screens matched by device-size media queries in `index.html`.
-- Serve over HTTPS (localhost is supported for development). See `PWA.md` for offline limits and manual device QA.
+- Serve over HTTPS (localhost is supported for development).
 
 ## OSINT Data Maintenance
-- `static/js/osint_data.js` / `static/css/osint_data.css` own the in-map public report, source sheet and marine views. See `OSINT.md` for sources and limits.
+- `static/js/osint_data.js` / `static/css/osint_data.css` own the in-map public report, source sheet and marine views.
 - `data/mnd_activity.json` is refreshed by `scripts/update_mnd_activity.py` and `.github/workflows/update_osint.yml`; keep report dates and fetch/check timestamps distinct. Missing values are null, not zero, unless the report explicitly states none were detected. Do not infer aircraft/vessel positions from daily totals.
 - `theater=all|東部戰區|南部戰區|西部戰區|北部戰區|中部戰區` preserves the selected theater overlay.
 

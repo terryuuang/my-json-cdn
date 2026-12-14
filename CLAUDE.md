@@ -8,4 +8,3 @@
 - 開發：`python3 -m http.server 8080` → `http://localhost:8080`（無建置步驟）
 - 測試：`node tests/property/run.mjs`（屬性測試）；`python3 -m unittest discover -s tests`（MND 解析器）
 - 不變量與修復記錄：[INVARIANTS.md](INVARIANTS.md)
-- OSINT 資料來源與限制：[OSINT.md](OSINT.md)；PWA 離線與版本規則：[PWA.md](PWA.md)
