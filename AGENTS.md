@@ -65,7 +65,7 @@
 - Updates wait for explicit activation or closure of all previous tabs. Only the tab requesting an update reloads. Cache clearing must preserve the shell and IndexedDB notes.
 - `static/js/pwa.js` and `static/css/pwa.css` implement the App dialog, installation guidance, connectivity feedback and update controls. Use text or Bootstrap Icons, not decorative Emoji.
 - `static/assets/atlas-companion.webp` is AI-generated artwork derived from `APP_LOGO_512x512.png` (2026-09-08, approximately 44 KB). `app-maskable.svg` embeds the unchanged logo inside the maskable safe circle; `app-maskable-512.png` is its rendered manifest icon. `launch-*.png` are branded iOS startup screens matched by device-size media queries in `index.html`.
-- Serve over HTTPS (localhost is supported for development).
+- Serve over HTTPS (localhost is supported for development). See `PWA.md` for offline limits and manual device QA.
 
 ## OSINT Data Maintenance
 - `static/js/osint_data.js` / `static/css/osint_data.css` own the in-map public report, source sheet and marine views.
