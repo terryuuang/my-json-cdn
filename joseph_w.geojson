@@ -1042,23 +1042,8 @@
         ]
       },
       "properties": {
-        "名稱": "海軍陸戰隊 晉江營區(南)",
+        "名稱": "海軍陸戰隊 晉江營區",
         "說明": "海軍陸戰隊第四旅(91718部隊)  福建省晉江市羅山街道倉邊179號  https://redtsai.blogspot.com/2019/12/blog-post_86.html                         https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E6%B5%B7%E5%86%9B%E9%99%86%E6%88%98%E9%98%9F%E7%AC%AC%E5%9B%9B%E6%97%85",
-        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          118.5499762,
-          24.7992506
-        ]
-      },
-      "properties": {
-        "名稱": "海軍陸戰隊 晉江營區(北)",
-        "說明": "海軍陸戰隊第四旅(91718部隊) https://redtsai.blogspot.com/2019/12/blog-post_86.html                            https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E6%B5%B7%E5%86%9B%E9%99%86%E6%88%98%E9%98%9F%E7%AC%AC%E5%9B%9B%E6%97%85",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -1206,8 +1191,8 @@
         ]
       },
       "properties": {
-        "名稱": "山西大同 潛艦通信岸臺",
-        "說明": "頻率:20.6KHZ  呼號:3SB  92325部隊    https://navy.mnd.gov.tw/Files/Paper/6-%E5%BE%9E%E6%BD%9B%E8%89%A6%E9%80%9A%E4%BF%A1%E7%99%BC%E5%B1%95.pdf      https://twitter.com/sfx_ewss/status/1637096864481968129?s=20",
+        "名稱": "山西大同潛艦通信岸臺",
+        "說明": "海軍參謀部 作戰保障大隊 潛艦通信岸臺  92325部隊  頻率:20.6KHZ  呼號:3SB  92325部隊    https://navy.mnd.gov.tw/Files/Paper/6-%E5%BE%9E%E6%BD%9B%E8%89%A6%E9%80%9A%E4%BF%A1%E7%99%BC%E5%B1%95.pdf      https://twitter.com/sfx_ewss/status/1637096864481968129?s=20",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -1222,7 +1207,7 @@
       },
       "properties": {
         "名稱": "南北山潛艦通信岸臺",
-        "說明": "海軍參謀部某保障大隊 92665部隊  車牌號：HA13  上圖水池座標：29.582062, 110.747147                                                                  「南北山位於湘西腹地，這裡山連著山，沒有盡頭，是快遞不能直達的地方。這裡，坐落著海軍參謀部某保障大隊南北山分隊，常年守護某天線場區的天線和平衡鋼架。南北山上2個班、8個兵，像黃智堅一樣的戰士們已經接力堅守了41年。」「1969年8月4日，毛澤東主席親自批准了“6984工程”。 “6984工程”是為戰略核潛艇bai“09”工程配套的通信工程，擔負著中央軍委指揮戰略核潛艇的重任。 “6984工程”選址在偏僻的湘西深山——湖南省慈利縣江埡鎮。為了實施“6984工程”，軍委調動陸、海軍工程部隊參戰，還投入了數万民工，開山、築路、打山洞。海軍司、政、後調集幾百人組建了6984工區，工作條件極為艱苦。 1970年盛夏，幾十名軍電幹部、教員和畢業的學員，來到湘西，參加“6984工程”的建設。海軍“6984”工程是為戰略核潛艇“09”工程配套的超長波通信台工程的代號。由十大元帥共同擬定的方案，1969年8月4日毛主席批准的國防工程，內部叫6984工程。它的發射功率為2000千瓦(世界發射功率最大的發信台)，通信距離能覆蓋美國西海岸，擔負中央軍委指揮戰略核潛艇的任務。第一發信台在山西大同，是毛主席與赫魯曉夫鬥爭的產物，當時前蘇聯想在我國國土上為其太平洋艦隊建立長波台，事關國家主權，毛主席和黨中央決定建可以，主權是我國的，由我國自己建，設備向蘇聯訂貨。由蘇聯設計工程、生產設備，技術幫助。這就是著名的海軍01工程。 59年01工程正在進行，赫魯曉夫撕毀協議，撤走了全部專家，帶走了主要圖紙，01工程被追停工。怎麼辦?工程動了一半，錢也花了，設備成了廢鐵。是上馬還是下馬，中央和軍委等著海軍拿出意見。海軍通信部長老紅軍徐明德將軍冒著風險，建議大膽起用國民黨過來的工程師周建畏。在事實上的總工程師周建畏的帶領下，一批五十年代入伍的青年學生王東山、袁翊、胡生甫、劉渭濱等參加技術攻關，克服了難以想像的困難和壓力，通信部隊、工程部隊經過幾年艱苦奮鬥，在荒涼的平原上，建成了有巨大的天線陣，當時世界上最大功率發信台。周建畏由於歷史複雜，不能得到應有的待遇，但他在海軍建軍史上留下濃重的一筆，歷史不會忘記他的功績。工程中鍛煉出的王東山、袁翊等人成為共和國海軍通信的主要技術骨幹。但第一發信台坐標是公開的，又地處平原容易被摧毀，它的功能是指揮常規潛艇在遠海作戰。因此中央軍委決定建第二發信台(又稱新01)，能指揮戰略核潛艇出現在美國西海岸實施核打擊。並選址湘西山區，湖南省慈利縣江埡鎮。極為偏僻，機房全在山洞裡，天線陣在兩條山脊之間，是海軍通信工程師王東山發明設計的山谷天線。 6984工程完全是我國自己設計、自己來生產設備、自己施工的國防工程。」–摘自央廣軍事(2020年9月)  https://mp.weixin.qq.com/s/rzD2r19Jh1SJUkUebrwAlw?fbclid=IwAR2InDHAsNtpYgT1BukHVcUAoKt3FpO61xCZkUoDpYWrjG2jT_UdHrT_74s     https://x.com/JosephWen___/status/2063447343882813927?s=20   https://twitter.com/JosephWen___/status/1631602464964358144?s=20     http://big5.china.com.cn/gate/big5/m.china.com.cn/appdoc/doc_1_3_1750675.html?fbclid=IwAR21g3in4TYdQkp2PAxPIZVEr0zFDoPd6pVMBwAwsWb5GWhmW0HHMweCUiE   https://tv.cctv.com/2020/12/31/VIDE2snh03wObJbDLrx0uTpW201231.shtml?fbclid=IwAR0xwx3KucOiJ5SlbEAwYPsNDVx1K7dIWw9xYv94bfPlq3P9X3UJ7ZpX5es   https://www.indiatoday.in/news-analysis/story/china-communication-efforts-nuclear-submarines-1737292-2020-11-02    https://tv.cctv.com/2022/08/31/VIDEnQQ1io9hblqTpgsx7FuS220831.shtml?spm=C52346.PJuZuRpZGQUy.EEnf9Ugeu28r.47&fbclid=IwAR32E6YpR4Y4wNe2aCKw6b2KwJoGbu88HbaguYhahW7lsPFUbxxQnWMzYJw",
+        "說明": "海軍參謀部 作戰保障大隊  南北山潛艦通信岸臺  92665部隊  車牌號：HA13  上圖水池座標：29.582062, 110.747147                                                                  「南北山位於湘西腹地，這裡山連著山，沒有盡頭，是快遞不能直達的地方。這裡，坐落著海軍參謀部某保障大隊南北山分隊，常年守護某天線場區的天線和平衡鋼架。南北山上2個班、8個兵，像黃智堅一樣的戰士們已經接力堅守了41年。」「1969年8月4日，毛澤東主席親自批准了“6984工程”。 “6984工程”是為戰略核潛艇bai“09”工程配套的通信工程，擔負著中央軍委指揮戰略核潛艇的重任。 “6984工程”選址在偏僻的湘西深山——湖南省慈利縣江埡鎮。為了實施“6984工程”，軍委調動陸、海軍工程部隊參戰，還投入了數万民工，開山、築路、打山洞。海軍司、政、後調集幾百人組建了6984工區，工作條件極為艱苦。 1970年盛夏，幾十名軍電幹部、教員和畢業的學員，來到湘西，參加“6984工程”的建設。海軍“6984”工程是為戰略核潛艇“09”工程配套的超長波通信台工程的代號。由十大元帥共同擬定的方案，1969年8月4日毛主席批准的國防工程，內部叫6984工程。它的發射功率為2000千瓦(世界發射功率最大的發信台)，通信距離能覆蓋美國西海岸，擔負中央軍委指揮戰略核潛艇的任務。第一發信台在山西大同，是毛主席與赫魯曉夫鬥爭的產物，當時前蘇聯想在我國國土上為其太平洋艦隊建立長波台，事關國家主權，毛主席和黨中央決定建可以，主權是我國的，由我國自己建，設備向蘇聯訂貨。由蘇聯設計工程、生產設備，技術幫助。這就是著名的海軍01工程。 59年01工程正在進行，赫魯曉夫撕毀協議，撤走了全部專家，帶走了主要圖紙，01工程被追停工。怎麼辦?工程動了一半，錢也花了，設備成了廢鐵。是上馬還是下馬，中央和軍委等著海軍拿出意見。海軍通信部長老紅軍徐明德將軍冒著風險，建議大膽起用國民黨過來的工程師周建畏。在事實上的總工程師周建畏的帶領下，一批五十年代入伍的青年學生王東山、袁翊、胡生甫、劉渭濱等參加技術攻關，克服了難以想像的困難和壓力，通信部隊、工程部隊經過幾年艱苦奮鬥，在荒涼的平原上，建成了有巨大的天線陣，當時世界上最大功率發信台。周建畏由於歷史複雜，不能得到應有的待遇，但他在海軍建軍史上留下濃重的一筆，歷史不會忘記他的功績。工程中鍛煉出的王東山、袁翊等人成為共和國海軍通信的主要技術骨幹。但第一發信台坐標是公開的，又地處平原容易被摧毀，它的功能是指揮常規潛艇在遠海作戰。因此中央軍委決定建第二發信台(又稱新01)，能指揮戰略核潛艇出現在美國西海岸實施核打擊。並選址湘西山區，湖南省慈利縣江埡鎮。極為偏僻，機房全在山洞裡，天線陣在兩條山脊之間，是海軍通信工程師王東山發明設計的山谷天線。 6984工程完全是我國自己設計、自己來生產設備、自己施工的國防工程。」–摘自央廣軍事(2020年9月)  https://mp.weixin.qq.com/s/rzD2r19Jh1SJUkUebrwAlw?fbclid=IwAR2InDHAsNtpYgT1BukHVcUAoKt3FpO61xCZkUoDpYWrjG2jT_UdHrT_74s     https://x.com/JosephWen___/status/2063447343882813927?s=20   https://twitter.com/JosephWen___/status/1631602464964358144?s=20     http://big5.china.com.cn/gate/big5/m.china.com.cn/appdoc/doc_1_3_1750675.html?fbclid=IwAR21g3in4TYdQkp2PAxPIZVEr0zFDoPd6pVMBwAwsWb5GWhmW0HHMweCUiE   https://tv.cctv.com/2020/12/31/VIDE2snh03wObJbDLrx0uTpW201231.shtml?fbclid=IwAR0xwx3KucOiJ5SlbEAwYPsNDVx1K7dIWw9xYv94bfPlq3P9X3UJ7ZpX5es   https://www.indiatoday.in/news-analysis/story/china-communication-efforts-nuclear-submarines-1737292-2020-11-02    https://tv.cctv.com/2022/08/31/VIDEnQQ1io9hblqTpgsx7FuS220831.shtml?spm=C52346.PJuZuRpZGQUy.EEnf9Ugeu28r.47&fbclid=IwAR32E6YpR4Y4wNe2aCKw6b2KwJoGbu88HbaguYhahW7lsPFUbxxQnWMzYJw",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -2008,7 +1993,7 @@
       },
       "properties": {
         "名稱": "岸導部隊 仰島灣反艦飛彈營區(南)",
-        "說明": "東部戰區海軍岸導三團 92706部隊  車牌號：HD94  浙江省寧波市北侖區仰島灣 https://x.com/JosephWen___/status/1759830245044335104?s=20    https://twitter.com/isekaimint/status/1654809330443599872?s=20     https://twitter.com/JosephWen___/status/1630399720219906048?s=20    https://weibo.com/7483054836/R1ix27ToO   https://www.airuniversity.af.edu/CASI/Display/Article/3727771/the-pla-navy-coastal-defense-missile-force/    https://mp.weixin.qq.com/s/w1m82cW7pU3k9Tqvno0TJg     https://mapwith.ai/rapid#background=Maxar-Premium&datasets=fbRoads,msBuildings&disable_features=building_parts,indoor,pistes,aerialways&map=18.40/29.87586/122.00907",
+        "說明": "東部戰區海軍岸導三團 92706部隊  車牌號：HD94  浙江省寧波市北侖區仰島灣 https://x.com/JosephWen___/status/2099162992814469620?s=20   https://x.com/JosephWen___/status/1759830245044335104?s=20    https://twitter.com/isekaimint/status/1654809330443599872?s=20     https://twitter.com/JosephWen___/status/1630399720219906048?s=20    https://weibo.com/7483054836/R1ix27ToO   https://www.airuniversity.af.edu/CASI/Display/Article/3727771/the-pla-navy-coastal-defense-missile-force/    https://mp.weixin.qq.com/s/w1m82cW7pU3k9Tqvno0TJg     https://mapwith.ai/rapid#background=Maxar-Premium&datasets=fbRoads,msBuildings&disable_features=building_parts,indoor,pistes,aerialways&map=18.40/29.87586/122.00907",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -2023,7 +2008,7 @@
       },
       "properties": {
         "名稱": "岸導部隊 仰島灣反艦飛彈營區(北)",
-        "說明": "東部戰區海軍岸導三團 92706部隊 車牌號：HD94  浙江省寧波市北侖區仰島灣     https://x.com/JosephWen___/status/1759830245044335104?s=20   https://twitter.com/isekaimint/status/1650920408571322384?s=20    https://twitter.com/JosephWen___/status/1630399720219906048?s=20",
+        "說明": "東部戰區海軍岸導三團 92706部隊 車牌號：HD94  浙江省寧波市北侖區仰島灣     https://x.com/JosephWen___/status/2099162992814469620?s=20   https://x.com/JosephWen___/status/1759830245044335104?s=20   https://twitter.com/isekaimint/status/1650920408571322384?s=20    https://twitter.com/JosephWen___/status/1630399720219906048?s=20",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -2946,7 +2931,7 @@
       },
       "properties": {
         "名稱": "東部戰區海軍 餘姚電子對抗基地",
-        "說明": "東部戰區海軍電子對抗1旅  91428部隊  浙江省寧波市餘姚市六十間頭     https://x.com/JosephWen___/status/1991406243974639642?s=20    https://twitter.com/JosephWen___/status/1661283117775159296?s=20   https://mp.weixin.qq.com/s?__biz=MzU2OTk0NjY5Ng==&mid=2247621901&idx=1&sn=daf14749bb136e489e977a1632aad0e1&chksm=fd54df0c092f8501bc5c30c549c94125de141377e4a6f9d7a9aeb8cfdc8b475bdbf01a5cd559&scene=27",
+        "說明": "東部戰區海軍電子對抗1旅  91428部隊  浙江省寧波市餘姚市六十間頭     https://x.com/JosephWen___/status/1991406243974639642?s=20    https://twitter.com/JosephWen___/status/1661283117775159296?s=20  https://weibo.com/7483054836/Rg6UK1ixy    https://mp.weixin.qq.com/s?__biz=MzU2OTk0NjY5Ng==&mid=2247621901&idx=1&sn=daf14749bb136e489e977a1632aad0e1&chksm=fd54df0c092f8501bc5c30c549c94125de141377e4a6f9d7a9aeb8cfdc8b475bdbf01a5cd559&scene=27",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -3033,7 +3018,7 @@
         ]
       },
       "properties": {
-        "名稱": "樂清灣基地",
+        "名稱": "玉環軍港",
         "說明": "登陸艦大隊 92529部隊",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
@@ -3151,7 +3136,7 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區海軍 業里基地(南)",
+        "名稱": "南部戰區海軍 業里營區(南)",
         "說明": "91019部隊",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
@@ -3166,7 +3151,7 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區海軍 業里基地(北)",
+        "名稱": "南部戰區海軍 業里營區(北)",
         "說明": "91019部隊",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
@@ -3345,7 +3330,7 @@
       },
       "properties": {
         "名稱": "岸導部隊 洞頭反艦飛彈陣地(北)",
-        "說明": "岸導一團(海岸霹靂第一團)(92383部隊) 裝備：YJ-12B、YJ-62    https://twitter.com/benreuter_IMINT/status/1489228375898132482?s=20    https://www.airuniversity.af.edu/CASI/Display/Article/3727771/the-pla-navy-coastal-defense-missile-force/    https://tw.news.yahoo.com/%E4%B8%AD%E5%9C%8B%E7%AC%AC-%E6%94%AF%E6%96%B0%E5%9E%8B%E6%A9%9F%E5%8B%95%E5%B2%B8%E5%B0%8E%E9%83%A8%E9%9A%8A%E9%A6%96%E4%BA%AE%E7%9B%B8-%E6%9D%B1%E6%B5%B7%E7%81%AB%E5%8A%9B%E5%85%A8%E9%96%8B%E7%99%BC%E5%B0%84%E5%A4%9A%E6%9E%9A%E5%B0%8E%E5%BD%88-053330650.html",
+        "說明": "岸導一團(海岸霹靂第一團)(92383部隊) 裝備：YJ-12B、YJ-62    https://tv.cctv.com/2026/08/31/VIDEUwA9d3hKvSLCdC2JNXKe260831.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.9   https://twitter.com/benreuter_IMINT/status/1489228375898132482?s=20    https://www.airuniversity.af.edu/CASI/Display/Article/3727771/the-pla-navy-coastal-defense-missile-force/    https://tw.news.yahoo.com/%E4%B8%AD%E5%9C%8B%E7%AC%AC-%E6%94%AF%E6%96%B0%E5%9E%8B%E6%A9%9F%E5%8B%95%E5%B2%B8%E5%B0%8E%E9%83%A8%E9%9A%8A%E9%A6%96%E4%BA%AE%E7%9B%B8-%E6%9D%B1%E6%B5%B7%E7%81%AB%E5%8A%9B%E5%85%A8%E9%96%8B%E7%99%BC%E5%B0%84%E5%A4%9A%E6%9E%9A%E5%B0%8E%E5%BD%88-053330650.html",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -4064,21 +4049,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          118.0344472,
-          24.5969068
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區海軍 集美基地",
-        "說明": "32045部隊    https://card.weibo.com/article/m/show/id/2309404319739039113041%23_loginLayer_1692148025650?fbclid=IwAR1gR0kGzO0H9XmGtA91F_LIS4kIIpMXW-aA0e5CgMx3x4YKyC-LRSPhiEA",
-        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           121.1969567,
           38.7256574
         ]
@@ -4625,7 +4595,7 @@
       },
       "properties": {
         "名稱": "鴨公島海上民兵訓場",
-        "說明": "https://m.thepaper.cn/newsdetail_forward_1556434   https://amti.csis.org/%E9%B8%AD%E5%85%AC%E5%B3%B6/?lang=zh-hant",
+        "說明": "https://www.nownews.com/news/6869364?fbclid=IwY2xjawUE7q5wZG9mBWV4dG4DYWVtAjEwAGJyaWQRMVNQc0VxOFdMM2hLdzJEUWZzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeZSx054xxYNyQKyu2gIzYievDCRcIQpe1-vT5AaRayn4NuFqDvDlmGyLVlnU_aem_j_tKDtvIwhKfCLP_zY4mYg   https://m.thepaper.cn/newsdetail_forward_1556434   https://amti.csis.org/%E9%B8%AD%E5%85%AC%E5%B3%B6/?lang=zh-hant",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -4893,7 +4863,7 @@
       },
       "properties": {
         "名稱": "廈門水警區",
-        "說明": "福建省廈門市思明區壽山路10號",
+        "說明": "91843部隊  福建省廈門市思明區壽山路10號    https://x.com/kohtu_3565/status/2119706700655513938?a=I58fBVPoLUIWeUIRanU&s=20",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -5371,8 +5341,8 @@
         ]
       },
       "properties": {
-        "名稱": "91919部隊 羅田營區",
-        "說明": "湖北省黃岡市羅田縣父子嶺村    https://www.bidcenter.com.cn/newscontent-18135266-1.html",
+        "名稱": "黃岡潛艦通信岸臺 羅田營區",
+        "說明": "海軍參謀部 作戰保障大隊 黃岡潛艦通信岸臺  91919部隊  湖北省黃岡市羅田縣父子嶺村    https://www.bidcenter.com.cn/newscontent-18135266-1.html",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -5386,8 +5356,8 @@
         ]
       },
       "properties": {
-        "名稱": "91919部隊 機關",
-        "說明": "91919部隊  湖北省黃岡市黃州區路口鎮謝家小灣村    https://x.com/JosephWen___/status/1971089392648560715   https://huanggang.cjyun.org/p/347692.html   https://www.bidcenter.com.cn/newscontent-18135266-1.html    https://www.bidcenter.com.cn/newscontent-101656681-1.html    https://www.bidcenter.com.cn/newscontent-95866295-1.html",
+        "名稱": "黃岡潛艦通信岸臺 機關",
+        "說明": "海軍參謀部 作戰保障大隊 黃岡潛艦通信岸臺91919部隊  湖北省黃岡市黃州區路口鎮謝家小灣村    https://x.com/JosephWen___/status/1971089392648560715   https://huanggang.cjyun.org/p/347692.html   https://www.bidcenter.com.cn/newscontent-18135266-1.html    https://www.bidcenter.com.cn/newscontent-101656681-1.html    https://www.bidcenter.com.cn/newscontent-95866295-1.html",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -5492,7 +5462,7 @@
       },
       "properties": {
         "名稱": "海軍陸戰隊 將軍山營區",
-        "說明": "海軍陸戰隊第四旅  91718部隊  福建省泉州市石獅市將軍山\n https://weibo.com/5372330068/GqDv3kPTJ https://www.bidchance.com/calgg/2019/12/05/00a8e6cb6ac6ef2b21a45f6dc5d6ce30.html https://baijiahao.baidu.com/s?id=1764842802281476572&wfr=spider&for=pc https://x.com/JosephWen___/status/1747174815247798412?s=20 https://twitter.com/JosephWen___/status/1691815132006138309?s=20 https://mp.weixin.qq.com/s/JZ42gExn_gsf0z53DXvhqg",
+        "說明": "海軍陸戰隊第四旅  91718部隊  福建省泉州市石獅市將軍山。央視曾於2026年9月20日報導該旅於此地開展第一屆「多能杯」兩棲菁英擂台賽。\n https://x.com/JosephWen___/status/2111673787116855622?s=20   https://weibo.com/5372330068/GqDv3kPTJ https://www.bidchance.com/calgg/2019/12/05/00a8e6cb6ac6ef2b21a45f6dc5d6ce30.html https://baijiahao.baidu.com/s?id=1764842802281476572&wfr=spider&for=pc https://x.com/JosephWen___/status/1747174815247798412?s=20 https://twitter.com/JosephWen___/status/1691815132006138309?s=20 https://mp.weixin.qq.com/s/JZ42gExn_gsf0z53DXvhqg",
         "layer": "解放軍海軍、海軍陸戰隊基地及設施"
       }
     },
@@ -5752,6 +5722,201 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          111.5742742,
+          16.4634563
+        ]
+      },
+      "properties": {
+        "名稱": "羚羊礁基地",
+        "說明": "https://www.nownews.com/news/6869364?fbclid=IwY2xjawUE7q5wZG9mBWV4dG4DYWVtAjEwAGJyaWQRMVNQc0VxOFdMM2hLdzJEUWZzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeZSx054xxYNyQKyu2gIzYievDCRcIQpe1-vT5AaRayn4NuFqDvDlmGyLVlnU_aem_j_tKDtvIwhKfCLP_zY4mYg",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.9650608,
+          19.8541664
+        ]
+      },
+      "properties": {
+        "名稱": "海軍陸戰隊 文昌濱海駐訓基地",
+        "說明": "海南省文昌市龍馬鄉羅民村",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.0224,
+          40.4919005
+        ]
+      },
+      "properties": {
+        "名稱": "延慶潛艦通信岸臺",
+        "說明": "海軍參謀部 作戰保障大隊 延慶潛艦通信岸臺  91917部隊  北京市延慶縣沈家營鎮西王化營村    https://mp.weixin.qq.com/s/pGXxU-y3RgorcHGDgXkC3A     https://www.bidchance.com/info-calgg-11469801.html    https://tieba.baidu.com/p/174791943",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.798099,
+          31.3683344
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區海軍 橫沙島軍港",
+        "說明": "東部戰區海軍 登陸艦第5支隊（91860部隊）氣墊船中隊  上海市崇明區橫沙鄉碼頭南路    https://x.com/nuwangzi/status/2110616184806650178?s=20",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.7194262,
+          23.967594
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 賀州無線電導航臺(LORAN-C)",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 賀州地面導航主臺/發射臺  92987部隊  廣西賀州市八步區信都鎮     https://en.wikipedia.org/wiki/LORAN-C_transmitter_Hexian https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.7166319,
+          23.9754541
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 賀州無線電導航臺 營區",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 賀州地面導航主臺/發射臺  92987部隊  廣西賀州市八步區信都鎮",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.2224579,
+          22.5431705
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 崇左無線電導航臺(LORAN-C)",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 崇左西副臺  92321部隊  廣西崇左市江州區新和鎮   https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.231058,
+          22.5470793
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 崇左無線電導航臺 營區",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 崇左西副臺  92321部隊 廣西崇左市江州區新和鎮 https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.8957035,
+          23.7239631
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 饒平無線電導航臺(LORAN-C)",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 饒平東副臺  91821部隊  廣東省潮州市饒平縣樟溪鎮    https://pc.nfnews.com/88/2001468.html?utm_source=chatgpt.com   https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw     https://www.raoping.gov.cn/zwgk/zwdt/content/mpost_3807973.html?utm_source=chatgpt.com",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.8917146,
+          23.7276713
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 饒平無線電導航臺 營區",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 饒平東副臺  91821部隊  廣東省潮州市饒平縣樟溪鎮    https://pc.nfnews.com/88/2001468.html?utm_source=chatgpt.com   https://www.raoping.gov.cn/zwgk/zwdt/content/mpost_3807973.html?utm_source=chatgpt.com",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.7772773,
+          21.6283165
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 上川島監測站 營區",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 上川島監測站  92481部隊  廣東省江門市台山市上川島    https://patents.google.com/patent/CN110990505B/zh",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.7768036,
+          21.6311997
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區海軍 上川島監測站",
+        "說明": "南部戰區海軍 長河2號無線電導航臺南海組 上川島監測站  92481部隊  廣東省江門市台山市沙堤鎮上川島    https://patents.google.com/patent/CN110990505B/zh",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.7737091,
+          21.7302627
+        ]
+      },
+      "properties": {
+        "名稱": "96926部隊(營區廢棄)",
+        "說明": "https://www.pjq.gov.cn/jmpjqtyjr/gkmlpt/content/2/2486/post_2486945.html?utm_source=chatgpt.com#4992",
+        "layer": "解放軍海軍、海軍陸戰隊基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           43.0647952,
           11.5892918
         ]
@@ -5953,7 +6118,7 @@
       },
       "properties": {
         "名稱": "中柬雲壤港聯合保障與訓練中心",
-        "說明": "於2025年4月5日正式掛牌運行。   https://mp.weixin.qq.com/s/M4zPobJ00CTqC9KsMhXYgg   https://x.com/detresfa_/status/1798670509993009646   https://twitter.com/AllSourceA/status/1679544044739764225?s=20    https://indsr.org.tw/respublicationcon?uid=12&resid=719&pid=2689   https://twitter.com/latharzz/status/1642022182472802305?s=20                        https://www.naval-technology.com/features/chinas-secret-naval-base-in-cambodia-through-satellite-imagery/    https://twitter.com/tshugart3/status/1625140283548606469?s=20&t=2E-BXcl0Q_25C-zJxoCZUA    https://twitter.com/tshugart3/status/1614277622997057538?s=20&t=TBbIZfa5ag3fJa0aCmz3Ug   https://www.washingtonpost.com/national-security/2022/06/06/cambodia-china-navy-base-ream/                                 https://zh.wikipedia.org/zh-tw/%E4%BA%91%E5%A3%A4%E6%B5%B7%E5%86%9B%E5%9F%BA%E5%9C%B0    https://twitter.com/tshugart3/status/1563277371897434113?s=20&t=9pEw66_HjcJIrU4ecty6xQ",
+        "說明": "於2025年4月5日正式掛牌運行。 中柬「金龍—2026」聯合演習曾於2026年11月25日於此開幕。  https://tv.cctv.com/2026/11/26/VIDEqaMmIapVOgJaZjQnQplk261126.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.30   https://mp.weixin.qq.com/s/M4zPobJ00CTqC9KsMhXYgg   https://x.com/detresfa_/status/1798670509993009646   https://twitter.com/AllSourceA/status/1679544044739764225?s=20    https://indsr.org.tw/respublicationcon?uid=12&resid=719&pid=2689   https://twitter.com/latharzz/status/1642022182472802305?s=20                        https://www.naval-technology.com/features/chinas-secret-naval-base-in-cambodia-through-satellite-imagery/    https://twitter.com/tshugart3/status/1625140283548606469?s=20&t=2E-BXcl0Q_25C-zJxoCZUA    https://twitter.com/tshugart3/status/1614277622997057538?s=20&t=TBbIZfa5ag3fJa0aCmz3Ug   https://www.washingtonpost.com/national-security/2022/06/06/cambodia-china-navy-base-ream/                                 https://zh.wikipedia.org/zh-tw/%E4%BA%91%E5%A3%A4%E6%B5%B7%E5%86%9B%E5%9F%BA%E5%9C%B0    https://twitter.com/tshugart3/status/1563277371897434113?s=20&t=9pEw66_HjcJIrU4ecty6xQ",
         "layer": "武裝警察、海外軍事設施及其他分類"
       }
     },
@@ -14422,7 +14587,7 @@
       },
       "properties": {
         "名稱": "武警福建總隊 機動支隊",
-        "說明": "車牌號：WJ-D55xxx  武警福建總隊 機動支隊 特戰大隊 特戰一中隊榮譽稱號：門虎突擊隊  福建省福州市連江縣丹陽鎮朱山村    https://x.com/JosephWen___/status/1872327957416698161  https://mp.weixin.qq.com/s/ntM_1fnRGWL8lcw7Z2NTvg    https://tv.cctv.com/2024/06/04/VIDERr51j9y5K9vWilGEiOHf240604.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.8",
+        "說明": "車牌號：WJ-D55xxx  武警福建總隊 機動支隊 特戰大隊 特戰一中隊榮譽稱號：門虎突擊隊  福建省福州市連江縣丹陽鎮朱山村    https://x.com/JosephWen___/status/2119484256703713487?a=7Due8xD-UGJ1YRhgXL8&s=20   https://x.com/JosephWen___/status/1872327957416698161  https://mp.weixin.qq.com/s/ntM_1fnRGWL8lcw7Z2NTvg    https://tv.cctv.com/2024/06/04/VIDERr51j9y5K9vWilGEiOHf240604.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.8",
         "layer": "武裝警察、海外軍事設施及其他分類"
       }
     },
@@ -16438,6 +16603,50 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          102.585616,
+          18.3459991
+        ]
+      },
+      "properties": {
+        "名稱": "中老兩軍班根機場聯合保障與訓練中心/中老友誼航空學院",
+        "說明": "2026年9月29日，中國國防部宣布中老兩軍班根機場聯合保障與訓練中心、中老友誼航空學院正式掛牌運行，用於協助寮國加強空軍飛行員培養訓練。    https://www.reuters.com/world/asia-pacific/attack-aircraft-military-vehicles-visible-new-china-laos-base-satellite-images-2026-10-06/?taid=6ac4f0f7a01597000145b164&utm_campaign=trueanthem&utm_medium=social&utm_source=twitter   https://www.zaobao.com.sg/news/china/story20261006-9793653?utm_medium=Social&utm_source=Twitter#Echobox=1791294695   https://tv.cctv.com/2026/09/30/VIDEMNwFwlHoHaIc0AwTIY07260930.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.6   http://www.mod.gov.cn/gfbw/qwfb/16490186.html",
+        "layer": "武裝警察、海外軍事設施及其他分類"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.617341,
+          40.0469454
+        ]
+      },
+      "properties": {
+        "名稱": "武警北京總隊 執勤第十一支隊",
+        "說明": "武警北京總隊 執勤第十一支隊  北京市順義區首都機場二緯路3號   https://x.com/JosephWen___/status/2117634917232501018?a=L3gAmuACbSwZ8M27bsk&s=20",
+        "layer": "武裝警察、海外軍事設施及其他分類"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.964611,
+          32.0464034
+        ]
+      },
+      "properties": {
+        "名稱": "武警江蘇總隊 南京支隊 某中隊",
+        "layer": "武裝警察、海外軍事設施及其他分類"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           87.5275863,
           43.4653967
         ]
@@ -16594,7 +16803,7 @@
       },
       "properties": {
         "名稱": "福州基地 義序場站",
-        "說明": "東部戰區 空180/69無人攻擊旅 第5大隊 裝備：J-6W/B-6 戰術編號：79x1x  此場站另有裝備BZK-005(不確定單位) 。福建衛視新聞曾於2024年11月14日報導時任福建省委書記周祖翼等省領導至此參加「軍事日」活動。  https://x.com/JosephWen___/status/1858071083775389875    https://twitter.com/RupprechtDeino/status/1686628174791090176?s=20   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%A9%BA%E5%86%9B%E7%A6%8F%E5%B7%9E%E5%9F%BA%E5%9C%B0",
+        "說明": "東部戰區 空180/69無人攻擊旅 第5大隊 裝備：J-6W/B-6 戰術編號：79x1x  此場站另有裝備BZK-005(不確定單位) 。福建衛視新聞曾於2024年11月14日報導時任福建省委書記周祖翼等省領導至此參加「軍事日」活動。 本場站亦有個各空軍單位戰機轉駐。   https://x.com/JosephWen___/status/1858071083775389875    https://twitter.com/RupprechtDeino/status/1686628174791090176?s=20   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%A9%BA%E5%86%9B%E7%A6%8F%E5%B7%9E%E5%9F%BA%E5%9C%B0",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -17494,7 +17703,7 @@
       },
       "properties": {
         "名稱": "昆明基地 雲南驛場站",
-        "說明": "南部戰區 空132旅\n裝備：J-7A、J-7E  戰術編號：74x3x   雲南大理市雲南驛機場   https://twitter.com/JosephWen___/status/1651401044239470592?s=20   https://x.com/RupprechtDeino/status/1859545982637158437   https://x.com/RupprechtDeino/status/1704161470567620775?s=20",
+        "說明": "南部戰區 空132旅\n裝備：J-7A、J-7E  戰術編號：74x3x   雲南大理市雲南驛場站  95774部隊   https://twitter.com/JosephWen___/status/1651401044239470592?s=20   https://x.com/RupprechtDeino/status/1859545982637158437   https://x.com/RupprechtDeino/status/1704161470567620775?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -17599,7 +17808,7 @@
       },
       "properties": {
         "名稱": "南寧基地 佛山場站",
-        "說明": "南部戰區 空4旅  裝備：J-20A  戰術編號：61x5x   南部戰區空軍無人機旅  裝備：WZ-7、WZ-10 戰術編號：67xxx (WZ-7)  南寧基地 佛山場站（95026部隊）   https://x.com/JosephWen___/status/1952416616534462583   https://x.com/JosephWen___/status/1856362622200991773   https://x.com/RupprechtDeino/status/1835702761356148776   https://x.com/RupprechtDeino/status/1804852627265536083   https://x.com/benreuter_IMINT/status/1768224078656135206?s=20   https://x.com/intel1osint100/status/1741142292336099332?s=20       https://x.com/kohtu_02308891/status/1784015741714579936  https://www.bidnews.cn/caigou/zhaobiao-5015371.html",
+        "說明": "南部戰區 空4旅  裝備：J-20A  戰術編號：61x5x   南部戰區空軍無人機旅  裝備：WZ-7、WZ-10 戰術編號：67xxx (WZ-7)  南寧基地 佛山場站（95026部隊）   https://x.com/JosephWen___/status/2111715709290168516?s=20   https://x.com/JosephWen___/status/1952416616534462583   https://x.com/JosephWen___/status/1856362622200991773   https://x.com/RupprechtDeino/status/1835702761356148776   https://x.com/RupprechtDeino/status/1804852627265536083   https://x.com/benreuter_IMINT/status/1768224078656135206?s=20   https://x.com/intel1osint100/status/1741142292336099332?s=20       https://x.com/kohtu_02308891/status/1784015741714579936  https://www.bidnews.cn/caigou/zhaobiao-5015371.html",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -18226,7 +18435,7 @@
       },
       "properties": {
         "名稱": "長治場站(海航)",
-        "說明": "海軍航空大學 第2航空團 裝備：JL-8 戰術編號：82x0x                                                                              海軍航空大學 第6航空團 92925部隊  裝備：Y-7、HYJ-7、Y-9H  戰術編號：9xx0、xx                                                               海航維保廠  裝備：CJ-6、Y-5     https://x.com/JosephWen___/status/2067091235953860916?s=20    https://x.com/JosephWen___/status/1974799009844978021   https://twitter.com/JosephWen___/status/1645257404542746625?s=20      https://tv.cctv.com/2025/05/14/VIDEFF6GxkZ9Ai1GAWCN0iRG250514.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.10      https://mp.weixin.qq.com/s/0QT_uegvZPJItp3_UbGJmA",
+        "說明": "海軍航空大學 第2航空團  92727部隊  裝備：JL-8 戰術編號：82x0x                                                                              海軍航空大學 第6航空團 92925部隊  裝備：Y-7、HYJ-7、Y-9H  戰術編號：9xx0、xx                                                               海航維保廠  裝備：CJ-6、Y-5     https://x.com/JosephWen___/status/2067091235953860916?s=20    https://x.com/JosephWen___/status/1974799009844978021   https://twitter.com/JosephWen___/status/1645257404542746625?s=20      https://tv.cctv.com/2025/05/14/VIDEFF6GxkZ9Ai1GAWCN0iRG250514.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.10      https://mp.weixin.qq.com/s/0QT_uegvZPJItp3_UbGJmA",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -18271,7 +18480,7 @@
       },
       "properties": {
         "名稱": "水門場站(前進基地)",
-        "說明": "目前無固定駐紮單位，但此基地已進行升級，包括增加許多加固機堡。   https://zh.wikipedia.org/zh-tw/%E6%B0%B4%E9%97%A8%E6%9C%BA%E5%9C%BA",
+        "說明": "目前無固定駐紮單位，但此基地已進行升級，包括增加許多加固機堡。福建省寧德市霞浦縣水門畲族鄉。   https://zh.wikipedia.org/zh-tw/%E6%B0%B4%E9%97%A8%E6%9C%BA%E5%9C%BA",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -18434,7 +18643,7 @@
       },
       "properties": {
         "名稱": "朱家尖島雷達站",
-        "說明": "隸屬東部戰區海軍    https://twitter.com/pir34/status/1776540423160238442/photo/1    https://twitter.com/nuwangzi/status/1690299690661576704?s=20",
+        "說明": "隸屬東部戰區海軍    https://x.com/pir34/status/1199064404094017536?a=YopF9XXP9lzKjdqNU_I&s=20   https://twitter.com/pir34/status/1776540423160238442/photo/1    https://twitter.com/nuwangzi/status/1690299690661576704?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -19819,6 +20028,7 @@
       },
       "properties": {
         "名稱": "桃花島雷達站",
+        "說明": "舟山地區所有124E型/YLC-20被動雷達均已於2025年中以前拆除；上述站點在拆除前已於當地運作逾十年。    https://x.com/pir34/status/2119085315839439022?a=2bw-SfEo8HQlPNPmwK0&s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -21446,8 +21656,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 句容防空陣地/基地",
-        "說明": "94689部隊  裝備：HQ-9B （東部戰區微博2023年9月3日官宣換裝HQ-9B。） 江蘇省鎮江市句容市吉里村          https://twitter.com/JosephWen___/status/1698295649022976335?s=20     https://weibo.com/7483054836/NhyQFBl3Y?layerid=4941855378899106     https://mapcarta.com/W1014428695/Map",
+        "名稱": "東部戰區空軍 句容防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第7旅（94994部隊）72營  94689部隊  裝備：HQ-9B （東部戰區微博2023年9月3日官宣換裝HQ-9B。） 江蘇省鎮江市句容市吉里村          https://twitter.com/JosephWen___/status/1698295649022976335?s=20     https://weibo.com/7483054836/NhyQFBl3Y?layerid=4941855378899106     https://mapcarta.com/W1014428695/Map",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -21722,8 +21932,8 @@
         ]
       },
       "properties": {
-        "名稱": "蘆塘村雷達旅部",
-        "說明": "南部戰區空區某雷達旅旅部 (951121部隊)                   https://www.youtube.com/watch?v=Hktu8wBah7w",
+        "名稱": "南部戰區空軍 雷達兵第二十四旅 機關",
+        "說明": "南部戰區空軍 雷達兵第24旅  95112部隊                https://www.youtube.com/watch?v=Hktu8wBah7w",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -21823,8 +22033,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 地導第2旅 機關",
-        "說明": "西部戰區空軍 地導第2旅  94175部隊  魯木齊市倉房溝中路885號",
+        "名稱": "西部戰區空軍 地導第二旅 機關",
+        "說明": "西部戰區空軍 地空導彈兵第2旅  94175部隊  魯木齊市倉房溝中路885號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -22267,7 +22477,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 馬鞍山防空基地",
+        "名稱": "南部戰區空軍 地空導彈兵第10旅 機關",
+        "說明": "南部戰區空軍 地空導彈兵第10旅  95100部隊  廣東省廣州市白雲區廣園中路633號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -22527,8 +22738,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 福州防空陣地/基地",
-        "說明": "東部戰區空軍地空導彈第4旅239營  94921部隊 裝備：HQ-6、LD2000   福建省福州市倉山區木頭尾\n  https://x.com/JosephWen___/status/1891544497051279496   https://twitter.com/pir34/status/1536469634924302338",
+        "名稱": "東部戰區空軍 福州防空陣地/營區",
+        "說明": "東部戰區空軍地空導彈第4旅239營  94921部隊 裝備：HQ-6A、LD2000   福建省福州市倉山區木頭尾\n  https://x.com/JosephWen___/status/1891544497051279496   https://twitter.com/pir34/status/1536469634924302338",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -22572,8 +22783,8 @@
         ]
       },
       "properties": {
-        "名稱": "空降兵軍 郝店訓場/靶場",
-        "說明": "https://twitter.com/JosephWen___/status/1653682757573419008?s=20    https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%A9%BA%E9%99%8D%E5%85%B5%E5%86%9B",
+        "名稱": "空降兵軍訓練中心",
+        "說明": "https://x.com/JosephWen___/status/2088827455700451678?s=20   https://twitter.com/JosephWen___/status/1653682757573419008?s=20    https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%A9%BA%E9%99%8D%E5%85%B5%E5%86%9B",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -26116,7 +26327,7 @@
         ]
       },
       "properties": {
-        "名稱": "方山雷達站",
+        "名稱": "永仁雷達站",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -27415,7 +27626,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 瀋陽基地(一)",
+        "名稱": "北部戰區空軍 雷達兵第八旅 機關",
+        "說明": "北部戰區空軍 雷達兵第8旅  93277部隊  遼寧省瀋陽市于洪區洪湖北街118號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -27586,8 +27798,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 北王基地",
-        "說明": "北部戰區空軍濟南基地 地導第5旅  94259部隊    前濟南軍區空軍9團團部  山東省煙台市蓬萊市北王村",
+        "名稱": "北部戰區空軍 地導第五旅 機關",
+        "說明": "北部戰區空軍 濟南基地 地空導彈兵第5旅  94259部隊（前濟南軍區空軍9團團部）山東省煙台市蓬萊市北王村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -28169,8 +28381,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 喀什防空陣地/基地",
-        "說明": "94011部隊  新疆喀什地區喀什市亞瓦格街道機場路479號院201號門面                   https://mp.weixin.qq.com/s?__biz=MzA3NjQ3NTU4Nw==&mid=2654038686&idx=1&sn=0d375cb15c77287d8beb9b8923db5111&chksm=84a57732b3d2fe24db7210ebda530e4ef959e04ceb4a89022cf187b58c63ee019f987c1d7516&scene=27",
+        "名稱": "西部戰區空軍 喀什防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第18旅（94011部隊）某營  新疆喀什地區喀什市亞瓦格街道機場路479號院201號門面                   https://mp.weixin.qq.com/s?__biz=MzA3NjQ3NTU4Nw==&mid=2654038686&idx=1&sn=0d375cb15c77287d8beb9b8923db5111&chksm=84a57732b3d2fe24db7210ebda530e4ef959e04ceb4a89022cf187b58c63ee019f987c1d7516&scene=27",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -28695,8 +28907,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 雷達第四旅 橫崗村營區",
-        "說明": "東部戰區空軍雷達兵第4旅下屬單位 94620部隊 江西省南昌市南昌縣橫崗村(解放軍首次擊落中華民國空軍U-2偵察機陣地)  解放軍營區“兩化”建設試點。       https://x.com/JosephWen___/status/1833149139376537652   https://twitter.com/JosephWen___/status/1694545623968841952?s=20    https://www.thepaper.cn/newsDetail_forward_1808377     https://mp.weixin.qq.com/s/UDy3adS6UR5mrKY-GBaO6w",
+        "名稱": "東部戰區空軍 雷達第二十二旅 機關",
+        "說明": "東部戰區空軍雷達兵第22旅  94981部隊 江西省南昌市南昌縣蓮塘鎮崗前村高坊嶺（解放軍首次擊落中華民國空軍U-2偵察機陣地）解放軍營區“兩化”建設試點。       https://x.com/JosephWen___/status/1833149139376537652   https://twitter.com/JosephWen___/status/1694545623968841952?s=20    https://www.thepaper.cn/newsDetail_forward_1808377     https://mp.weixin.qq.com/s/UDy3adS6UR5mrKY-GBaO6w",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -28784,8 +28996,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 群益營區",
-        "說明": "南部戰區空軍 地空導彈第19旅  95169部隊  車牌號：KN32  廣西南寧市江南區友誼路90號   https://x.com/JosephWen___/status/2034677625520820511?s=20     https://mp.weixin.qq.com/s/6ozabbMOd9BjE3TBSYZQ5A",
+        "名稱": "南部戰區空軍 地空導彈兵第十九旅 機關",
+        "說明": "南部戰區空軍 地空導彈兵第19旅  95169部隊  車牌號：KN32  廣西南寧市江南區友誼路90號   https://x.com/JosephWen___/status/2113970081701187989?s=20   https://x.com/JosephWen___/status/2034677625520820511?s=20     https://mp.weixin.qq.com/s/6ozabbMOd9BjE3TBSYZQ5A",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -28799,8 +29011,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 張喜莊防空基地",
-        "說明": "原空軍高射砲兵第3團第220營 北京市順義區高麗營鎮張喜莊",
+        "名稱": "中部戰區空軍 張喜莊防空陣地/營區",
+        "說明": "中部戰區空軍 地空導彈兵第22旅（93617部隊）220營  原空軍高射砲兵第3團第220營 北京市順義區高麗營鎮張喜莊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -28823,13 +29035,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          121.4785095,
-          31.310792
+          121.4787133,
+          31.3111495
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 虹口防空基地",
-        "說明": "原空軍地空導彈兵第3旅旅部  94804部隊 上海市虹口區場中路75號",
+        "名稱": "東部戰區空軍 地導第三旅 機關",
+        "說明": "東部戰區空軍 地空導彈兵第3旅  94804部隊 上海市虹口區場中路75號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -29007,21 +29219,6 @@
       "properties": {
         "名稱": "西部戰區空軍 劉家村防空陣地/基地",
         "說明": "原空軍地空導彈兵第18營 甘肅省永靖蜆塬鎮劉家村  94189部隊",
-        "layer": "解放軍空軍、海軍航空兵基地及設施"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.6017142,
-          36.0918132
-        ]
-      },
-      "properties": {
-        "名稱": "寺兒溝雷達基地",
-        "說明": "原雷達26團\n蘭州市西固區寺兒溝鄉",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -29663,8 +29860,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 雷達第4旅 機關",
-        "說明": "東部戰區空軍雷達兵第4旅 機關  94620部隊  福州市台江區工業路470號（冠達大廈後方）      https://x.com/JosephWen___/status/1914693495077654840   https://twitter.com/JosephWen___/status/1690715473372209152?s=20     https://twitter.com/JosephWen___/status/1694545623968841952?s=20",
+        "名稱": "東部戰區空軍 雷達第四旅 機關",
+        "說明": "東部戰區空軍 雷達兵第4旅  94620部隊  福州市台江區工業路470號（冠達大廈後方）      https://x.com/JosephWen___/status/1914693495077654840   https://twitter.com/JosephWen___/status/1690715473372209152?s=20     https://twitter.com/JosephWen___/status/1694545623968841952?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -29708,8 +29905,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 管城雷達團部",
-        "說明": "雷達兵第29團（94568部隊  河南省鄭州市管城回族區列里路）",
+        "名稱": "中部戰區空軍 雷達兵第二十一旅 機關",
+        "說明": "中部戰區空軍 雷達兵第21旅（雷達兵第29團）94568部隊  河南省鄭州市管城回族區列里路",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -29752,8 +29949,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 南寧雷達旅部",
-        "說明": "雷達兵第1旅旅部（95246部隊  南寧市科園大道23號）",
+        "名稱": "南部戰區空軍 雷達兵第一旅 機關",
+        "說明": "南部戰區空軍 雷達兵第1旅  95246部隊  廣西南寧市科園大道23號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -29812,8 +30009,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 大連指揮所",
-        "說明": "93176部隊",
+        "名稱": "北部戰區空軍 雷達兵第六旅 機關",
+        "說明": "北部戰區空軍 雷達兵第6旅  93253部隊  遼寧省大連市沙河口區星海二街",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -30004,8 +30201,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 慈城雷達旅部",
-        "說明": "雷達第2旅 92602部隊",
+        "名稱": "東部戰區空軍 雷達兵某旅 機關",
+        "說明": "東部戰區空軍 雷達兵某旅  92602部隊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -30605,21 +30802,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          121.6860988,
-          31.2902553
-        ]
-      },
-      "properties": {
-        "名稱": "上川雷達站",
-        "說明": "空軍地空導彈兵第3旅直屬雷達站 上海市浦東新區上川路2669號",
-        "layer": "解放軍空軍、海軍航空兵基地及設施"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           114.5096599,
           30.90645
         ]
@@ -30787,8 +30969,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 雁栖防空陣地/基地",
-        "說明": "空軍第 22 地空導彈旅2營  榮譽稱號：模範地空導彈營、英雄營  93617部隊  北京市懷柔區楊八家  營長:文曉亮 裝備：HQ-9、HT-233雷達。 圖二為空軍第 22 地空導彈旅第 2 地空導彈營徽章，圖三為空軍第 22 地空導彈旅徽章。註：解放軍首支地空導彈部隊。    https://x.com/nuwangzi/status/1798296178108534835  https://mp.weixin.qq.com/s/6ju_bd8YGSzB7fHZShGtsQ  https://tv.cctv.com/2024/11/09/VIDE9zmYADQuXOW2QEtndEFk241109.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.3   https://tv.cctv.com/2024/06/04/VIDEy0KtZnjBn4RwbXWTgfpP240604.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.2   https://tv.cctv.com/2024/02/25/VIDExOIaCmt7z498k1Sy9nqA240225.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.8    https://tv.cctv.com/2024/02/21/VIDETtv27Rtt5jCWZrJYm7Ki240221.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.2    https://tv.cctv.com/2022/11/26/VIDEU4DrxgX9u6VFAdPqmIAn221126.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.16  https://tv.cctv.com/2023/10/07/VIDEUnJqIIkPJibQWam2L7Al231007.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.6   (韓辰敏 少校)",
+        "名稱": "中部戰區空軍 地空導彈兵第二十二旅 機關",
+        "說明": "中部戰區空軍 地空導彈兵第22旅  93617部隊   中部戰區空軍 地空導彈兵第22旅（93617部隊）2營  榮譽稱號：模範地空導彈營、英雄營   北京市懷柔區楊八家  營長:文曉亮 裝備：HQ-9、HT-233雷達。 圖二為空軍第 22 地空導彈旅第 2 地空導彈營徽章，圖三為空軍第 22 地空導彈旅徽章。註：解放軍首支地空導彈部隊。    https://x.com/nuwangzi/status/1798296178108534835  https://mp.weixin.qq.com/s/6ju_bd8YGSzB7fHZShGtsQ  https://tv.cctv.com/2024/11/09/VIDE9zmYADQuXOW2QEtndEFk241109.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.3   https://tv.cctv.com/2024/06/04/VIDEy0KtZnjBn4RwbXWTgfpP240604.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.2   https://tv.cctv.com/2024/02/25/VIDExOIaCmt7z498k1Sy9nqA240225.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.8    https://tv.cctv.com/2024/02/21/VIDETtv27Rtt5jCWZrJYm7Ki240221.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.2    https://tv.cctv.com/2022/11/26/VIDEU4DrxgX9u6VFAdPqmIAn221126.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.16  https://tv.cctv.com/2023/10/07/VIDEUnJqIIkPJibQWam2L7Al231007.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.6   (韓辰敏 少校)",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -30802,8 +30984,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 雷達兵第一旅 機關",
-        "說明": "北部戰區空軍 雷達兵第一旅 92664部隊               https://jjamwal.in/yayavar/chinese-armed-forces-orbat-part-7-radars-and-sams/",
+        "名稱": "北部戰區空軍 雷達兵某旅 機關",
+        "說明": "北部戰區空軍 雷達兵某旅 92664部隊  山東省青島市宜昌路23號               https://jjamwal.in/yayavar/chinese-armed-forces-orbat-part-7-radars-and-sams/",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -30952,8 +31134,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 呈貢防空基地/陣地",
-        "說明": "空軍第十三防空旅某單位。裝備:LCQ-776 LREW雷達、HQ-22A",
+        "名稱": "南部戰區空軍 呈貢防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第13旅（95685部隊）7營  裝備：LCQ-776 LREW雷達、HQ-22A",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -31366,7 +31548,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 黃南村雷達維保廠",
+        "名稱": "中部戰區空軍 雷達兵第十九旅 機關",
+        "說明": "中部戰區空軍 雷達兵第19旅  98897部隊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -31395,8 +31578,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 上橋雷達基地",
-        "說明": "雷達34團：95645 重慶市沙坪壩區上橋村",
+        "名稱": "西部戰區空軍 雷達兵第二十七旅 機關",
+        "說明": "西部戰區空軍 雷達兵第27旅（原雷達34團）95645部隊  重慶市沙坪壩區上橋村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -31754,7 +31937,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 南昌防空陣地/營區(南)",
-        "說明": "94623部隊  地空導彈兵第16旅 裝備：HQ-9B https://twitter.com/nuwangzi/status/1605802355915489281?s=20&t=zzxLqI9qYEKkU9enI1-7ng",
+        "說明": "東部戰區空軍 地空導彈兵第16旅（94907部隊）103營  94623部隊  地空導彈兵第16旅 裝備：HQ-9B https://twitter.com/nuwangzi/status/1605802355915489281?s=20&t=zzxLqI9qYEKkU9enI1-7ng",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -31769,7 +31952,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 南昌防空陣地/營區(北)",
-        "說明": "地空導彈兵第16旅某營  94907部隊  榮譽：一等功營  裝備：HQ-9B  江西省南昌市青山湖區桂苑路以東，方志敏大道以北  https://x.com/JosephWen___/status/1756369735057629335?s=20   https://weibo.com/7483054836/OjxTR5len   https://www.bidcenter.com.cn/news-249904580-17.html    https://twitter.com/nuwangzi/status/1605802355915489281?s=20&t=zzxLqI9qYEKkU9enI1-7ng",
+        "說明": "東部戰區空軍 地空導彈兵第16旅（94907部隊）46營  94907部隊  榮譽：一等功營  裝備：HQ-9B  江西省南昌市青山湖區桂苑路以東，方志敏大道以北  https://x.com/JosephWen___/status/1756369735057629335?s=20   https://weibo.com/7483054836/OjxTR5len   https://www.bidcenter.com.cn/news-249904580-17.html    https://twitter.com/nuwangzi/status/1605802355915489281?s=20&t=zzxLqI9qYEKkU9enI1-7ng",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -31946,7 +32129,7 @@
       },
       "properties": {
         "名稱": "南部戰區空軍 北部灣防空訓練基地",
-        "說明": "裝備：HQ-12、HQ-12A   廣東省湛江市遂溪縣南地  https://x.com/JosephWen___/status/2034677625520820511?s=20   https://x.com/JosephWen___/status/1791004094414664050   https://tv.cctv.com/2023/06/21/VIDER17Ks2Alnywg9c7tUAtd230621.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.17",
+        "說明": "裝備：HQ-12、HQ-12A   廣東省湛江市遂溪縣南地 https://x.com/JosephWen___/status/2113970081701187989?s=20    https://x.com/JosephWen___/status/2034677625520820511?s=20   https://x.com/JosephWen___/status/1791004094414664050   https://tv.cctv.com/2023/06/21/VIDER17Ks2Alnywg9c7tUAtd230621.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.17",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -32004,8 +32187,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區 民安防空陣地/基地",
-        "說明": "95258部隊",
+        "名稱": "南部戰區空軍 民安防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第10旅（95100部隊）54營  95258部隊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -32092,8 +32275,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 廟山防空陣地/基地",
-        "說明": "95120部隊  裝備：HQ-12    https://twitter.com/sfx_ewss/status/1640266091544080384?s=20     https://mp.weixin.qq.com/s?__biz=MzI4NjY5MTU0NA==&mid=2247542614&idx=1&sn=24810796a68a403f3fc2863469f4c84e&chksm=ebdb7ee1dcacf7f72996dcfcd75fc55d5ba6176b1ff761a32fe7a51cf1865d53f691da6e5c12&scene=27",
+        "名稱": "南部戰區空軍 廟山防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第19旅（95169部隊）某營  95120部隊  裝備：HQ-12    https://twitter.com/sfx_ewss/status/1640266091544080384?s=20     https://mp.weixin.qq.com/s?__biz=MzI4NjY5MTU0NA==&mid=2247542614&idx=1&sn=24810796a68a403f3fc2863469f4c84e&chksm=ebdb7ee1dcacf7f72996dcfcd75fc55d5ba6176b1ff761a32fe7a51cf1865d53f691da6e5c12&scene=27",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -32326,7 +32509,7 @@
       },
       "properties": {
         "名稱": "南部戰區空軍 妥樂防空陣地/基地(東)",
-        "說明": "南部戰區空軍地導61營  95540部隊(原86879部隊)  裝備：HQ-22、高砲   https://twitter.com/JosephWen___/status/1615368204024705024?s=20&t=oIj88gDGgYNmRDK6c8Zj1w  https://tv.cctv.com/2023/01/17/VIDEmlSjNMpyENClDgqZemBl230117.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4",
+        "說明": "南部戰區空軍地空導彈兵第13旅（95685部隊）61營  95540部隊（原86879部隊）裝備：HQ-22、高砲   https://twitter.com/JosephWen___/status/1615368204024705024?s=20&t=oIj88gDGgYNmRDK6c8Zj1w  https://tv.cctv.com/2023/01/17/VIDEmlSjNMpyENClDgqZemBl230117.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -32341,7 +32524,7 @@
       },
       "properties": {
         "名稱": "南部戰區空軍 妥樂防空陣地/基地(西)",
-        "說明": "南部戰區空軍地導61營 95540部隊(原86879部隊) 裝備：HQ-22、高砲   https://twitter.com/JosephWen___/status/1615368204024705024?s=20&t=oIj88gDGgYNmRDK6c8Zj1w https://tv.cctv.com/2023/01/17/VIDEmlSjNMpyENClDgqZemBl230117.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4",
+        "說明": "南部戰區空軍地空導彈兵第13旅（95685部隊）61營 95540部隊（原86879部隊）裝備：HQ-22、高砲   https://twitter.com/JosephWen___/status/1615368204024705024?s=20&t=oIj88gDGgYNmRDK6c8Zj1w https://tv.cctv.com/2023/01/17/VIDEmlSjNMpyENClDgqZemBl230117.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33111,7 +33294,7 @@
       },
       "properties": {
         "名稱": "海口雷達基地",
-        "說明": "南航雷達第3旅 92261部隊",
+        "說明": "南部戰區空軍 雷達兵某旅  92261部隊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33154,8 +33337,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 新城雷達基地",
-        "說明": "雷達兵第10旅 93502部隊 內蒙古自治區呼和浩特市新城區元利巷（2004年組建）",
+        "名稱": "北部戰區空軍 雷達兵第十旅 機關",
+        "說明": "北部戰區空軍 雷達兵第10旅 93502部隊 內蒙古自治區呼和浩特市新城區元利巷（2004年組建）",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33169,7 +33352,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 濱湖防空陣地/基地",
+        "名稱": "西部戰區空軍 濱湖防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第2旅（94175部隊）64營",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33197,8 +33381,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區 錦江防空基地",
-        "說明": "地空導彈11旅 95607部隊 原86519部隊 成都市錦江區沙河堡董家山",
+        "名稱": "西部戰區空軍 地導第十一旅 機關",
+        "說明": "西部戰區空軍  地空導彈兵第11旅 95607部隊（原86519部隊）四川省成都市錦江區沙河堡董家山",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33313,8 +33497,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 東港防空旅部",
-        "說明": "北部戰區空軍濟南基地 地導第14旅  94221部隊  山東省日照市東港區山海路199號   https://twitter.com/JosephWen___/status/1653294701737578497?s=20   http://www.81.cn/szb_223187/szbxq/index.html?paperName=jfjb&paperDate=2025-01-15&paperNumber=06&articleid=947541",
+        "名稱": "北部戰區空軍 濟南基地 地導第十四旅 機關",
+        "說明": "北部戰區空軍 濟南基地 地空導彈兵第14旅  94221部隊  山東省日照市東港區山海路199號   https://twitter.com/JosephWen___/status/1653294701737578497?s=20   http://www.81.cn/szb_223187/szbxq/index.html?paperName=jfjb&paperDate=2025-01-15&paperNumber=06&articleid=947541",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33535,6 +33719,7 @@
       },
       "properties": {
         "名稱": "橫島雷達站(無源雷達)",
+        "說明": "舟山地區所有124E型/YLC-20被動雷達均已於2025年中以前拆除；上述站點在拆除前已於當地運作逾十年。   https://x.com/pir34/status/2119085315839439022?a=2bw-SfEo8HQlPNPmwK0&s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33594,7 +33779,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 澄海防空陣地/營區",
-        "說明": "疑似裝備:紅旗-12/22/16",
+        "說明": "東部戰區空軍 地空導彈兵第15旅（95010部隊）30營  裝備：紅旗-12/22/16",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33636,8 +33821,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 段山村雷達基地",
-        "說明": "江蘇省徐州雲龍區段山村",
+        "名稱": "東部戰區空軍 雷達兵第二十旅 機關",
+        "說明": "東部戰區空軍 雷達兵第20旅  94535部隊  江蘇省徐州雲龍區段山村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33696,8 +33881,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 蘆潮港防空陣地/基地",
-        "說明": "94759部隊 59營  裝備：S-300PMU1  上海浦東蘆潮港鎮",
+        "名稱": "東部戰區空軍 蘆潮港防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）59營  94759部隊  裝備：S-300PMU1  上海浦東蘆潮港鎮",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33711,8 +33896,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 奉新防空陣地/基地",
-        "說明": "94774部隊  115營 裝備：S-300PMU1 上海奉賢奉新鎮",
+        "名稱": "東部戰區空軍 奉新防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）42營  94774部隊   裝備：S-300PMU1 上海奉賢奉新鎮",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33726,7 +33911,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 塘下防空陣地/基地",
+        "名稱": "東部戰區空軍 塘下防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）14營",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33740,8 +33926,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 汕頭防空旅部",
-        "說明": "東部戰區空軍第15防空旅 95010部隊  車牌號：KD33  廣東省汕頭市龍湖區外砂鎮航空路1號     https://x.com/JosephWen___/status/1928449257297813761    https://x.com/JosephWen___/status/1928443633453154620    https://x.com/JosephWen___/status/1759980877709488592?s=20   https://mp.weixin.qq.com/s/pV2YBHYADNV0CD3pRzf8IQ   https://twitter.com/pir34/status/1653252676388286464     https://new.qq.com/rain/a/20230415A07UB300",
+        "名稱": "東部戰區空軍 地空導彈兵第十五旅 機關",
+        "說明": "東部戰區空軍 地空導彈兵第15旅  95010部隊  車牌號：KD33  廣東省汕頭市龍湖區外砂鎮航空路1號     https://x.com/JosephWen___/status/1928449257297813761    https://x.com/JosephWen___/status/1928443633453154620    https://x.com/JosephWen___/status/1759980877709488592?s=20   https://mp.weixin.qq.com/s/pV2YBHYADNV0CD3pRzf8IQ   https://twitter.com/pir34/status/1653252676388286464     https://new.qq.com/rain/a/20230415A07UB300",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33829,8 +34015,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 龍溪防空陣地/基地(三)",
-        "說明": "94947部隊 裝備:紅旗-12/22、紅旗-6(彈砲合一)   https://twitter.com/JosephWen___/status/1665915661011533825?s=20",
+        "名稱": "東部戰區空軍 龍溪防空陣地/營區(三)",
+        "說明": "東部戰區空軍 地空導彈兵地4旅（94921部隊）237營 94947部隊  裝備：紅旗-12/22、紅旗-6(彈砲合一)   https://twitter.com/JosephWen___/status/1665915661011533825?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33844,7 +34030,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 龍溪防空陣地/基地(二)",
+        "名稱": "東部戰區空軍 龍溪防空陣地/營區(二)",
         "說明": "94947部隊 裝備:紅旗-12/22、紅旗-6(彈砲合一) https://twitter.com/JosephWen___/status/1665915661011533825?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
@@ -33859,8 +34045,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 龍溪防空陣地/基地(一)",
-        "說明": "94947部隊 裝備:紅旗-12/22、紅旗-6A(彈砲合一)    https://twitter.com/JosephWen___/status/1665915661011533825?s=20",
+        "名稱": "東部戰區空軍 龍溪防空陣地/營區(一)",
+        "說明": "東部戰區空軍 地空導彈兵地4旅（94921部隊）238營  94947部隊  裝備：紅旗-12/22、紅旗-6A(彈砲合一)    https://twitter.com/JosephWen___/status/1665915661011533825?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -33889,7 +34075,7 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 古林防空陣地/基地",
+        "名稱": "中部戰區空軍 古林防空陣地/營區",
         "說明": "中部戰區空軍地導5師第17分隊第4營   93449部隊  裝備：S-400  天津市濱海新區海景大道。2024年2月8日，時任天津市委書記陳敏爾曾至此走訪慰問。   https://x.com/JosephWen___/status/1764191200440135689?s=20   https://x.com/benreuter_IMINT/status/1851589441107660868    https://twitter.com/benreuter_IMINT/status/1670766445993525248?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
@@ -33994,8 +34180,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 晉寧防空陣地/基地",
-        "說明": "95220部隊",
+        "名稱": "南部戰區空軍 晉寧營區",
+        "說明": "南部戰區空軍 地空導彈兵第13旅（95685部隊）7營  95520部隊  雲南省昆明市晉寧縣   https://www.sskyn.com/thread-6684-1-1.html?utm_source=chatgpt.com",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34159,8 +34345,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 毛官營防空陣地/基地",
-        "說明": "空軍地空導彈第85營  93734部隊   裝備：HQ-9/S-300  北京市平谷區毛官營村",
+        "名稱": "中部戰區空軍 毛官營防空陣地/營區",
+        "說明": "中部戰區空軍 地空導彈兵第22旅（93617部隊）85營  93734部隊   裝備：HQ-9/S-300  北京市平谷區毛官營村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34174,8 +34360,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 樹行防空陣地/基地",
-        "說明": "空軍地空導彈第83營  93562部隊   裝備：HQ-9/S-300  北京市順義區樹行村",
+        "名稱": "中部戰區空軍 樹行防空陣地/營區",
+        "說明": "中部戰區空軍 地空導彈兵第22旅（93617部隊）83營  93562部隊   裝備：HQ-9/S-300  北京市順義區樹行村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34355,7 +34541,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 內厝鎮防空陣地/營區",
-        "說明": "94908部隊  疑似裝備：HQ-9/S-300  廈門市翔安區內厝鎮上塘村365號",
+        "說明": "東部戰區空軍  地空導彈兵第4旅（94921部隊）108營  94908部隊  裝備：S-300PMU2  福建省廈門市翔安區內厝鎮上塘村365號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34364,13 +34550,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          119.4485589,
-          25.592808
+          119.448752,
+          25.593524
         ]
       },
       "properties": {
         "名稱": "東部戰區空軍 龍田機場防空陣地/營區(北)",
-        "說明": "疑似裝備：HQ-9/S-300",
+        "說明": "東部戰區空軍 地空導彈兵第4旅（94921部隊）10營  裝備：S-300PMU2",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34459,8 +34645,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 雷達兵第42旅 機關",
-        "說明": "西部戰區空軍 雷達兵第42旅  95662部隊 拉薩北京西路61號(藍天路)",
+        "名稱": "西部戰區空軍 雷達兵第二十九旅 機關",
+        "說明": "西部戰區空軍 雷達兵第29旅  95662部隊 拉薩北京西路61號(藍天路)",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34519,7 +34705,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空 儀徵防空陣地/基地",
+        "名稱": "東部戰區空 儀徵防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第7旅（94994部隊）31營  94987部隊  裝備：HQ-9B   https://k.sina.cn/article_1653603955_628ffe73020014o78.html?utm_source=chatgpt.com",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34740,8 +34927,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 東杏園村防空陣地/基地",
-        "說明": "93605部隊 北京市延慶縣東杏園村",
+        "名稱": "中部戰區空軍 地導第二十旅 機關",
+        "說明": "中部戰區空軍 地空導彈兵第20旅 93605部隊 北京市延慶縣東杏園村",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34831,7 +35018,7 @@
       },
       "properties": {
         "名稱": "中部戰區空軍 豐臺防空陣地/基地",
-        "說明": "裝備：S-400",
+        "說明": "北部戰區空軍 地導第5師13團56營  裝備：S-400",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34845,8 +35032,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 南崗防空陣地/基地",
-        "說明": "北部戰區空軍地導某旅  裝備：LD-2000等  黑龍江省哈爾濱市南崗區    https://x.com/JosephWen___/status/1744066782485434401?s=20",
+        "名稱": "北部戰區空軍 地導第八旅 機關",
+        "說明": "北部戰區空軍 地空導彈兵第8旅  93305部隊  裝備：LD-2000等  黑龍江省哈爾濱市道裡區王崗鎮新航路17號    https://x.com/JosephWen___/status/1744066782485434401?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34875,7 +35062,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 向塘基地",
+        "名稱": "東部戰區空軍 向塘營區",
+        "說明": "東部戰區 空40旅 94833部隊 1大隊榮譽稱號： 杜鳳瑞大隊\n裝備：J-16、J-16D 戰術編號：65x1x    https://tv.cctv.com/2026/10/10/VIDEa97efjSOfVkD767CMGcf261010.shtml?spm=C53074552346.PLgREq4pd4yq.0.0",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -34903,8 +35091,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 明江防空陣地/基地",
-        "說明": "第53營  裝備：HQ-12A   https://x.com/nuwangzi/status/1750244824949596283?s=20",
+        "名稱": "南部戰區空軍 明江防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第19旅（95169部隊）93營  裝備：HQ-22   https://x.com/nuwangzi/status/1750244824949596283?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35126,8 +35314,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 地空導彈第六旅 機關",
-        "說明": "西部戰區空軍地空導彈第6旅 機關  裝備：HQ-9B   西藏自治區拉薩市曲水縣才納鄉林堆新村。2026年2月9日，時任西藏自治區黨委書記、西藏軍區黨委第一書記王君正曾至此單位看望慰問。 https://x.com/JosephWen___/status/2027618192982692038?s=20    https://x.com/benreuter_IMINT/status/1782379450505580964    https://x.com/sfx_ewss/status/1782332682569122028   https://mp.weixin.qq.com/s/uqnKwgY6EvPV1WOF5JRU2Q?fbclid=IwY2xjawLHN_1leHRuA2FlbQIxMABicmlkETFqZE9qUlN4QkRpbW9JWmlJAR6Csv9v5PzMmSpztGFqOsz5Vx0J4EgZAVL0sryJBwsO2y3-gQwwORKTqV7nrA_aem_CXqa47JbX9W8ff5hx_oceg",
+        "名稱": "西部戰區空軍 地導第六旅 機關",
+        "說明": "西部戰區空軍 地空導彈兵第6旅  95526部隊  裝備：HQ-9B   西藏自治區拉薩市曲水縣才納鄉林堆新村。2026年2月9日，時任西藏自治區黨委書記、西藏軍區黨委第一書記王君正曾至此單位看望慰問。 https://x.com/JosephWen___/status/2027618192982692038?s=20    https://x.com/benreuter_IMINT/status/1782379450505580964    https://x.com/sfx_ewss/status/1782332682569122028   https://mp.weixin.qq.com/s/uqnKwgY6EvPV1WOF5JRU2Q?fbclid=IwY2xjawLHN_1leHRuA2FlbQIxMABicmlkETFqZE9qUlN4QkRpbW9JWmlJAR6Csv9v5PzMmSpztGFqOsz5Vx0J4EgZAVL0sryJBwsO2y3-gQwwORKTqV7nrA_aem_CXqa47JbX9W8ff5hx_oceg",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35156,7 +35344,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 雷達兵第12旅",
+        "名稱": "東部戰區空軍 雷達兵第十二旅 機關",
         "說明": "東部戰區空軍 雷達兵第12旅  94895部隊  福建省漳州市薌城區南坑北路4號   https://x.com/JaidevJamwal/status/1926573009638174721    https://www.ccgp.gov.cn/cggg/dfgg/zbgg/201909/t20190929_13020383.htm",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
@@ -35166,13 +35354,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          112.1091241,
-          31.9959368
+          112.1094513,
+          31.9961097
         ]
       },
       "properties": {
-        "名稱": "95980部隊",
-        "說明": "http://www.81.cn/szb_223187/szbxq/index.html?paperName=jfjb&paperDate=2024-04-29&paperNumber=06&articleid=930192",
+        "名稱": "空軍直屬 天波超視距雷達旅",
+        "說明": "空軍直屬 天波超視距雷達旅  95980部隊   http://www.81.cn/szb_223187/szbxq/index.html?paperName=jfjb&paperDate=2024-04-29&paperNumber=06&articleid=930192",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35260,8 +35448,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 齋堂防空陣地/基地",
-        "說明": "中部戰區空軍地導第5師第3團第97營  93770部隊  榮譽稱號：神威導彈營 北京市門頭溝區齋堂鎮 裝備：HQ-9B、S-300、HQ-19 https://x.com/JosephWen___/status/1880557051610554862   https://x.com/JosephWen___/status/1827055214178005300   https://x.com/pir34/status/1824117367879675963/photo/1 https://tv.cctv.com/2023/11/10/VIDEw8UgyINGquQ8ZAcaePtN231110.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.2",
+        "名稱": "中部戰區空軍 齋堂防空陣地/營區",
+        "說明": "中部戰區空軍地導第5師第3團第97營  93770部隊  榮譽稱號：神威導彈營 北京市門頭溝區齋堂鎮 裝備：HQ-9B、S-300、HQ-19 https://x.com/JosephWen___/status/1880557051610554862   https://x.com/JosephWen___/status/1827055214178005300   https://x.com/pir34/status/1824117367879675963/photo/1 https://tv.cctv.com/2023/11/10/VIDEw8UgyINGquQ8ZAcaePtN231110.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.2    https://tv.cctv.com/2026/11/03/VIDEXrQIxl7I6UKzursqlCgR261103.shtml?spm=C52346.PQw42etIf8YI.Edvk0IT63y7P.3",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35290,8 +35478,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區空軍 鐵東地導基地",
-        "說明": "93305部隊  遼寧省鞍山市鐵東區千山中路71甲    https://mp.weixin.qq.com/s/SDRSXV_Kpu5r7ouvPaaSBw",
+        "名稱": "北部戰區空軍 地導第八旅 機關(舊址)",
+        "說明": "北部戰區空軍 地空導彈兵第8旅  93305部隊  遼寧省鞍山市鐵東區千山中路71甲    https://mp.weixin.qq.com/s/SDRSXV_Kpu5r7ouvPaaSBw",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35305,7 +35493,7 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 鳴泉基地",
+        "名稱": "南部戰區空軍 鳴泉營區",
         "說明": "南部戰區空軍 雷達兵第5旅 95668部隊 雲南省昆明市官渡區牛街庄鳴泉路",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
@@ -35349,8 +35537,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 九鼎防空陣地/基地",
-        "說明": "閒置狀態，院牆已拆除。",
+        "名稱": "西部戰區空軍 九鼎防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第2旅（94175部隊）63營。閒置狀態，院牆已拆除。",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35439,8 +35627,8 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 河西地導基地",
-        "說明": "中部戰區空軍 大同基地 地空導彈第24旅  93688部隊  榮譽稱號：京畿利劍  天津市‌河西區氣象台路46號",
+        "名稱": "中部戰區空軍 地導第二十四旅 機關",
+        "說明": "中部戰區空軍 大同基地 地空導彈兵第24旅  93688部隊  榮譽稱號：京畿利劍  天津市‌河西區氣象台路46號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35484,7 +35672,7 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區空軍 鋪胡防空陣地/基地",
+        "名稱": "中部戰區空軍 鋪胡防空陣地/營區",
         "說明": "裝備：LD-2000、HQ-6A  北京市通州區鋪胡路   https://x.com/JosephWen___/status/1855960995707097233",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
@@ -35499,8 +35687,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 雷達第25旅 旅部",
-        "說明": "南部戰區空軍  雷達第25旅  95333部隊  湖南省長沙市天心區機場口路170號‌‌  http://www.csystx.com/newsshow.asp?nid=464    https://www.sohu.com/a/290069300_739186    https://china.cnr.cn/news/20170521/t20170521_523764972.shtml   https://www.jianyu360.cn/article/bdprivate/BrsMhwgdGhjZQkoGQotNwIFBmV1CUYOETs3PBInCwF0YmJ1M11cB6s=.html",
+        "名稱": "南部戰區空軍 雷達兵第二十五旅 機關",
+        "說明": "南部戰區空軍 雷達兵第25旅  95333部隊  湖南省長沙市天心區機場口路170號‌‌  http://www.csystx.com/newsshow.asp?nid=464    https://www.sohu.com/a/290069300_739186    https://china.cnr.cn/news/20170521/t20170521_523764972.shtml   https://www.jianyu360.cn/article/bdprivate/BrsMhwgdGhjZQkoGQotNwIFBmV1CUYOETs3PBInCwF0YmJ1M11cB6s=.html",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35574,8 +35762,8 @@
         ]
       },
       "properties": {
-        "名稱": "94005部隊",
-        "說明": "94005部隊  甘肅省酒泉市肅州區東關    https://www.hnjmrh.gov.cn/newweb/demand/jddetail/1755",
+        "名稱": "西部戰區空軍 雷達兵第十七旅 機關",
+        "說明": "西部戰區空軍 雷達兵第17旅  94005部隊  甘肅省酒泉市肅州區東關    https://www.hnjmrh.gov.cn/newweb/demand/jddetail/1755",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35709,8 +35897,8 @@
         ]
       },
       "properties": {
-        "名稱": "94994部隊 機關",
-        "說明": "江蘇省南京市建鄴區茶亭東街242號     https://mp.weixin.qq.com/s/xRYHdJz9e4UqLzmKEtRwnQ",
+        "名稱": "東部戰區空軍 地導第七旅 機關",
+        "說明": "東部戰區空軍 地空導彈兵第7旅  94994部隊  江蘇省南京市建鄴區茶亭東街242號     https://mp.weixin.qq.com/s/xRYHdJz9e4UqLzmKEtRwnQ",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35784,8 +35972,8 @@
         ]
       },
       "properties": {
-        "名稱": "95737部隊",
-        "說明": "95737部隊  湖北省武漢市洪山區虎泉街魯巷特二號",
+        "名稱": "中部戰區空軍 地導第九旅 機關",
+        "說明": "中部戰區空軍 地空導彈兵第9旅  95037部隊  湖北省武漢市洪山區虎泉街魯巷特2號",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -35829,8 +36017,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 嵐山防空陣地/基地",
-        "說明": "裝備：HQ-9、HQ-26    https://x.com/pir34/status/1893662130991227003",
+        "名稱": "東部戰區空軍 嵐山防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第7旅（94994部隊）100營  裝備：HQ-9B    https://x.com/pir34/status/1893662130991227003",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36113,8 +36301,8 @@
         ]
       },
       "properties": {
-        "名稱": "93942部隊 高炮指揮營",
-        "說明": "中部戰區空軍 93942部隊 高炮指揮營  陝西省咸陽市秦都區畢塬路   https://www.snqindu.gov.cn/zfxxgk/bmjbxxgkml_1/jdbsc_23233/wjbjdbsc/zcwj_23264/202008/t20200812_1506150.html    https://mp.weixin.qq.com/s?__biz=MzI2OTM0MDA0NA==&mid=2247487548&idx=3&sn=5b73b130aaa635685412aec10a331367&chksm=eae08cdfdd9705c92dd3d9ffddde1e58ea116e847060cffc91d28fed1ae6c103b16a4e677c1e&scene=27",
+        "名稱": "中部戰區空軍 地空導彈兵第十七旅 機關",
+        "說明": "中部戰區空軍 地空導彈兵第17旅  93942部隊  陝西省咸陽市秦都區畢塬路雙泉村   https://www.snqindu.gov.cn/zfxxgk/bmjbxxgkml_1/jdbsc_23233/wjbjdbsc/zcwj_23264/202008/t20200812_1506150.html    https://mp.weixin.qq.com/s?__biz=MzI2OTM0MDA0NA==&mid=2247487548&idx=3&sn=5b73b130aaa635685412aec10a331367&chksm=eae08cdfdd9705c92dd3d9ffddde1e58ea116e847060cffc91d28fed1ae6c103b16a4e677c1e&scene=27",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36188,7 +36376,7 @@
       },
       "properties": {
         "名稱": "北部戰區空軍 連城莊營區",
-        "說明": "北部戰區空軍 雷達兵第一旅（92664部隊）6分隊",
+        "說明": "北部戰區空軍 雷達兵某旅（92664部隊）6分隊",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36247,8 +36435,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區空軍 赤箖防空陣地/基地",
-        "說明": "https://x.com/GeoConfirmed/status/1998417403475104176?s=20",
+        "名稱": "南部戰區空軍 赤箖防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第15旅（95010部隊）111營  裝備：HQ-12  https://x.com/GeoConfirmed/status/1998417403475104176?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36263,7 +36451,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 如東防空陣地/營區",
-        "說明": "江蘇省南通市如東縣北坎鎮  https://x.com/benreuter_IMINT/status/2008843558485385425?s=20   https://x.com/sfx_ewss/status/2008825773013271015?s=20",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）某營  江蘇省南通市如東縣北坎鎮  https://x.com/benreuter_IMINT/status/2008843558485385425?s=20   https://x.com/sfx_ewss/status/2008825773013271015?s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36307,8 +36495,8 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區空軍 蘆草溝防空陣地/基地",
-        "說明": "西部戰區空軍 93884部隊  裝備：HQ-12   https://mp.weixin.qq.com/s/jVC1FMHKwZ5Je_00KhgICw",
+        "名稱": "西部戰區空軍 蘆草溝防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第2旅（94175部隊）65營  93884部隊  裝備：HQ-22   https://mp.weixin.qq.com/s/jVC1FMHKwZ5Je_00KhgICw",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36338,7 +36526,7 @@
       },
       "properties": {
         "名稱": "東部戰區空軍 興寧防空陣地/營區",
-        "說明": "疑似裝備：HQ-12",
+        "說明": "東部戰區空軍 地空導彈兵第15旅（95010部隊）107營  裝備：HQ-12",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36382,7 +36570,7 @@
       },
       "properties": {
         "名稱": "南部戰區空軍 下雙嶺防空陣地/營區",
-        "說明": "疑似裝備：HQ-12",
+        "說明": "南部戰區空軍 地空導彈兵第10旅（95100部隊）113營  裝備：HQ-12",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36498,6 +36686,574 @@
       "properties": {
         "名稱": "當雄場站",
         "說明": "裝備：J-20",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.5153161,
+          33.7339463
+        ]
+      },
+      "properties": {
+        "名稱": "沙港雷達站",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.5533957,
+          24.8009912
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 地導第四旅 機關",
+        "說明": "東部戰區空軍 地空導彈兵第4旅  94921部隊  福建省泉州市晉江市世紀大道503號    https://xunbiaobao.baidu.com/biddingDetail?id=b53e250da2f4ec8033ae6a3f3da57d7be82e1ad3&source=seo",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.8441726,
+          28.7449165
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 地導第十六旅 機關",
+        "說明": "東部戰區空軍 地空導兵第16旅  94907部隊  江西省南昌市廬山中大道269號   https://www.hlcecc.com/index.php?c=article&id=227",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.7980832,
+          24.846032
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 地導第十三旅 機關",
+        "說明": "南部戰區空軍 地空導彈兵第13旅  95685部隊  雲南省昆明市呈貢區三太線",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3994585,
+          39.0107313
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 地導第一旅 機關",
+        "說明": "北部戰區空軍 地空導彈兵第1旅  93159旅  遼寧省大連市甘井子區營祥路597號   https://www.bidcenter.com.cn/newscontent-80291868-1.html",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.4213295,
+          41.8233151
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 地導第十二旅 機關",
+        "說明": "北部戰區空軍 地導第十二旅  93321部隊  遼寧省瀋陽市皇姑區寧山中路1號   https://cn.govopendata.com/caipanwenshu/2017/06/08/fee181cc-5302-4c94-8f07-ce544c16ffd8/?utm_source=chatgpt.com   https://tyjrswj.shenyang.gov.cn/fwxx/syyf/202207/t20220718_3449073.html?utm_source=chatgpt.com",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6975795,
+          39.5417609
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 廊坊營區",
+        "說明": "北部戰區空軍 地導第5師13團81營  93792部隊  河北省廊坊市廣陽區新華路142號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.7051378,
+          34.6197511
+        ]
+      },
+      "properties": {
+        "名稱": "中部戰區空軍 橋底防空陣地/營區",
+        "說明": "中部戰區空軍 地空導彈兵第17旅（93942部隊）87營 94064部隊 裝備：HQ-9B",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.2779241,
+          31.4903278
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 瀏河防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）9營  94897部隊  裝備：S-300PMU1",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.0344243,
+          39.5369927
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 地導第十八旅 機關",
+        "說明": "西部戰區空軍 地空導彈兵第18旅  94011部隊  新疆喀什市喀什場站     https://zsdd.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=files%2Fzsdd%2Fhtmlfulltext%2Fpdf%2F2024%2F05%2F%E5%A4%96%E5%86%9B%E5%AF%BC%E5%BC%B9%E9%98%B2%E5%BE%A1%E4%BD%93%E7%B3%BB%E7%8E%B0%E7%8A%B6%E4%B8%8E%E5%8F%91%E5%B1%95%E7%A0%94%E7%A9%B6.pdf&utm_source=chatgpt.com        https://www.bidcenter.com.cn/news-383732029-4.html?utm_source=chatgpt.com",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.8499209,
+          31.8226892
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 興墾防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）59營 94729部隊",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.0002285,
+          31.6048729
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 溧水防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第7旅（94994部隊）60營  94961部隊  裝備：HQ-9B",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.825024,
+          32.4537795
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 馬鞍山防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第7旅（94994部隊）88營  裝備：HQ-9B",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.1925445,
+          21.3845228
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 遂溪防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第10旅（95100部隊）6營 95280部隊",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.7066066,
+          25.4202579
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 祥雲防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第13旅（95685部隊）102營 裝備:HQ-22 https://twitter.com/benreuter_IMINT/status/1558430435906043912?t=B9S9CmN4h9RbPGZ911AAIQ&s=19",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.3388199,
+          23.4214711
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 蒙自防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第13旅（95685部隊）某營  裝備：HQ-22 https://twitter.com/sfx_ewss/status/1637067734247964676?s=20",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.2184345,
+          22.5780954
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 南寧防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第19旅（95169部隊）53營  95050部隊  https://twitter.com/pir34/status/1493331675622907912/photo/1",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.6859159,
+          31.2901655
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 上川營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）指揮營  上海市浦東新區上川路2669號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.7414945,
+          31.2429069
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 石家頭防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第3旅（94804部隊）115營 裝備：S-300PMU1 https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E9%98%B2%E7%A9%BA%E5%85%B5 https://zh.wikipedia.org/wiki/S-300%E5%AF%BC%E5%BC%B9",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.5483122,
+          24.7977333
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 晉江營區",
+        "說明": "東部戰區空軍 地空導彈兵第4旅（94921部隊）指揮營",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.0554288,
+          23.1416302
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 仙溪防空陣地/營區",
+        "說明": "南部戰區空軍 地空導彈兵第10旅（95100部隊）27營",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.7582367,
+          30.9972685
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 都江堰防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第11旅（95607部隊）47營  四川省成都市都江堰市天馬鎮  95517部隊（原86730部隊）",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.3038735,
+          30.5024944
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 李家坪防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第11旅（95607部隊）21營  95636部隊",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.5064548,
+          30.2172554
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 體泉防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第11旅（95607部隊）62營 95683部隊 裝備：HQ-11 四川省成都市蒲江縣體泉村 https://x.com/benreuter_IMINT/status/1779880201842733181",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8777226,
+          30.6142365
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 黃田壩防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第11旅（95607部隊）90營  95545部隊",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.1909239,
+          31.1975602
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 綿竹防空陣地/營區",
+        "說明": "西部戰區空軍 地空導彈兵第11旅（95607部隊）106營  95431部隊  裝備：HQ-6D",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1262409,
+          23.3995532
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區空軍 南澳防空訓場",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          92.4814052,
+          28.4190772
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 多絨防空陣地/營區",
+        "說明": "https://twitter.com/benreuter_IMINT/status/1536680539956072450/photo/1",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.9476957,
+          47.3138373
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 雷達兵第十六旅 機關",
+        "說明": "北部戰區空軍 雷達兵第15旅  93251部隊  黑龍江省齊齊哈爾市龍沙區‌卜奎大街419號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6815354,
+          45.6797471
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 雷達兵第十六旅 機關",
+        "說明": "北部戰區空軍 雷達兵第16旅  93015部隊  黑龍江省哈爾濱市香坊區軍民街124號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.4142911,
+          38.0692352
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 雷達兵第九旅 機關",
+        "說明": "西部戰區空軍 雷達兵第9旅  93498部隊  河北省石家莊市新華區大郭鎮",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.2128913,
+          43.9041341
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 雷達兵第七旅 機關",
+        "說明": "北部戰區空軍 雷達兵第7旅 93246部隊  吉林省長春市綠園區迎賓路26號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.5674447,
+          38.880359
+        ]
+      },
+      "properties": {
+        "名稱": "北部戰區空軍 大連基地",
+        "說明": "北部戰區空軍 大連基地  93176部隊  遼寧省大連市沙河口區中山路598號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.6022825,
+          36.0887623
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 雷達兵第十八旅 機關",
+        "說明": "西部戰區空軍 雷達兵第18旅（原雷達26團）93856部隊  甘肅省蘭州市西固區寺兒溝1號",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.3636541,
+          31.4467328
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區空軍 雷達兵第二十三旅 機關",
+        "說明": "東部戰區空軍 雷達兵第23旅  94878部隊",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1404026,
+          30.6381135
+        ]
+      },
+      "properties": {
+        "名稱": "中部戰區空軍 雷達兵第二十六旅 機關",
+        "說明": "中部戰區空軍 雷達兵第26旅  95174部隊  湖北省武漢市東西湖區三店農場",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8401683,
+          30.4369595
+        ]
+      },
+      "properties": {
+        "名稱": "西部戰區空軍 雷達兵第二十八旅 機關",
+        "說明": "西部戰區空軍 雷達兵第28旅  95786部隊  四川省成都市新津縣花橋鎮龔巷村9組",
+        "layer": "解放軍空軍、海軍航空兵基地及設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122.2666287,
+          30.0206677
+        ]
+      },
+      "properties": {
+        "名稱": "普陀雷達站(無源雷達)",
+        "說明": "舟山地區所有124E型/YLC-20被動雷達均已於2025年中以前拆除；上述站點在拆除前已於當地運作逾十年。    https://x.com/pir34/status/2119085315839439022?a=2bw-SfEo8HQlPNPmwK0&s=20",
         "layer": "解放軍空軍、海軍航空兵基地及設施"
       }
     },
@@ -36956,13 +37712,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          119.4621887,
-          39.815981
+          119.4612124,
+          39.8141927
         ]
       },
       "properties": {
         "名稱": "北戴河辦公區",
-        "說明": "北戴河辦公制度，是中共中央在1954年至1965年，1984年至2002年以及2012年至今每年夏季在秦皇島北戴河辦公的制度。\n\n文化大革命期間及2002年胡錦濤出任中共中央總書記後，該制度曾一度被廢除，直至習近平2012年出任總書記後才重新恢復。https://zh.wikipedia.org/zh-tw/%E5%8C%97%E6%88%B4%E6%B2%B3%E5%8A%9E%E5%85%AC%E5%88%B6%E5%BA%A6",
+        "說明": "北戴河辦公制度，是中共中央在1954年至1965年，1984年至2002年以及2012年至今每年夏季在秦皇島北戴河辦公的制度。\n\n文化大革命期間及2002年胡錦濤出任中共中央總書記後，該制度曾一度被廢除，直至習近平2012年出任總書記後才重新恢復。註：此座標為北戴河療養院會議中心。    https://zh.wikipedia.org/zh-tw/%E5%8C%97%E6%88%B4%E6%B2%B3%E5%8A%9E%E5%85%AC%E5%88%B6%E5%BA%A6",
         "layer": "黨和國家重要政經軍事機關"
       }
     },
@@ -37886,6 +38642,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          119.4671839,
+          39.8225143
+        ]
+      },
+      "properties": {
+        "名稱": "中央警衛團 北戴河營區",
+        "說明": "中央警衛團 61889部隊",
+        "layer": "黨和國家重要政經軍事機關"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           112.7173102,
           42.25547
         ]
@@ -38055,7 +38826,7 @@
       },
       "properties": {
         "名稱": "東部戰區 陸軍第二綜合訓練基地(二)",
-        "說明": "主要負責新兵訓練  31620部隊 福建省福州市福清市鏡洋鎮長征村   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%AC%AC%E4%BA%8C%E7%BB%BC%E5%90%88%E8%AE%AD%E7%BB%83%E5%9F%BA%E5%9C%B0",
+        "說明": "主要負責新兵訓練  31620部隊 福建省福州市福清市鏡洋鎮長征村 。央視於2026年8月1日報導亦顯示71集團軍炮兵旅（73101部隊）曾於此地接裝PHL-191，故有合理理由推測此營區可能全部，或部分設施撥交予東南沿海之遠火部隊使用。 https://x.com/JosephWen___/status/2083774010748285043?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%AC%AC%E4%BA%8C%E7%BB%BC%E5%90%88%E8%AE%AD%E7%BB%83%E5%9F%BA%E5%9C%B0",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -38129,8 +38900,7 @@
         ]
       },
       "properties": {
-        "名稱": "陸軍第八綜合訓練基地",
-        "說明": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%AC%AC%E5%85%AB%E7%BB%BC%E5%90%88%E8%AE%AD%E7%BB%83%E5%9F%BA%E5%9C%B0",
+        "名稱": "北部戰區 雪野鎮訓場",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -38425,7 +39195,8 @@
         ]
       },
       "properties": {
-        "名稱": "解放軍 訓場(不詳)",
+        "名稱": "解放軍 拉烏子靶場(不詳)",
+        "說明": "新疆若羌縣拉烏子",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -38881,8 +39652,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區空軍 進賢防空陣地/基地",
-        "說明": "空軍地導16旅66營  裝備：HQ-19、 HQ-9B    https://twitter.com/benreuter_IMINT/status/1688112785614319616?s=20    https://twitter.com/pir34/status/1687948253701050369?s=20",
+        "名稱": "東部戰區空軍 進賢防空陣地/營區",
+        "說明": "東部戰區空軍 地空導彈兵第16旅（94907部隊）66營  裝備：HQ-19、 HQ-9B    https://twitter.com/benreuter_IMINT/status/1688112785614319616?s=20    https://twitter.com/pir34/status/1687948253701050369?s=20",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -39194,7 +39965,7 @@
       },
       "properties": {
         "名稱": "若羌 炸射靶場",
-        "說明": "https://x.com/type36512/status/2073747656279748800?s=20   https://tv.cctv.com/2026/07/02/VIDEUJ4EYvTmAF7gxJLI9RFM260702.shtml   https://x.com/dex_eve/status/2026483006249054696?s=20   https://x.com/benreuter_IMINT/status/2026602319924559994?s=20   https://twitter.com/dex_eve/status/1622282580916854786?s=20&t=LOqoNMGI4DiHIkaa8vTeWg   https://x.com/clashreport/status/1803687979006763213",
+        "說明": "新疆若羌縣阿合買提庫都克   https://x.com/type36512/status/2073747656279748800?s=20   https://tv.cctv.com/2026/07/02/VIDEUJ4EYvTmAF7gxJLI9RFM260702.shtml   https://x.com/dex_eve/status/2026483006249054696?s=20   https://x.com/benreuter_IMINT/status/2026602319924559994?s=20   https://twitter.com/dex_eve/status/1622282580916854786?s=20&t=LOqoNMGI4DiHIkaa8vTeWg   https://x.com/clashreport/status/1803687979006763213",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -40475,7 +41246,7 @@
       },
       "properties": {
         "名稱": "阿拉善左旗火炮/防空訓場",
-        "說明": "內蒙古阿拉善盟阿拉善左旗西郊。央視曾於2025年9月21日報導76集團軍防空旅（31662部隊）機動至此遂行實彈射擊演練。     https://x.com/JosephWen___/status/1970384549755703663   https://x.com/pir34/status/1967211985562722433 https://x.com/pir34/status/1965144312288825847",
+        "說明": "內蒙古阿拉善盟阿拉善左旗西郊。央視曾於2025年9月21日報導76集團軍防空旅（31662部隊）機動至此遂行實彈射擊演練。 曾於2026年9月14日報導77集團軍炮兵旅（77115部隊）遠火分隊於此遂行PHL-03跨晝夜實彈射擊考核，並演練對敵火箭炮進行精準打擊（或反炮擊）。    https://x.com/JosephWen___/status/2099675113885196364?s=20   https://x.com/JosephWen___/status/1970384549755703663   https://x.com/pir34/status/1967211985562722433 https://x.com/pir34/status/1965144312288825847",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -40580,6 +41351,21 @@
       "properties": {
         "名稱": "埃爾薩勞 中國信號監聽站",
         "說明": "埃爾薩勞（El Salao）圓形陣列天線（CDAA）   https://features.csis.org/hiddenreach/snapshots/cuba-china-cdaa-base/ https://www.csis.org/analysis/new-activity-possible-chinese-intelligence-facilities-cuba",
+        "layer": "解放軍重要訓場/特殊設施"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.9750713,
+          19.8848103
+        ]
+      },
+      "properties": {
+        "名稱": "南部戰區 大蘭港兩棲訓場",
+        "說明": "南部戰區曾於2026年8月26日在此組織兩棲演訓，且至少有兩艘民用滾裝貨輪參與。海南省文昌市龍馬鄉大蘭港",
         "layer": "解放軍重要訓場/特殊設施"
       }
     },
@@ -40995,7 +41781,7 @@
       },
       "properties": {
         "名稱": "網路空間部隊 東部技術偵察基地 第6處",
-        "說明": "網路空間部隊 東部技術偵察基地（32046部隊）第6處  61726部隊  業務範圍：台灣、東南亞、南亞。湖北省武漢市洪山區吳家灣特1號。此單位為原戰略支援部隊網絡系統部技術偵察第六局，2024年4月19日網路空間部隊成立後，併入其東部技術偵察基地，成為該基地的第六處（副師級单位）。    https://x.com/nuwangzi/status/1762181843179200821?s=20               https://www.wehdz.gov.cn/2022/zfxxgk/fdzdgk/qtzdgk_68703/jytabl_68710/202111/t20211117_1844601.shtml              https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9C%8B%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E8%BB%8D61726%E9%83%A8%E9%9A%8A",
+        "說明": "網路空間部隊 東部技術偵察基地（32046部隊）第6處  61726部隊（疑似已改為32059部隊）  業務範圍：台灣、東南亞、南亞。湖北省武漢市洪山區吳家灣特1號。此單位為原戰略支援部隊網絡系統部技術偵察第六局，2024年4月19日網路空間部隊成立後，併入其東部技術偵察基地，成為該基地的第六處（副師級单位）。    https://x.com/nuwangzi/status/1762181843179200821?s=20               https://www.wehdz.gov.cn/2022/zfxxgk/fdzdgk/qtzdgk_68703/jytabl_68710/202111/t20211117_1844601.shtml              https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9C%8B%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E8%BB%8D61726%E9%83%A8%E9%9A%8A",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -41155,51 +41941,6 @@
       "properties": {
         "名稱": "宣城遠距無線電導航(LORAN-C)",
         "說明": "https://www.mindat.org//feature-8030682.html  https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
-        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          107.2223003,
-          22.5434514
-        ]
-      },
-      "properties": {
-        "名稱": "新和遠距無線電導航(LORAN-C)",
-        "說明": "https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
-        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          111.7193868,
-          23.9674461
-        ]
-      },
-      "properties": {
-        "名稱": "信都遠距無線電導航(LORAN-C)",
-        "說明": "https://en.wikipedia.org/wiki/LORAN-C_transmitter_Hexian    https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
-        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          116.8958088,
-          23.723744
-        ]
-      },
-      "properties": {
-        "名稱": "饒平遠距無線電導航(LORAN-C)",
-        "說明": "https://en.wikipedia.org/wiki/Loran-C?fbclid=IwAR1AZJ4-mvVIMh7cCDEJI5M_1MA0ef6400sXkYgypCdyB06T0_YeW3YHDfw",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -42628,8 +43369,8 @@
         ]
       },
       "properties": {
-        "名稱": "信息支援部隊 九龍坡基地",
-        "說明": "信息支援部隊 信息通信基地（61001部隊） 西部信息通信旅  78156部隊  重慶市九龍坡區石橋鋪正街254號",
+        "名稱": "信息支援部隊 九龍坡營區",
+        "說明": "信息支援部隊 信息通信基地（61001部隊） 西部信息通信旅  78156部隊  稱號：天網先鋒  重慶市九龍坡區石橋鋪正街254號     https://x.com/JosephWen___/status/2116959041037738029?a=XqKPxWkA6ORMPApSzhU&s=20",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -42659,7 +43400,7 @@
       },
       "properties": {
         "名稱": "信息支援部隊 隆恩寺營區",
-        "說明": "信息支援部隊 信息通信基地（61001部隊）中部信息通信團  66736部隊  北京市石景山區隆恩寺路99號院            https://www.bidcenter.com.cn/newscontent-41729198-1.html    http://www.xinhuanet.com//mil/2016-08/06/c_129209701.htm (https://baike.baidu.com/item/%E8%92%8B%E8%89%B3%E6%98%8E/19697894?fr=ge_ala )    https://m.cnr.cn/news/yctt/20160906/t20160906_523116819.html           http://www.81.cn/lj/2016-08/18/content_7214580.htm",
+        "說明": "信息支援部隊 信息通信基地（61001部隊）中部信息通信團  66736部隊  北京市石景山區隆恩寺路99號院。   https://www.bidcenter.com.cn/newscontent-41729198-1.html    http://www.xinhuanet.com//mil/2016-08/06/c_129209701.htm (https://baike.baidu.com/item/%E8%92%8B%E8%89%B3%E6%98%8E/19697894?fr=ge_ala )    https://m.cnr.cn/news/yctt/20160906/t20160906_523116819.html           http://www.81.cn/lj/2016-08/18/content_7214580.htm",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -42823,8 +43564,8 @@
         ]
       },
       "properties": {
-        "名稱": "信息支援部隊 庫爾勒基地(北)",
-        "說明": "信息支援部隊 新疆軍區信息通信旅  69036部隊 新疆自治區庫爾勒市鐵門關路   https://wenku.baidu.com/view/c1f4b1f29dc3d5bbfd0a79563c1ec5da51e2d674.html?_wkts_=1715321070221&bdQuery=69036%E9%83%A8%E9%98%9F%E5%85%B7%E4%BD%93%E5%9C%B0%E5%9D%80    https://mp.weixin.qq.com/s/RuaWvywQEBcgoBJ4ZM-TAw   https://baijiahao.baidu.com/s?id=1736486488139407408&wfr=spider&for=pc",
+        "名稱": "信息支援部隊 庫爾勒營區(北)",
+        "說明": "信息支援部隊 新疆軍區信息通信旅  69036部隊 新疆自治區庫爾勒市鐵門關路  https://x.com/JosephWen___/status/2091101804587257979?s=20 https://x.com/JosephWen___/status/2074809819580780864?s=20     https://wenku.baidu.com/view/c1f4b1f29dc3d5bbfd0a79563c1ec5da51e2d674.html?_wkts_=1715321070221&bdQuery=69036%E9%83%A8%E9%98%9F%E5%85%B7%E4%BD%93%E5%9C%B0%E5%9D%80    https://mp.weixin.qq.com/s/RuaWvywQEBcgoBJ4ZM-TAw   https://baijiahao.baidu.com/s?id=1736486488139407408&wfr=spider&for=pc",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -42838,8 +43579,8 @@
         ]
       },
       "properties": {
-        "名稱": "信息支援部隊 庫爾勒基地(南)",
-        "說明": "信息支援部隊 新疆軍區信息通信旅 69036部隊 新疆自治區庫爾勒市鐵門關路 https://wenku.baidu.com/view/c1f4b1f29dc3d5bbfd0a79563c1ec5da51e2d674.html?_wkts_=1715321070221&bdQuery=69036%E9%83%A8%E9%98%9F%E5%85%B7%E4%BD%93%E5%9C%B0%E5%9D%80 https://mp.weixin.qq.com/s/RuaWvywQEBcgoBJ4ZM-TAw",
+        "名稱": "信息支援部隊 庫爾勒營區(南)",
+        "說明": "信息支援部隊 新疆軍區信息通信旅 69036部隊 新疆自治區庫爾勒市鐵門關路 https://x.com/JosephWen___/status/2091101804587257979?s=20 https://x.com/JosephWen___/status/2074809819580780864?s=20    https://wenku.baidu.com/view/c1f4b1f29dc3d5bbfd0a79563c1ec5da51e2d674.html?_wkts_=1715321070221&bdQuery=69036%E9%83%A8%E9%98%9F%E5%85%B7%E4%BD%93%E5%9C%B0%E5%9D%80 https://mp.weixin.qq.com/s/RuaWvywQEBcgoBJ4ZM-TAw",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -42869,7 +43610,7 @@
       },
       "properties": {
         "名稱": "網路空間部隊 秦皇島營區",
-        "說明": "網路空間部隊 網電對抗旅 機關  32090部隊  原戰略支援部隊電子對抗第二旅（632090部隊）、聯參四部電子對抗2團（61251部隊）團部  河北省秦皇島市撫寧縣牛頭崖鎮郭高馬坊村。20分隊亦駐於此營區。   https://x.com/JosephWen___/status/1999432853919343058?s=20   https://def.ltn.com.tw/article/breakingnews/5276155   https://www.bidcenter.com.cn/newscontent-68509774-1.html   https://mp.weixin.qq.com/s/Z5aulEY2OEBI0EDXpI_obw",
+        "說明": "網路空間部隊 網電對抗旅 機關  32090部隊  原戰略支援部隊電子對抗第二旅（63209部隊）、聯參四部電子對抗2團（61251部隊）團部  河北省秦皇島市撫寧縣牛頭崖鎮郭高馬坊村。20分隊亦駐於此營區。   https://x.com/JosephWen___/status/1999432853919343058?s=20   https://def.ltn.com.tw/article/breakingnews/5276155   https://www.bidcenter.com.cn/newscontent-68509774-1.html   https://mp.weixin.qq.com/s/Z5aulEY2OEBI0EDXpI_obw",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -43109,7 +43850,7 @@
       },
       "properties": {
         "名稱": "信息支援部隊 萬壽營區",
-        "說明": "信息支援部隊 信息通信基地（61001部隊） 信息通信第一旅（61623部隊）長途電話站  北京市海淀區萬壽路甲27號 。此處軍改前單位為總參第一通信總站第3團（61416部隊）長途電話站（61416部隊）   https://x.com/JosephWen___/status/1960170149052641332   https://tv.cctv.com/2022/03/14/VIDEqTO3GvxAzcvixqGrQtOo220314.shtml   https://new.qq.com/rain/a/20220314A0A71C00    https://www.365trade.com.cn/jhwzb/70821.jhtml https://mp.weixin.qq.com/s?__biz=MzA4NjYyMTEwOQ==&mid=2650454934&idx=1&sn=157b564550623f981395249be5117c09&chksm=87cbf54cb0bc7c5a318ca1cf1eeac380f8b9088c626ac4f7080cad6f98909c849b7d506c207b&scene=27 https://zyk.bjhd.gov.cn/jbdt/auto4533_51829/auto4533_55719/auto4533/auto4533/202107/t20210728_4475960.shtml https://wenku.baidu.com/view/daebda5facaad1f34693daef5ef7ba0d4a736db8.html?_wkts_=1715967228965&bdQuery=61623%E9%83%A8%E9%98%9F%E5%9C%B0%E5%9D%80&needWelcomeRecommand=1    https://www.meipian.cn/2mc2tdu9",
+        "說明": "信息支援部隊 信息通信基地（61001部隊） 信息通信第一旅（61623部隊）長途電話站  北京市海淀區萬壽路甲27號 。此處軍改前單位為總參第一通信總站第3團（61416部隊）長途電話站（61416部隊）   https://x.com/JosephWen___/status/1960170149052641332   https://tv.cctv.com/2022/03/14/VIDEqTO3GvxAzcvixqGrQtOo220314.shtml   http://www.81.cn/szb_223187/szbxq/index.html?paperName=jfjb&paperDate=2026-10-27&paperNumber=02&articleid=989109    https://new.qq.com/rain/a/20220314A0A71C00    https://www.365trade.com.cn/jhwzb/70821.jhtml https://mp.weixin.qq.com/s?__biz=MzA4NjYyMTEwOQ==&mid=2650454934&idx=1&sn=157b564550623f981395249be5117c09&chksm=87cbf54cb0bc7c5a318ca1cf1eeac380f8b9088c626ac4f7080cad6f98909c849b7d506c207b&scene=27 https://zyk.bjhd.gov.cn/jbdt/auto4533_51829/auto4533_55719/auto4533/auto4533/202107/t20210728_4475960.shtml https://wenku.baidu.com/view/daebda5facaad1f34693daef5ef7ba0d4a736db8.html?_wkts_=1715967228965&bdQuery=61623%E9%83%A8%E9%98%9F%E5%9C%B0%E5%9D%80&needWelcomeRecommand=1    https://www.meipian.cn/2mc2tdu9",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -43753,8 +44494,8 @@
         ]
       },
       "properties": {
-        "名稱": "信息支援部隊 威海營區",
-        "說明": "信息支援部隊 電子對抗第2旅（32090部隊）郎坊營區  山東省威海市環翠區海埠路。前身為總參電子對抗大隊（61906部隊）和聯參四部電子對抗2團（61251部隊）。    https://www.bidnews.cn/caigou/zhaobiao-14613109.html     http://www.eweihai.gov.cn/art/2018/9/12/art_57210_1783934.html    https://www.sohu.com/a/504834366_121124319    http://60.212.191.165:10000/PortalQDManage/ShareResources/CorpAchievementInfo?keyValue=1616c5da-dfc5-4fda-89ed-e3fdc1385823",
+        "名稱": "網路空間部隊 威海營區",
+        "說明": "網路空間部隊 網電對抗旅 32090部隊 原戰略支援部隊電子對抗第二旅（63209部隊） 山東省威海市環翠區海埠路。前身為總參電子對抗大隊（61906部隊）和聯參四部電子對抗2團（61251部隊）。    https://www.bidnews.cn/caigou/zhaobiao-14613109.html     http://www.eweihai.gov.cn/art/2018/9/12/art_57210_1783934.html    https://www.sohu.com/a/504834366_121124319    http://60.212.191.165:10000/PortalQDManage/ShareResources/CorpAchievementInfo?keyValue=1616c5da-dfc5-4fda-89ed-e3fdc1385823",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -44472,7 +45213,7 @@
         ]
       },
       "properties": {
-        "名稱": "32026部隊",
+        "名稱": "軍事航天部隊 32026部隊",
         "說明": "https://x.com/pir34/status/1875211714922516901   https://job.v.zzu.edu.cn/website/calendar/detail?mergeId=1731314512551    http://www.cdgcgl.com/news/show-4626.html",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
@@ -45402,7 +46143,67 @@
       },
       "properties": {
         "名稱": "信息支援部隊 紅山河機務站",
-        "說明": "信息支援部隊 某部 63656部隊 2營某連 紅山河機務站  車牌號：YX32  西藏阿里地區日土縣松木希錯湖東北側  註：該營在7月2日中國共產黨成立105周年之際，被中央軍委表彰為全軍先進基層黨組織。\n https://x.com/JosephWen___/status/2074809819580780864?s=20    https://cpc.people.com.cn/BIG5/n1/2026/0703/c64387-40752598.html",
+        "說明": "信息支援部隊 新疆軍區信息通信旅（69036部隊） 2營某連（72分隊）（63656部隊） 紅山河機務站  車牌號：YX32  西藏阿里地區日土縣松木希錯湖東北側  註：該營在7月2日中國共產黨成立105周年之際，被中央軍委表彰為全軍先進基層黨組織。\nhttps://x.com/JosephWen___/status/2091101804587257979?s=20    https://x.com/JosephWen___/status/2074809819580780864?s=20    https://cpc.people.com.cn/BIG5/n1/2026/0703/c64387-40752598.html",
+        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.4020166,
+          41.9034902
+        ]
+      },
+      "properties": {
+        "名稱": "信息支援部隊 32023部隊",
+        "說明": "信息支援部隊 32023部隊  遼寧省瀋陽市皇姑區黄河北大街278號  疑似主責地理測繪任務",
+        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.3812662,
+          41.7695109
+        ]
+      },
+      "properties": {
+        "名稱": "信息支援部隊 61905部隊",
+        "說明": "信息支援部隊 61905部隊  遼寧省瀋陽市和平區砂陽路56號",
+        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.0344242,
+          24.5968351
+        ]
+      },
+      "properties": {
+        "名稱": "網路空間部隊 32045部隊",
+        "說明": "網路空間部隊 32045部隊  福建省廈門市集美區杏錦路501號。註：此單位為原海軍第二研究評估局（92762部隊）。        https://mp.weixin.qq.com/s?__biz=MzU1ODU4Mzg0NA==&mid=2247670857&idx=1&sn=85efa8d38804da3ce3178b894a1f8907&chksm=fc284502cb5fcc14c065c3c96858d05458f026b1f7e7ee898cee591f8f60a7258f1da7af3f96&scene=27   https://card.weibo.com/article/m/show/id/2309404319739039113041%23_loginLayer_1692148025650?fbclid=IwAR1gR0kGzO0H9XmGtA91F_LIS4kIIpMXW-aA0e5CgMx3x4YKyC-LRSPhiEA",
+        "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.7859946,
+          32.0550972
+        ]
+      },
+      "properties": {
+        "名稱": "網路空間部隊 32075部隊",
+        "說明": "32075部隊 江蘇省南京市玄武區進香河路22號‌",
         "layer": "解放軍軍事航天部隊、網路空間部隊、信息支援部隊"
       }
     },
@@ -45710,21 +46511,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          121.741596,
-          31.2425302
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 石家頭防空基地",
-        "說明": "疑似裝備:HQ-9/S-300  https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E9%98%B2%E7%A9%BA%E5%85%B5   https://zh.wikipedia.org/wiki/S-300%E5%AF%BC%E5%BC%B9",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           113.6150032,
           24.7899545
         ]
@@ -45761,7 +46547,7 @@
       },
       "properties": {
         "名稱": "東部戰區 漳浦陸航場站",
-        "說明": "東部戰區 73集團軍陸航旅  73159部隊  旅部 裝備：Mi-171、Mi-171E、Z-8B、Z-9、WZ-10、Z-10A、Z-19 戰術編號：LH993cxx                                                  此基地擁有 1700 公尺的機場跑道（戰備跑道）、600 公尺的主跑道（目前可見）、10 個直升機降落坪，以及 27 個停機棚，規模相當大，空拍中還可看見已有三架直升機停靠在停機棚旁邊。除直升機外，軍用 UAV 極可能也部署在這個基地。  https://x.com/JosephWen___/status/1973986890723570132   https://x.com/JosephWen___/status/1774023411708395730?s=20    https://x.com/JosephWen___/status/1726654518514090028?s=20   https://x.com/JosephWen___/status/1646202083266408448?s=20\nhttps://x.com/JosephWen___/status/1623021887998787584?s=20    https://twitter.com/JosephWen___/status/1610561737224515585?s=20&t=NIJk1S9Fl4h4p7pm2n5Alg           https://tv.cctv.com/2024/06/12/VIDENsEz0zWGiOpcTylo8zN3240612.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.8   https://www.pourquoi.tw/d-atis-china-ccp-new-heliport-in-zhangpu-fujian/amp/                                 https://content-static.cctvnews.cctv.com/snow-book/video.html?item_id=228054127044257873&toc_style_id=video_default&share_to=copy_url&track_id=f6665026-6c85-4b66-8a11-5750050c89fc",
+        "說明": "東部戰區 73集團軍陸航旅  73159部隊  旅部 裝備：Mi-171、Mi-171E、Z-8B、Z-9、WZ-10、Z-10A、Z-19 戰術編號：LH993cxx                                                  此基地擁有 1700 公尺的機場跑道（戰備跑道）、600 公尺的主跑道（目前可見）、10 個直升機降落坪，以及 27 個停機棚，規模相當大，空拍中還可看見已有三架直升機停靠在停機棚旁邊。除直升機外，軍用 UAV 極可能也部署在這個基地。  https://x.com/JosephWen___/status/2117502150377107631?a=NlhJqLHIOlojxt4yXhI&s=20   https://x.com/JosephWen___/status/1973986890723570132   https://x.com/JosephWen___/status/1774023411708395730?s=20    https://x.com/JosephWen___/status/1726654518514090028?s=20   https://x.com/JosephWen___/status/1646202083266408448?s=20\nhttps://x.com/JosephWen___/status/1623021887998787584?s=20    https://twitter.com/JosephWen___/status/1610561737224515585?s=20&t=NIJk1S9Fl4h4p7pm2n5Alg           https://tv.cctv.com/2024/06/12/VIDENsEz0zWGiOpcTylo8zN3240612.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.8   https://www.pourquoi.tw/d-atis-china-ccp-new-heliport-in-zhangpu-fujian/amp/                                 https://content-static.cctvnews.cctv.com/snow-book/video.html?item_id=228054127044257873&toc_style_id=video_default&share_to=copy_url&track_id=f6665026-6c85-4b66-8a11-5750050c89fc",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -45775,8 +46561,8 @@
         ]
       },
       "properties": {
-        "名稱": "新疆軍區 第十一綜合訓練基地(南)",
-        "說明": "新疆軍區第十一綜合訓練基地  32161部隊  新疆庫爾勒經濟技術開發區東環路591號    https://x.com/JosephWen___/status/1729694477436989733?s=20 https://x.com/JosephWen___/status/1706205601486028981?s=20    https://x.com/bright_hawkins/status/1999727550885408976?s=20",
+        "名稱": "庫爾勒合同戰術訓練基地",
+        "說明": "陸軍 庫爾勒合同戰術訓練基地  新疆庫爾勒經濟技術開發區東環路591號。註：此營區軍改前屬第二炮兵96365部隊。 央視曾於2026年10月15日報導中巴「喀喇崑崙-2026”陸軍聯合訓練」於此開訓。   https://x.com/JosephWen___/status/2110901505389969749?s=20   https://x.com/JosephWen___/status/1729694477436989733?s=20 https://x.com/JosephWen___/status/1706205601486028981?s=20    https://x.com/bright_hawkins/status/1999727550885408976?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -45892,7 +46678,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 徐家莊基地(不詳)",
+        "名稱": "陸軍第八綜合訓練基地",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -46159,7 +46945,7 @@
       },
       "properties": {
         "名稱": "西藏軍區 達孜營區",
-        "說明": "西藏軍區 防空第85旅  77616部隊  車牌號：LS14  西藏自治區拉薩市達孜區南山嘴路。註：央視於2025年10月22日報導此旅組織2025年秋季裝備換季保養與普查動員大會。   https://x.com/JosephWen___/status/1850910609434632635",
+        "說明": "西藏軍區 防空第85旅  77618部隊  車牌號：LS14  西藏自治區拉薩市達孜區南山嘴路。註：央視於2025年10月22日報導此旅組織2025年秋季裝備換季保養與普查動員大會。   https://x.com/JosephWen___/status/1850910609434632635",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -47241,7 +48027,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 朱山基地",
+        "名稱": "東部戰區 朱山營區",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -47415,21 +48201,6 @@
       "properties": {
         "名稱": "駐港部隊 石岡村防空基地",
         "說明": "疑似裝備:HQ-12    https://twitter.com/vcdgf555/status/1558632869727113217?s=20&t=vWuv1zbcoqg07EkeG5i1aA",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.1925391,
-          21.385283
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 湛江防空基地",
-        "說明": "疑似裝備:HQ-9/S-300  95280部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -48362,7 +49133,7 @@
       },
       "properties": {
         "名稱": "東部戰區 西湖營區(南)",
-        "說明": "72集團軍兩棲第5合成旅 73021部隊 杭州市西湖區西穆塢  車號牌：LD31    https://x.com/JosephWen___/status/1853497603385938302   https://twitter.com/JosephWen___/status/1631652963012976640?s=20     https://twitter.com/JosephWen___/status/1623698653927079939?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w      https://twitter.com/JosephWen___/status/1623701079895707648?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w     https://www.google.com/maps/d/u/0/viewer?hl=zh-TW&mid=1b3VFUonMlHi0Eh9tdZyvWvOT4bCnRf8&ll=23.627599881855186%2C117.18872702689953&z=14                     https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%BA%94%E6%97%85",
+        "說明": "72集團軍兩棲第5合成旅 73021部隊 浙江省杭州市西湖區西溪路901號  車號牌：LD31    https://x.com/JosephWen___/status/1853497603385938302   https://twitter.com/JosephWen___/status/1631652963012976640?s=20     https://twitter.com/JosephWen___/status/1623698653927079939?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w      https://twitter.com/JosephWen___/status/1623701079895707648?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w     https://www.google.com/maps/d/u/0/viewer?hl=zh-TW&mid=1b3VFUonMlHi0Eh9tdZyvWvOT4bCnRf8&ll=23.627599881855186%2C117.18872702689953&z=14                     https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%BA%94%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -48377,7 +49148,7 @@
       },
       "properties": {
         "名稱": "東部戰區 西湖營區(北)",
-        "說明": "72集團軍兩棲第5合成旅 73021部隊 杭州市西湖區西穆塢 車號牌：LD31   https://x.com/JosephWen___/status/1853497603385938302   https://twitter.com/JosephWen___/status/1631652963012976640?s=20    https://twitter.com/JosephWen___/status/1623698653927079939?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w https://twitter.com/JosephWen___/status/1623701079895707648?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w   https://www.google.com/maps/d/u/0/viewer?hl=zh-TW&mid=1b3VFUonMlHi0Eh9tdZyvWvOT4bCnRf8&ll=23.627599881855186%2C117.18872702689953&z=14                    https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%BA%94%E6%97%85",
+        "說明": "72集團軍兩棲第5合成旅 73021部隊 浙江省杭州市西湖區西溪路901號 車號牌：LD31   https://x.com/JosephWen___/status/1853497603385938302   https://twitter.com/JosephWen___/status/1631652963012976640?s=20    https://twitter.com/JosephWen___/status/1623698653927079939?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w https://twitter.com/JosephWen___/status/1623701079895707648?s=20&t=VaQ9gVqfMI4rZd6PdKbt7w   https://www.google.com/maps/d/u/0/viewer?hl=zh-TW&mid=1b3VFUonMlHi0Eh9tdZyvWvOT4bCnRf8&ll=23.627599881855186%2C117.18872702689953&z=14                    https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%BA%94%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -48892,51 +49663,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          121.2782288,
-          31.4899487
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 瀏河防空基地",
-        "說明": "疑似裝備:HQ-9/S-300  94897部隊",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          121.8502145,
-          31.823162
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 興墾防空基地",
-        "說明": "疑似裝備:HQ-9/S-300  94729部隊",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          118.9992285,
-          31.6043638
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 無想山防空基地",
-        "說明": "疑似裝備:HQ-9/S-300",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           115.4150308,
           40.2211923
         ]
@@ -48959,21 +49685,6 @@
       "properties": {
         "名稱": "中部戰區 黃土莊防空基地",
         "說明": "疑似裝備:HQ-9/S-300",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          108.7059473,
-          34.6204067
-        ]
-      },
-      "properties": {
-        "名稱": "中部戰區 橋底防空陣地/基地",
-        "說明": "疑似裝備:HQ-9/S-300  94064部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -49209,7 +49920,7 @@
       },
       "properties": {
         "名稱": "中部戰區 清苑營區",
-        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）車牌號：LZ33  河北省保定市清苑縣榮校營房    https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20    https://twitter.com/isekaimint/status/1673069670520201216?s=20",
+        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  1營2連榮譽稱號：全面模範連（瀘定橋戰役）2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）車牌號：LZ33  河北省保定市清苑縣榮校營房    https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20    https://twitter.com/isekaimint/status/1673069670520201216?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -49253,7 +49964,7 @@
       },
       "properties": {
         "名稱": "中部戰區 五四營區",
-        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33  河北省保定市五四中路1859號   https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20",
+        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  1營2連榮譽稱號：全面模範連（瀘定橋戰役）2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33  河北省保定市五四中路1859號   https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -49357,7 +50068,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 彩石基地",
+        "名稱": "北部戰區 彩石營區",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -49417,21 +50128,6 @@
       "properties": {
         "名稱": "南部戰區 東江基地",
         "說明": "七十四集團軍旗下單位",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          102.8002768,
-          24.8463218
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 呈貢基地/訓場",
-        "說明": "七十五集團軍旗下單位  95685部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -49642,21 +50338,6 @@
       "properties": {
         "名稱": "中部戰區 林園基地",
         "說明": "八十一集團軍旗下單位",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.6023902,
-          36.0885504
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 寺兒溝基地",
-        "說明": "93856部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -50657,7 +51338,7 @@
       },
       "properties": {
         "名稱": "東部戰區 九里營區",
-        "說明": "71集團軍炮兵旅 73101部隊 九里營區 榮譽稱號：太行勁旅 車牌號：LD21 江蘇省徐州市九里山 https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1924877292289065460   https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://www.bidcenter.com.cn/newscontent-48804959-1.html   https://tv.cctv.com/2025/11/21/VIDE72VgBvZFfx5yIKSIPHUu251121.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.18    https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
+        "說明": "71集團軍炮兵旅 73101部隊 九里營區 榮譽稱號：太行勁旅 車牌號：LD21 江蘇省徐州市九里山   https://x.com/JosephWen___/status/2083774010748285043?s=20   https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1924877292289065460   https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://www.bidcenter.com.cn/newscontent-48804959-1.html   https://tv.cctv.com/2025/11/21/VIDE72VgBvZFfx5yIKSIPHUu251121.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.18    https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -50786,7 +51467,7 @@
       },
       "properties": {
         "名稱": "中部戰區 叢台營區",
-        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33  河北省邯鄲市叢台區叢中    https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20",
+        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  1營2連榮譽稱號：全面模範連（瀘定橋戰役）2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33  河北省邯鄲市叢台區叢中    https://x.com/JosephWen___/status/1904186767970116081   https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -50846,7 +51527,7 @@
       },
       "properties": {
         "名稱": "東部戰區 小壩山營區",
-        "說明": "71集團軍炮兵旅 73101部隊 小壩山營區 榮譽稱號：太行勁旅 車牌號：LD21 江蘇省徐州市雲龍區銅山路250號 https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1924877292289065460    https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://www.bidcenter.com.cn/newscontent-48804959-1.html     https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
+        "說明": "71集團軍炮兵旅 73101部隊 小壩山營區 榮譽稱號：太行勁旅 車牌號：LD21 江蘇省徐州市雲龍區銅山路250號   https://x.com/JosephWen___/status/2083774010748285043?s=20   https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1924877292289065460    https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://www.bidcenter.com.cn/newscontent-48804959-1.html     https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -51278,21 +51959,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          103.3390962,
-          23.4214162
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 大屯防空基地/陣地",
-        "說明": "裝備：HQ-22   https://twitter.com/sfx_ewss/status/1637067734247964676?s=20",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           79.7700822,
           33.3909406
         ]
@@ -51329,21 +51995,6 @@
       },
       "properties": {
         "名稱": "西部戰區 庫爾勒油彈庫",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          92.4815124,
-          28.4193249
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 多絨防空基地/陣地",
-        "說明": "https://twitter.com/benreuter_IMINT/status/1536680539956072450/photo/1",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -51418,21 +52069,6 @@
       "properties": {
         "名稱": "西部戰區 夾江陸航場站",
         "說明": "西部戰區 77集團軍陸航旅 77120部隊 裝備：Mi-17V-7、Mi-171E、Z-9WA 戰術編號：LH972cxx  四川省樂山市夾江縣黃土鎮紅光村7社   https://x.com/JosephWen___/status/1784609022144139693   https://twitter.com/JosephWen___/status/1637472637294374913?s=20     https://twitter.com/pir34/status/1492926736253792258/photo/1",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          108.2191069,
-          22.57849
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 吳圩防空基地/陣地",
-        "說明": "https://twitter.com/pir34/status/1493331675622907912/photo/1  95050部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -52178,7 +52814,7 @@
       },
       "properties": {
         "名稱": "東部戰區 燈光村營區",
-        "說明": "73集團軍炮兵旅（73146部隊） 車牌號：LD61 福建省泉州市南安市燈光村  註：原32515部隊    https://x.com/JosephWen___/status/2005936691627061577?s=20  https://x.com/JosephWen___/status/2005661342691398111?s=20    https://x.com/JosephWen___/status/1979565386376102240   https://x.com/JosephWen___/status/1954630140983705864    https://x.com/JosephWen___/status/1925022049522876483   https://x.com/JosephWen___/status/1845764661586911252   https://x.com/JosephWen___/status/1800614487499931695   https://x.com/JosephWen___/status/1793963698752766022   https://x.com/JosephWen___/status/1793667236588347816   https://x.com/JosephWen___/status/1787382907855950133   https://x.com/JosephWen___/status/1766077877857206350?s=20   https://x.com/JosephWen___/status/1726885163739865208?s=20   https://twitter.com/JosephWen___/status/1701245100444004556?s=20    https://twitter.com/JosephWen___/status/1699332672794095921?s=20    https://twitter.com/JosephWen___/status/1679911238850211840?s=20    https://twitter.com/JosephWen___/status/1676282215477706752?s=20    https://twitter.com/JosephWen___/status/1653744522227253250?s=20   https://twitter.com/JosephWen___/status/1649369213960880130?s=20   https://twitter.com/JosephWen___/status/1644678208003133442?s=20    https://twitter.com/JosephWen___/status/1644952706577203201?s=20   https://twitter.com/JosephWen___/status/1644571315800793088?s=20    https://tv.cctv.com/2024/10/10/VIDEPIk4OITbVMlYjDmdnZNf241010.shtml   https://twitter.com/isekaimint/status/1550821236774780928                   https://www.sohu.com/a/241070458_115427   https://tv.cctv.cn/2021/12/19/VIDEtGeLFxe21APQgif4V8R6211219.shtml   https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%82%AE%E5%85%B5%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E6%97%85",
+        "說明": "73集團軍炮兵旅（73146部隊） 車牌號：LD61 福建省泉州市南安市燈光村  註：原32515部隊    https://x.com/JosephWen___/status/2114554184058241069?s=20   https://x.com/JosephWen___/status/2005936691627061577?s=20  https://x.com/JosephWen___/status/2005661342691398111?s=20    https://x.com/JosephWen___/status/1979565386376102240   https://x.com/JosephWen___/status/1954630140983705864    https://x.com/JosephWen___/status/1925022049522876483   https://x.com/JosephWen___/status/1845764661586911252   https://x.com/JosephWen___/status/1800614487499931695   https://x.com/JosephWen___/status/1793963698752766022   https://x.com/JosephWen___/status/1793667236588347816   https://x.com/JosephWen___/status/1787382907855950133   https://x.com/JosephWen___/status/1766077877857206350?s=20   https://x.com/JosephWen___/status/1726885163739865208?s=20   https://twitter.com/JosephWen___/status/1701245100444004556?s=20    https://twitter.com/JosephWen___/status/1699332672794095921?s=20    https://twitter.com/JosephWen___/status/1679911238850211840?s=20    https://twitter.com/JosephWen___/status/1676282215477706752?s=20    https://twitter.com/JosephWen___/status/1653744522227253250?s=20   https://twitter.com/JosephWen___/status/1649369213960880130?s=20   https://twitter.com/JosephWen___/status/1644678208003133442?s=20    https://twitter.com/JosephWen___/status/1644952706577203201?s=20   https://twitter.com/JosephWen___/status/1644571315800793088?s=20    https://tv.cctv.com/2024/10/10/VIDEPIk4OITbVMlYjDmdnZNf241010.shtml   https://twitter.com/isekaimint/status/1550821236774780928                   https://www.sohu.com/a/241070458_115427   https://tv.cctv.cn/2021/12/19/VIDEtGeLFxe21APQgif4V8R6211219.shtml   https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%82%AE%E5%85%B5%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -52193,7 +52829,7 @@
       },
       "properties": {
         "名稱": "東部戰區 惠安陸航場站",
-        "說明": "東部戰區 73集團軍陸航旅   73159部隊  裝備：Mi-171、Mi-171E、Z-8B、Z-9、WZ-10、Z-10A、Z-19、Z-20  戰術編號：LH993cxx    此場站亦裝備BZK-005、CH-4、J-6W        https://x.com/JosephWen___/status/1835703098935058877   https://x.com/JosephWen___/status/1774023411708395730?s=20   https://x.com/JosephWen___/status/1726654518514090028?s=20   https://twitter.com/JosephWen___/status/1646202083266408448?s=20    https://twitter.com/JosephWen___/status/1636195309918523394?s=20     https://www.thedrive.com/the-war-zone/42722/major-construction-underway-at-three-of-chinas-airbases-closest-to-taiwan    https://twitter.com/JosephWen___/status/1623021887998787584?s=20&t=knkoIs-93qhNw4E9afontg",
+        "說明": "東部戰區 73集團軍陸航旅   73159部隊  裝備：Mi-171、Mi-171E、Z-8B、Z-9、WZ-10、Z-10A、Z-19、Z-20  戰術編號：LH993cxx    此場站亦裝備BZK-005、CH-4、J-6W       https://x.com/JosephWen___/status/2117502150377107631?a=NlhJqLHIOlojxt4yXhI&s=20   https://x.com/JosephWen___/status/2088333192281645529?s=20    https://x.com/JosephWen___/status/1835703098935058877   https://x.com/JosephWen___/status/1774023411708395730?s=20   https://x.com/JosephWen___/status/1726654518514090028?s=20   https://twitter.com/JosephWen___/status/1646202083266408448?s=20    https://twitter.com/JosephWen___/status/1636195309918523394?s=20     https://www.thedrive.com/the-war-zone/42722/major-construction-underway-at-three-of-chinas-airbases-closest-to-taiwan    https://twitter.com/JosephWen___/status/1623021887998787584?s=20&t=knkoIs-93qhNw4E9afontg",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -52401,7 +53037,7 @@
       },
       "properties": {
         "名稱": "東部戰區 瑯琊營區",
-        "說明": "71集團軍中型合成第178旅  73047部隊  榮譽稱號：鐵骨硬旅  車牌號：LD15  安徽省滁州市瑯琊區菱溪北路165號    https://x.com/JosephWen___/status/1965081575571484698    https://x.com/JosephWen___/status/1893346067225419912   https://x.com/JosephWen___/status/1771169292673065024?s=20   https://x.com/JosephWen___/status/1760171657975792062?s=20    https://x.com/JosephWen___/status/1749617405750628597?s=20   https://twitter.com/JosephWen___/status/1657215070261383168?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E4%B8%83%E5%85%AB%E6%97%85",
+        "說明": "71集團軍中型合成第178旅  73047部隊  榮譽稱號：鐵骨硬旅  車牌號：LD15  安徽省滁州市瑯琊區菱溪北路165號    https://x.com/JosephWen___/status/2083245743327039990?s=20   https://x.com/JosephWen___/status/1965081575571484698    https://x.com/JosephWen___/status/1893346067225419912   https://x.com/JosephWen___/status/1771169292673065024?s=20   https://x.com/JosephWen___/status/1760171657975792062?s=20    https://x.com/JosephWen___/status/1749617405750628597?s=20   https://twitter.com/JosephWen___/status/1657215070261383168?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E4%B8%83%E5%85%AB%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -52622,7 +53258,7 @@
       },
       "properties": {
         "名稱": "東部戰區 泗洪基地(陸航旅部)",
-        "說明": "東部戰區 71集團軍陸航旅 31601部隊 榮譽稱號：江淮雄鷹 車牌號：LD24 裝備：Z-8B、Z-9WZ、Z-19、Z-20 戰術編號：LH991cxx https://twitter.com/JosephWen___/status/1692494495827501311?s=20 https://twitter.com/JosephWen___/status/1602873963889438721?s=20 https://twitter.com/JosephWen___/status/1611405994407624705?s=20",
+        "說明": "東部戰區 71集團軍陸航旅 31601部隊 榮譽稱號：江淮雄鷹、鞏固部隊模範團  車牌號：LD24 裝備：Z-8B、Z-9WZ、Z-19、Z-20 戰術編號：LH991cxx https://twitter.com/JosephWen___/status/1692494495827501311?s=20 https://twitter.com/JosephWen___/status/1602873963889438721?s=20 https://twitter.com/JosephWen___/status/1611405994407624705?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -52637,7 +53273,7 @@
       },
       "properties": {
         "名稱": "東部戰區 泗洪陸航基地",
-        "說明": "東部戰區 71集團軍陸航旅  31601部隊  榮譽稱號：江淮雄鷹  車牌號：LD24  裝備：Z-8B、Z-9WZ、Z-19、Z-20   戰術編號：LH991cxx      https://twitter.com/JosephWen___/status/1692494495827501311?s=20   https://twitter.com/JosephWen___/status/1602873963889438721?s=20 https://twitter.com/JosephWen___/status/1611405994407624705?s=20   https://weibo.com/7580476099/Nuvdrdp6z",
+        "說明": "東部戰區 71集團軍陸航旅  31601部隊  榮譽稱號：江淮雄鷹、鞏固部隊模範團  車牌號：LD24  裝備：Z-8B、Z-9WZ、Z-19、Z-20   戰術編號：LH991cxx      https://twitter.com/JosephWen___/status/1692494495827501311?s=20   https://twitter.com/JosephWen___/status/1602873963889438721?s=20 https://twitter.com/JosephWen___/status/1611405994407624705?s=20   https://weibo.com/7580476099/Nuvdrdp6z",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -54418,7 +55054,7 @@
       },
       "properties": {
         "名稱": "西部戰區 金里村營區",
-        "說明": "77集團軍炮兵旅  77115部隊  車牌號：LX41  四川省成都市崇州市錦江鄉    https://x.com/JosephWen___/status/1841915209277178121   https://twitter.com/JosephWen___/status/1681410635366817792?s=20",
+        "說明": "77集團軍炮兵旅  77115部隊  車牌號：LX41  四川省成都市崇州市錦江鄉    https://x.com/JosephWen___/status/2099675113885196364?s=20   https://x.com/JosephWen___/status/1841915209277178121   https://twitter.com/JosephWen___/status/1681410635366817792?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -54477,21 +55113,6 @@
       },
       "properties": {
         "名稱": "北部戰區 北山彈庫",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          100.7065616,
-          25.4200532
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 祥雲防空基地/陣地",
-        "說明": "裝備:HQ-22    https://twitter.com/benreuter_IMINT/status/1558430435906043912?t=B9S9CmN4h9RbPGZ911AAIQ&s=19",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -54683,7 +55304,7 @@
       },
       "properties": {
         "名稱": "中部戰區 固城營區",
-        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33 保定市定興縣固城鎮         https://x.com/JosephWen___/status/1904186767970116081    https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20   https://tv.cctv.com/2021/08/06/VIDESk2QYa7X9fawVDCYZOJL210806.shtml?spm=C55953877151.PZoCQI3fz1JO.0.0&fbclid=IwAR14D1eqcjtn_G1u-w6iOO7wwKYBVOPckB5doly9mAyL7v-0TN_lYeiEl98",
+        "說明": "82集團軍中型第127合成旅 71282部隊 榮譽稱號：鐵軍旅  1營2連榮譽稱號：全面模範連（瀘定橋戰役）2營1連榮譽稱號：劉老莊連（中宣部2025年9月29日授予「時代楷模」榮譽稱號。）  車牌號：LZ33 保定市定興縣固城鎮         https://x.com/JosephWen___/status/1904186767970116081    https://x.com/JosephWen___/status/1702607787677958637?s=20    https://twitter.com/JosephWen___/status/1673040466911326208?s=20   https://tv.cctv.com/2021/08/06/VIDESk2QYa7X9fawVDCYZOJL210806.shtml?spm=C55953877151.PZoCQI3fz1JO.0.0&fbclid=IwAR14D1eqcjtn_G1u-w6iOO7wwKYBVOPckB5doly9mAyL7v-0TN_lYeiEl98",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -54889,7 +55510,7 @@
       },
       "properties": {
         "名稱": "東部戰區 洪瀨鎮營區",
-        "說明": "73集團軍炮兵旅（73146部隊） 車牌號：LD61   福建省泉州市南安市洪瀨鎮 裝備：PCL-191      https://x.com/JosephWen___/status/2005936691627061577?s=20 https://x.com/JosephWen___/status/2005661342691398111?s=20   https://x.com/JosephWen___/status/1979565386376102240   https://x.com/JosephWen___/status/1954630140983705864   https://x.com/JosephWen___/status/1925022049522876483   https://x.com/JosephWen___/status/1845764661586911252   https://x.com/JosephWen___/status/1800614487499931695    https://x.com/JosephWen___/status/1793963698752766022   https://x.com/JosephWen___/status/1793667236588347816   https://x.com/JosephWen___/status/1787382907855950133   https://x.com/JosephWen___/status/1766077877857206350?s=20   https://x.com/JosephWen___/status/1726885163739865208?s=20   https://twitter.com/JosephWen___/status/1701245100444004556?s=20   https://twitter.com/JosephWen___/status/1699332672794095921?s=20     https://twitter.com/JosephWen___/status/1679911238850211840?s=20 https://twitter.com/JosephWen___/status/1676282215477706752?s=20 https://twitter.com/JosephWen___/status/1653744522227253250?s=20 https://twitter.com/JosephWen___/status/1649369213960880130?s=20 https://twitter.com/JosephWen___/status/1644678208003133442?s=20 https://twitter.com/JosephWen___/status/1644952706577203201?s=20 https://twitter.com/JosephWen___/status/1644571315800793088?s=20 https://tv.cctv.com/2024/10/10/VIDEPIk4OITbVMlYjDmdnZNf241010.shtml   https://twitter.com/isekaimint/status/1550821236774780928                      https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%82%AE%E5%85%B5%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E6%97%85",
+        "說明": "73集團軍炮兵旅（73146部隊） 車牌號：LD61   福建省泉州市南安市洪瀨鎮 裝備：PCL-191      https://x.com/JosephWen___/status/2114554184058241069?s=20   https://x.com/JosephWen___/status/2005936691627061577?s=20 https://x.com/JosephWen___/status/2005661342691398111?s=20   https://x.com/JosephWen___/status/1979565386376102240   https://x.com/JosephWen___/status/1954630140983705864   https://x.com/JosephWen___/status/1925022049522876483   https://x.com/JosephWen___/status/1845764661586911252   https://x.com/JosephWen___/status/1800614487499931695    https://x.com/JosephWen___/status/1793963698752766022   https://x.com/JosephWen___/status/1793667236588347816   https://x.com/JosephWen___/status/1787382907855950133   https://x.com/JosephWen___/status/1766077877857206350?s=20   https://x.com/JosephWen___/status/1726885163739865208?s=20   https://twitter.com/JosephWen___/status/1701245100444004556?s=20   https://twitter.com/JosephWen___/status/1699332672794095921?s=20     https://twitter.com/JosephWen___/status/1679911238850211840?s=20 https://twitter.com/JosephWen___/status/1676282215477706752?s=20 https://twitter.com/JosephWen___/status/1653744522227253250?s=20 https://twitter.com/JosephWen___/status/1649369213960880130?s=20 https://twitter.com/JosephWen___/status/1644678208003133442?s=20 https://twitter.com/JosephWen___/status/1644952706577203201?s=20 https://twitter.com/JosephWen___/status/1644571315800793088?s=20 https://tv.cctv.com/2024/10/10/VIDEPIk4OITbVMlYjDmdnZNf241010.shtml   https://twitter.com/isekaimint/status/1550821236774780928                      https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%82%AE%E5%85%B5%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -55008,21 +55629,6 @@
       "properties": {
         "名稱": "東部戰區 壇南灣遠火陣地(一)",
         "說明": "72集團軍火箭炮兵第1旅（31622部隊）1營2連 車牌號：LD42 1營2連榮譽稱號：模範火箭炮兵連（中央軍委2024年7月9日授予。）福建省福州市平潭縣壇南灣  https://x.com/JosephWen___/status/2005661342691398111?s=20   https://x.com/JosephWen___/status/1907064132815179898    https://twitter.com/JosephWen___/status/1644571315800793088?s=20    https://tv.cctv.com/2022/08/04/VIDEPFAxGxGsVJPMEsBzpCoA220804.shtml?spm=C53074552346.PLgREq4pd4yq.0.0",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          104.3041109,
-          30.5025471
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 李家坪防空陣地/基地",
-        "說明": "95636部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -57475,7 +58081,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 嶺頭基地",
+        "名稱": "東部戰區 嶺頭營區",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -57630,7 +58236,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 東蘇莊基地",
+        "名稱": "北部戰區 東蘇莊營區",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -58133,7 +58739,7 @@
       },
       "properties": {
         "名稱": "北部戰區 船營營區",
-        "說明": "78集團軍工化旅  31692部隊  車牌號：LB25  吉林市船營區長春路171號   https://x.com/JosephWen___/status/1917204791404691682   https://x.com/JosephWen___/status/1821429631494537243   https://twitter.com/JosephWen___/status/1691033897528918016?s=20    https://twitter.com/JosephWen___/status/1687847133125472256?s=20     https://tv.cctv.com/2025/11/05/VIDEcTbwxywv9f8zbBNMRgQY251105.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.17",
+        "說明": "78集團軍工化旅  31692部隊  車牌號：LB25  吉林市船營區長春路171號   https://x.com/JosephWen___/status/2099704128930979906?s=20   https://x.com/JosephWen___/status/1917204791404691682   https://x.com/JosephWen___/status/1821429631494537243   https://twitter.com/JosephWen___/status/1691033897528918016?s=20    https://twitter.com/JosephWen___/status/1687847133125472256?s=20     https://tv.cctv.com/2025/11/05/VIDEcTbwxywv9f8zbBNMRgQY251105.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.17",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -58147,8 +58753,8 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 新林村基地",
-        "說明": "78集團軍工化旅 31692部隊 車牌號：LB25    https://x.com/JosephWen___/status/1917204791404691682   https://x.com/JosephWen___/status/1821429631494537243 https://twitter.com/JosephWen___/status/1691033897528918016?s=20 https://twitter.com/JosephWen___/status/1687847133125472256?s=20",
+        "名稱": "北部戰區 新林村營區",
+        "說明": "78集團軍工化旅 31692部隊 車牌號：LB25    https://x.com/JosephWen___/status/2099704128930979906?s=20   https://x.com/JosephWen___/status/1917204791404691682   https://x.com/JosephWen___/status/1821429631494537243 https://twitter.com/JosephWen___/status/1691033897528918016?s=20 https://twitter.com/JosephWen___/status/1687847133125472256?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -58162,7 +58768,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 遠大村基地",
+        "名稱": "北部戰區 遠大村營區",
         "說明": "78集團軍工化旅 31692部隊 車牌號：LB25   https://twitter.com/JosephWen___/status/1687847133125472256?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -58178,7 +58784,7 @@
       },
       "properties": {
         "名稱": "北部戰區 吉林訓場",
-        "說明": "78集團軍工化旅 31692部隊 車牌號：LB25  吉林省吉林市船營區下漥子村   https://x.com/JosephWen___/status/1917204791404691682    https://x.com/JosephWen___/status/1821429631494537243     https://tv.cctv.com/2025/11/05/VIDEcTbwxywv9f8zbBNMRgQY251105.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.17",
+        "說明": "78集團軍工化旅 31692部隊 車牌號：LB25  吉林省吉林市船營區下漥子村   https://x.com/JosephWen___/status/2099704128930979906?s=20   https://x.com/JosephWen___/status/1917204791404691682    https://x.com/JosephWen___/status/1821429631494537243     https://tv.cctv.com/2025/11/05/VIDEcTbwxywv9f8zbBNMRgQY251105.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.17",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -58844,7 +59450,7 @@
       },
       "properties": {
         "名稱": "中部戰區 二老莊營區",
-        "說明": "82集團軍輕型合成第196旅 66481部隊  別稱：忠誠猛士  榮譽稱號：勢如破竹十九團  摩步十連榮譽稱號：大青山模範守備連  車牌號：LZ36  北京市豐台區二老莊 。張又俠曾於2024年2月8日春節期間前往此營區視察。   https://x.com/JosephWen___/status/2064740097048916352?s=20   https://x.com/JosephWen___/status/1803767874068333008    https://x.com/JosephWen___/status/1796498865111314596   https://x.com/JosephWen___/status/1783917741847749094   https://x.com/JosephWen___/status/1755606584863113480?s=20   https://twitter.com/JosephWen___/status/1673052927269961728?s=20   https://tv.cctv.com/2024/10/21/VIDEU2hXviLNYiRMuBM2AhVv241021.shtml?spm=C53074552346.PNmj6mLLXIHu.S51904.2",
+        "說明": "82集團軍輕型合成第196旅 66481部隊  別稱：忠誠猛士  榮譽稱號：勢如破竹十九團  摩步十連榮譽稱號：大青山模範守備連  某連榮譽稱號：鞏固部隊模範紅星警一連、紅三連  車牌號：LZ36  北京市豐台區二老莊 。張又俠曾於2024年2月8日春節期間前往此營區視察。   https://x.com/JosephWen___/status/2064740097048916352?s=20   https://x.com/JosephWen___/status/1803767874068333008    https://x.com/JosephWen___/status/1796498865111314596   https://x.com/JosephWen___/status/1783917741847749094   https://x.com/JosephWen___/status/1755606584863113480?s=20   https://twitter.com/JosephWen___/status/1673052927269961728?s=20   https://tv.cctv.com/2024/10/21/VIDEU2hXviLNYiRMuBM2AhVv241021.shtml?spm=C53074552346.PNmj6mLLXIHu.S51904.2   https://tv.cctv.com/2026/10/21/VIDEffMTDduYLSTewj77P6kD261021.shtml?spm=C53074552346.PLgREq4pd4yq.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -58972,7 +59578,7 @@
       },
       "properties": {
         "名稱": "中部戰區 陽坊鎮營區",
-        "說明": "82集團軍工兵旅 32141部隊  車牌號：LZ45  北京市昌平區陽坊鎮沙陽路12號      https://x.com/JosephWen___/status/1833174072064454923   https://twitter.com/JosephWen___/status/1671766548644765697?s=20    https://twitter.com/JosephWen___/status/1662767463287894017?s=20       https://twitter.com/JosephWen___/status/1662770530125238274?s=20",
+        "說明": "82集團軍工兵旅 32141部隊  車牌號：LZ45  北京市昌平區陽坊鎮沙陽路12號      https://x.com/JosephWen___/status/2124166908773892435?a=g--0I2PGjuLgdCP8dsk&s=20    https://x.com/JosephWen___/status/1833174072064454923   https://twitter.com/JosephWen___/status/1671766548644765697?s=20    https://twitter.com/JosephWen___/status/1662767463287894017?s=20       https://twitter.com/JosephWen___/status/1662770530125238274?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -59292,20 +59898,6 @@
       },
       "properties": {
         "名稱": "南部戰區 北岸崗營區(二)",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          113.2820028,
-          23.1649201
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 牛頭坑基地",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -59680,7 +60272,7 @@
       },
       "properties": {
         "名稱": "東部戰區 泰山營區",
-        "說明": "71集團軍炮兵旅  73101部隊  泰山營區  榮譽稱號：太行勁旅  車牌號：LD21 江蘇省徐州市泉山區金山東路20號          https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1924877292289065460    https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20   https://x.com/JosephWen___/status/1717200030770311296?s=20   https://twitter.com/JosephWen___/status/1691853473644687452?s=20      https://tv.cctv.com/2025/07/19/VIDEjbJgrzncHWLPCc9qkdGo250719.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.19   https://www.bidcenter.com.cn/newscontent-48804959-1.html   https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
+        "說明": "71集團軍炮兵旅  73101部隊  泰山營區  榮譽稱號：太行勁旅  車牌號：LD21 江蘇省徐州市泉山區金山東路20號            https://x.com/JosephWen___/status/2083774010748285043?s=20   https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1924877292289065460    https://x.com/JosephWen___/status/1917932444675952896   https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20    https://x.com/JosephWen___/status/1748209583989149824?s=20   https://x.com/JosephWen___/status/1717200030770311296?s=20   https://twitter.com/JosephWen___/status/1691853473644687452?s=20      https://tv.cctv.com/2025/07/19/VIDEjbJgrzncHWLPCc9qkdGo250719.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.19   https://www.bidcenter.com.cn/newscontent-48804959-1.html   https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -59781,21 +60373,6 @@
       },
       "properties": {
         "名稱": "南部戰區 長沙空軍基地油庫",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          116.0224267,
-          40.4921775
-        ]
-      },
-      "properties": {
-        "名稱": "中部戰區 下花園基地",
-        "說明": "91917部隊(疑似)   https://mp.weixin.qq.com/s/pGXxU-y3RgorcHGDgXkC3A",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -62298,7 +62875,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 北礵島海防基地",
+        "名稱": "東部戰區 北礵島海防營區",
         "說明": "東部戰區陸軍某海防旅某海防連   http://www.xinhuanet.com/politics/2019-02/10/c_1210056767.htm",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -62328,7 +62905,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 台山島海防基地",
+        "名稱": "東部戰區 台山島海防營區",
         "說明": "東部戰區陸軍海防旅一連",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -63478,20 +64055,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          114.1406459,
-          30.6374667
-        ]
-      },
-      "properties": {
-        "名稱": "中部戰區 栗嶺崗基地",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           114.8687235,
           30.4664576
         ]
@@ -63652,20 +64215,6 @@
       },
       "properties": {
         "名稱": "東部戰區 南京六合馬鞍空軍基地油庫",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          118.8253225,
-          32.4544122
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 馬鞍山防空陣地/基地",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -64677,7 +65226,7 @@
       },
       "properties": {
         "名稱": "西部戰區 文筆山營區",
-        "說明": "77集團軍炮兵旅  77115部隊  車牌號：LX41  成都邛崍市臨邛鎮文筆山村     https://x.com/JosephWen___/status/1841915209277178121   https://twitter.com/JosephWen___/status/1681410635366817792?s=20",
+        "說明": "77集團軍炮兵旅  77115部隊  車牌號：LX41  成都邛崍市臨邛鎮文筆山村    https://x.com/JosephWen___/status/2099675113885196364?s=20    https://x.com/JosephWen___/status/1841915209277178121   https://twitter.com/JosephWen___/status/1681410635366817792?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -64940,66 +65489,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          104.1907936,
-          31.1979795
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 綿竹防空陣地/基地",
-        "說明": "106營  95431部隊 裝備：HQ-6D",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.8776179,
-          30.6144395
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 黃田壩防空陣地/基地",
-        "說明": "95545部隊",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.5059207,
-          30.2167846
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 體泉防空陣地/基地",
-        "說明": "西部戰區空軍地導11旅第62營  95683部隊  裝備：HQ-11  四川省成都市蒲江縣體泉村    https://x.com/benreuter_IMINT/status/1779880201842733181",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          103.758248,
-          30.9970446
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 都江堰防空陣地/基地",
-        "說明": "47營 都江堰天馬鎮 95517部隊  原86730部隊",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           122.8036554,
           41.0057143
         ]
@@ -65037,21 +65526,6 @@
       "properties": {
         "名稱": "中部戰區 安家窪防空陣地/基地",
         "說明": "93567部隊  河北省保定市淶水縣安家窪村",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          102.7907604,
-          24.8421645
-        ]
-      },
-      "properties": {
-        "名稱": "南部戰區 松花基地",
-        "說明": "95685部隊",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -65165,20 +65639,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          103.8401805,
-          30.4370048
-        ]
-      },
-      "properties": {
-        "名稱": "西部戰區 新津營區",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           109.5854865,
           18.2924667
         ]
@@ -65198,7 +65658,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 玄武基地(一)",
+        "名稱": "東部戰區 玄武營區(一)",
         "說明": "東部戰區聯合作戰指揮中心通信保障隊  31106部隊  江蘇省南京市玄武區板倉街  備註：31106部隊登記地址為江蘇省南京市玄武區黃家塘23號。 此處亦駐有31155部隊。",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -65421,7 +65881,7 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區 天水郡基地",
+        "名稱": "西部戰區 天水郡營區",
         "說明": "76集團軍輕型第182合成旅  31658部隊  車牌號：LX16  甘肅省天水市秦州區天水郡赤峪路5號   https://x.com/JosephWen___/status/1714806468606853589?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -65571,7 +66031,7 @@
       },
       "properties": {
         "名稱": "東部戰區 泗洪東南陸航基地",
-        "說明": "東部戰區 71集團軍陸航旅  31601部隊  榮譽稱號：江淮雄鷹   車牌號：LD24  裝備：Z-8B、Z-9WZ、Z-19、Z-20  戰術編號：LH991cxx    https://twitter.com/JosephWen___/status/1692494495827501311?s=20   https://twitter.com/JosephWen___/status/1602873963889438721?s=20     https://twitter.com/JosephWen___/status/1611405994407624705?s=20     https://tv.cctv.com/2024/01/16/VIDENujsN08KyTToW3O4YK8E240116.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4  https://apps.sentinel-hub.com/eo-browser/?zoom=15&lat=33.46329&lng=118.0834&themeId=DEFAULT-THEME&visualizationUrl=https%3A%2F%2Fservices.sentinel-hub.com%2Fogc%2Fwms%2Fbd86bcc0-f318-402b-a145-015f85b9427e&datasetId=S2L2A&fromTime=2022-12-07T00%3A00%3A00.000Z&toTime=2022-12-07T23%3A59%3A59.999Z&layerId=1_TRUE_COLOR&demSource3D=%22MAPZEN%22",
+        "說明": "東部戰區 71集團軍陸航旅  31601部隊  榮譽稱號：江淮雄鷹、鞏固部隊模範團   車牌號：LD24  裝備：Z-8B、Z-9WZ、Z-19、Z-20  戰術編號：LH991cxx    https://twitter.com/JosephWen___/status/1692494495827501311?s=20   https://twitter.com/JosephWen___/status/1602873963889438721?s=20     https://twitter.com/JosephWen___/status/1611405994407624705?s=20     https://tv.cctv.com/2024/01/16/VIDENujsN08KyTToW3O4YK8E240116.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.4  https://apps.sentinel-hub.com/eo-browser/?zoom=15&lat=33.46329&lng=118.0834&themeId=DEFAULT-THEME&visualizationUrl=https%3A%2F%2Fservices.sentinel-hub.com%2Fogc%2Fwms%2Fbd86bcc0-f318-402b-a145-015f85b9427e&datasetId=S2L2A&fromTime=2022-12-07T00%3A00%3A00.000Z&toTime=2022-12-07T23%3A59%3A59.999Z&layerId=1_TRUE_COLOR&demSource3D=%22MAPZEN%22",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -66228,7 +66688,7 @@
         ]
       },
       "properties": {
-        "名稱": "西部戰區 吳忠基地",
+        "名稱": "西部戰區 吳忠營區",
         "說明": "76集團軍特戰旅(雪楓特戰旅)  68216部隊 寧夏回族自治區吳忠市青銅峽市解放街   https://twitter.com/JosephWen___/status/1679553358670233600?s=20     https://indsr.org.tw/respublicationcon?uid=12&resid=727&pid=2799",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -66553,8 +67013,8 @@
         ]
       },
       "properties": {
-        "名稱": "南部戰區 樟木頭基地",
-        "說明": "74集團軍炮兵旅 31629部隊 車牌號：LN21  某遠火連榮譽稱號：北上抗日先鋒連、精武強能標兵連、大生產模範連  廣東省東莞市樟木頭鎮莞樟東路500號 旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。） https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
+        "名稱": "南部戰區 樟木頭營區",
+        "說明": "74集團軍炮兵旅 31629部隊 車牌號：LN21  某遠火連榮譽稱號：北上抗日先鋒連、精武強能標兵連、大生產模範連  廣東省東莞市樟木頭鎮莞樟東路500號 旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。） https://x.com/JosephWen___/status/2108986700202713565?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -66569,7 +67029,7 @@
       },
       "properties": {
         "名稱": "南部戰區 赤山營區",
-        "說明": "74集團軍炮兵旅 31629部隊 車牌號：LN21 廣東省東莞市樟木頭鎮莞樟東路500號 旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。）     https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2024/03/10/VIDEUIXs3Adsrtv23wDc3BFq240310.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.4    https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
+        "說明": "74集團軍炮兵旅 31629部隊 車牌號：LN21 廣東省東莞市樟木頭鎮莞樟東路500號 旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。）     https://x.com/JosephWen___/status/2108986700202713565?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2024/03/10/VIDEUIXs3Adsrtv23wDc3BFq240310.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.4    https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -66658,8 +67118,8 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 郯新基地",
-        "說明": "71集團軍特戰旅  73071部隊  榮譽稱號：中野虎師、海鯊特戰旅  特戰9連榮譽稱號：圍困蟠龍模範連  車牌號：LD23  江蘇省新沂市郯新路168號  主要載具：CSK181/182、HMV3     https://twitter.com/JosephWen___/status/1679919583648702465?s=20     https://twitter.com/JosephWen___/status/1625145490190000128?s=20&t=2E-BXcl0Q_25C-zJxoCZUA              http://taihangsummit.com/2153cf1924/                        https://zh.wikipedia.org/zh-hant/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%89%B9%E7%A7%8D%E4%BD%9C%E6%88%98%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%80%E6%97%85",
+        "名稱": "東部戰區 郯新營區",
+        "說明": "71集團軍特戰旅  73071部隊  榮譽稱號：中野虎師、海鯊特戰旅  特戰9連榮譽稱號：圍困蟠龍模範連  車牌號：LD23  江蘇省新沂市郯新路168號  主要載具：CSK181/182、HMV3     https://x.com/JosephWen___/status/2111459108251652469?s=20   https://twitter.com/JosephWen___/status/1679919583648702465?s=20     https://twitter.com/JosephWen___/status/1625145490190000128?s=20&t=2E-BXcl0Q_25C-zJxoCZUA              http://taihangsummit.com/2153cf1924/                        https://zh.wikipedia.org/zh-hant/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E7%89%B9%E7%A7%8D%E4%BD%9C%E6%88%98%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%80%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -66674,7 +67134,7 @@
       },
       "properties": {
         "名稱": "東部戰區 孔圩村營區",
-        "說明": "71集團軍重型第160合成旅  71625部隊  榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營  坦克1連榮譽稱號：田家會英雄連  2營4連榮譽稱號：精益求精攻無不克戰無不勝連  車牌號：LD13  江蘇省徐州新沂市孔圩村      https://x.com/JosephWen___/status/2038526464887488740?s=20    https://x.com/JosephWen___/status/1797834375301914924   https://x.com/JosephWen___/status/1769362385721291162?s=20   https://x.com/JosephWen___/status/1753053873093447823?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20    https://twitter.com/JosephWen___/status/1652194330805927936?s=20    https://twitter.com/JosephWen___/status/1648866759058022400?s=20    https://twitter.com/JosephWen___/status/1642202576161771520?s=20    https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ     https://x.com/JosephWen___/status/1760671253688647928?s=20 （71集團軍重型合成第35旅使用此單位之營區。）   https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
+        "說明": "71集團軍重型第160合成旅  71625部隊  榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營  坦克1連榮譽稱號：田家會英雄連  2營4連榮譽稱號：精益求精攻無不克戰無不勝連  車牌號：LD13  江蘇省徐州新沂市孔圩村      https://x.com/JosephWen___/status/2124532035708747845?a=qmYFAaSoEZpOk8Zz8bY&s=20   https://x.com/JosephWen___/status/2038526464887488740?s=20    https://x.com/JosephWen___/status/1797834375301914924   https://x.com/JosephWen___/status/1769362385721291162?s=20   https://x.com/JosephWen___/status/1753053873093447823?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20    https://twitter.com/JosephWen___/status/1652194330805927936?s=20    https://twitter.com/JosephWen___/status/1648866759058022400?s=20    https://twitter.com/JosephWen___/status/1642202576161771520?s=20    https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ     https://x.com/JosephWen___/status/1760671253688647928?s=20 （71集團軍重型合成第35旅使用此單位之營區。）   https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -66689,7 +67149,7 @@
       },
       "properties": {
         "名稱": "東部戰區 新沂營區(南)",
-        "說明": "71集團軍重型第160合成旅 71625部隊 榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營 坦克1連榮譽稱號：田家會英雄連 車牌號：LD13  江蘇省徐州市新沂市黃沭路16號3單元   https://x.com/JosephWen___/status/2038526464887488740?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20   https://twitter.com/JosephWen___/status/1652194330805927936?s=20   https://twitter.com/JosephWen___/status/1648866759058022400?s=20 https://twitter.com/JosephWen___/status/1642202576161771520?s=20 https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
+        "說明": "71集團軍重型第160合成旅 71625部隊 榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營 坦克1連榮譽稱號：田家會英雄連 車牌號：LD13  江蘇省徐州市新沂市黃沭路16號3單元  https://x.com/JosephWen___/status/2124532035708747845?a=GCT2YNOXZxKTO7FiyeM&s=20    https://x.com/JosephWen___/status/2038526464887488740?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20   https://twitter.com/JosephWen___/status/1652194330805927936?s=20   https://twitter.com/JosephWen___/status/1648866759058022400?s=20 https://twitter.com/JosephWen___/status/1642202576161771520?s=20 https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -67083,7 +67543,7 @@
       },
       "properties": {
         "名稱": "東部戰區 漳浦無人機場站",
-        "說明": "東部戰區陸軍直屬無人偵察機第137旅  31621部隊  裝備：CH-4、BZK-005(不確定單位)  福建省漳州市漳浦縣綏安鎮龍泉路  https://x.com/JosephWen___/status/2022258065375182968?s=20   https://x.com/JosephWen___/status/1835703098935058877   https://twitter.com/JosephWen___/status/1628572870204076033?s=20     https://twitter.com/JosephWen___/status/1610561737224515585?s=20&t=NIJk1S9Fl4h4p7pm2n5Alg                 https://twitter.com/JosephWen___/status/1610323255864487942?s=20&t=DVseKAbSRrKw2mkAoMhGsQ     https://mp.weixin.qq.com/s/0RqO_Fi9tPEySn3_d13i3g?fbclid=IwAR3PMp_wBXDD2a9mCB-nSkWnp4kteJrpNTxMEr7_UUxveW4DeXVvOG-3ceo",
+        "說明": "東部戰區陸軍直屬無人偵察機第137旅  31621部隊  裝備：CH-4、BZK-005(不確定單位)  福建省漳州市漳浦縣綏安鎮龍泉路    https://x.com/JosephWen___/status/2088333192281645529?s=20   https://x.com/JosephWen___/status/2022258065375182968?s=20   https://x.com/JosephWen___/status/1835703098935058877   https://twitter.com/JosephWen___/status/1628572870204076033?s=20     https://twitter.com/JosephWen___/status/1610561737224515585?s=20&t=NIJk1S9Fl4h4p7pm2n5Alg                 https://twitter.com/JosephWen___/status/1610323255864487942?s=20&t=DVseKAbSRrKw2mkAoMhGsQ     https://mp.weixin.qq.com/s/0RqO_Fi9tPEySn3_d13i3g?fbclid=IwAR3PMp_wBXDD2a9mCB-nSkWnp4kteJrpNTxMEr7_UUxveW4DeXVvOG-3ceo",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -67292,7 +67752,7 @@
       },
       "properties": {
         "名稱": "陸軍特種作戰基地",
-        "說明": "陸軍特種作戰基地  32390部隊  山東省濟南市市中區紅廟北路。註：此單位為是陸軍所屬17個正軍級單位之一，約2022年12月成立，司令員劉治安（原72集團軍司令員）、政委鄒仕輝（原新疆副政委）。註：此營區2022年前原駐80集團軍軍直屬防化團（71988部隊）。  https://x.com/JosephWen___/status/2074780545909944389?s=20    https://x.com/nuwangzi/status/1966765320602796278   https://mp.weixin.qq.com/s/zsTnWXRRpsMfS_84uO-bZw",
+        "說明": "陸軍特種作戰基地  32390部隊  山東省濟南市市中區紅廟北路。註：此單位為是陸軍所屬17個正軍級單位之一，約2022年12月成立，司令員劉治安（原72集團軍司令員）、政委鄒仕輝（原新疆副政委）。註：此營區2022年前原駐80集團軍軍直屬防化團（71988部隊）。  https://x.com/JosephWen___/status/2074780545909944389?s=20   https://note.com/wei_6/n/n8e648bca2024   https://x.com/nuwangzi/status/1966765320602796278   https://mp.weixin.qq.com/s/zsTnWXRRpsMfS_84uO-bZw",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -67638,7 +68098,7 @@
         ]
       },
       "properties": {
-        "名稱": "東部戰區 川石島海防基地",
+        "名稱": "東部戰區 川石島海防營區",
         "說明": "https://m.fznews.com.cn/fzxw/20220820/2841681D01.shtml",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -67654,7 +68114,7 @@
       },
       "properties": {
         "名稱": "東部戰區 東湖鎮營區",
-        "說明": "71集團軍炮兵旅 73101部隊 東湖營區 榮譽稱號：太行勁旅 車牌號：LD21（原重型第86合成旅第256團 73122部隊 之營區）福建省福州市連江縣東湖鎮    https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20 https://x.com/JosephWen___/status/1758130908148932637?s=20 https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20   https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
+        "說明": "71集團軍炮兵旅 73101部隊 東湖營區 榮譽稱號：太行勁旅 車牌號：LD21（原重型第86合成旅第256團 73122部隊 之營區）福建省福州市連江縣東湖鎮      https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1762856252189909246?s=20 https://x.com/JosephWen___/status/1758130908148932637?s=20 https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20   https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -68928,7 +69388,7 @@
       },
       "properties": {
         "名稱": "中部戰區 水頭村營區",
-        "說明": "82集團軍輕型合成第196旅 66481部隊 別稱：忠誠猛士 榮譽稱號：勢如破竹十九團 摩步十連榮譽稱號：大青山模範守備連 車牌號：LZ36   北京市房山區水頭村  https://x.com/JosephWen___/status/2064740097048916352?s=20     https://x.com/JosephWen___/status/1803767874068333008   https://x.com/JosephWen___/status/1783917741847749094 https://x.com/JosephWen___/status/1755606584863113480?s=20 https://twitter.com/JosephWen___/status/1673052927269961728?s=20",
+        "說明": "82集團軍輕型合成第196旅 66481部隊 別稱：忠誠猛士 榮譽稱號：勢如破竹十九團 摩步十連榮譽稱號：大青山模範守備連 某連榮譽稱號：鞏固部隊模範紅星警一連、紅三連  車牌號：LZ36   北京市房山區水頭村  https://x.com/JosephWen___/status/2064740097048916352?s=20     https://x.com/JosephWen___/status/1803767874068333008   https://x.com/JosephWen___/status/1783917741847749094 https://x.com/JosephWen___/status/1755606584863113480?s=20 https://twitter.com/JosephWen___/status/1673052927269961728?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -69623,7 +70083,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 長青基地",
+        "名稱": "北部戰區 長青營區",
         "說明": "80集團軍防空旅 71939部隊  車牌號：LB62",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -70662,7 +71122,7 @@
       },
       "properties": {
         "名稱": "南部戰區 曲江營區(二)",
-        "說明": "74集團軍炮兵旅 31629部隊  車牌號：LN21  廣東省韶關市曲江區馬壩鎮  旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。）    https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
+        "說明": "74集團軍炮兵旅 31629部隊  車牌號：LN21  廣東省韶關市曲江區馬壩鎮  旅長：陳岩大校。政委：曲明遠大校。副旅長：曹春勇上校，楊峰上校。副政委：趙劍烈上校，余貽鋼上校。參謀長：余衞龍上校。政治工作部主任：田磊上校。（原廣州軍區第42集團軍炮兵第1師，代號75230部隊。炮1師所屬各炮團後縮編為42集團軍炮兵旅，代號改為75270部隊。軍改後75270部隊又改新代號為31629部隊，番號改為陸軍第74集團軍炮兵第74旅。）  https://x.com/JosephWen___/status/2108986700202713565?s=20     https://x.com/JosephWen___/status/1994805717103215017?s=20   https://x.com/JosephWen___/status/1769698463220977720?s=20   https://tv.cctv.com/2023/11/10/VIDEaJ1aLU4awMNKhs5VDY4J231110.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.29",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -71084,7 +71544,7 @@
       },
       "properties": {
         "名稱": "中部戰區 康保訓場",
-        "說明": "河北省張家口市康保縣蘆家營鄉。央視曾於2025年6月18日報導81集團軍勤支旅（32137部隊）在此遂行綜合保障演練。https://x.com/JosephWen___/status/1943359754094678395   https://m.thepaper.cn/newsDetail_forward_13851909?fbclid=IwAR39XxqwUn4mhDmwiLc4ybwD6xlWUOrZbKaKtK1DOrRexjBYMT9gZorovH0",
+        "說明": "河北省張家口市康保縣蘆家營鄉八段村。央視曾於2025年6月18日報導81集團軍勤支旅（32137部隊）在此遂行綜合保障演練。https://x.com/JosephWen___/status/1943359754094678395   https://m.thepaper.cn/newsDetail_forward_13851909?fbclid=IwAR39XxqwUn4mhDmwiLc4ybwD6xlWUOrZbKaKtK1DOrRexjBYMT9gZorovH0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -71494,7 +71954,7 @@
       },
       "properties": {
         "名稱": "新疆軍區 合成第六師 機關",
-        "說明": "新疆軍區 合成第6師  69210部隊  榮譽稱號：高原勁旅、全域作戰王牌師  新疆喀什莎車縣新城路6號     https://twitter.com/JosephWen___/status/1695788588842238403?s=20   https://mp.weixin.qq.com/s/I249oXj3BbXGKZG9iYTgzg   https://mp.weixin.qq.com/s/0Zyqq2n03WRAxiCt3vUuVA",
+        "說明": "新疆軍區 合成第6師  69210部隊  榮譽稱號：高原勁旅、全域作戰王牌師  新疆喀什莎車縣新城路6號     https://x.com/JosephWen___/status/2129272524240523762?a=E4C7FoW-JHaUOCnXSE0&s=20   https://twitter.com/JosephWen___/status/1695788588842238403?s=20   https://mp.weixin.qq.com/s/I249oXj3BbXGKZG9iYTgzg   https://mp.weixin.qq.com/s/0Zyqq2n03WRAxiCt3vUuVA",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -72847,7 +73307,7 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區 三山靶場",
+        "名稱": "中部戰區 三山訓場",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -72861,7 +73321,7 @@
         ]
       },
       "properties": {
-        "名稱": "中部戰區 小丁莊訓場",
+        "名稱": "中部戰區 小丁莊訓場(東)",
         "說明": "83集團軍中型第60合成旅（71897部隊）作戰支援營 電子對抗連（8營4連）曾在2023年7月至此演訓。央視曾於2026年7月19日報導該旅4營1連於此演訓。    https://x.com/JosephWen___/status/2078867421977559250?s=20   https://twitter.com/JosephWen___/status/1681302332007649282?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -73012,7 +73472,7 @@
       },
       "properties": {
         "名稱": "東部戰區 新沂營區(北)",
-        "說明": "71集團軍重型第160合成旅 71625部隊 榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營 坦克1連榮譽稱號：田家會英雄連 車牌號：LD13 江蘇省新沂市黃沭路16號   https://x.com/JosephWen___/status/2038526464887488740?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20   https://twitter.com/JosephWen___/status/1652194330805927936?s=20 https://twitter.com/JosephWen___/status/1648866759058022400?s=20 https://twitter.com/JosephWen___/status/1642202576161771520?s=20 https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
+        "說明": "71集團軍重型第160合成旅 71625部隊 榮譽稱號：攻堅勁旅  1營榮譽稱號：四平營 坦克1連榮譽稱號：田家會英雄連 車牌號：LD13 江蘇省新沂市黃沭路16號  https://x.com/JosephWen___/status/2124532035708747845?a=qmYFAaSoEZpOk8Zz8bY&s=20    https://x.com/JosephWen___/status/2038526464887488740?s=20   https://x.com/JosephWen___/status/1721432645056573587?s=20   https://twitter.com/JosephWen___/status/1671477604321476609?s=20   https://twitter.com/JosephWen___/status/1652194330805927936?s=20 https://twitter.com/JosephWen___/status/1648866759058022400?s=20 https://twitter.com/JosephWen___/status/1642202576161771520?s=20 https://twitter.com/JosephWen___/status/1622138915707834368?s=20&t=KuGL6pdlB5JEWuMdMLAlMQ https://mp.weixin.qq.com/s/a8KXa_hEBq0_-uXluMtRnQ   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%99%86%E5%86%9B%E5%90%88%E6%88%90%E7%AC%AC%E4%B8%80%E5%85%AD%E3%80%87%E6%97%85",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -74124,7 +74584,7 @@
       },
       "properties": {
         "名稱": "中部戰區 大石窩營區",
-        "說明": "82集團軍輕型合成第196旅 66481部隊 別稱：忠誠猛士 榮譽稱號：勢如破竹十九團 摩步十連榮譽稱號：大青山模範守備連（駐於此營區） 車牌號：LZ36   北京市房山區大石窩鎮   https://x.com/JosephWen___/status/2064740097048916352?s=20   https://x.com/JosephWen___/status/1803767874068333008   https://x.com/JosephWen___/status/1783917741847749094 https://x.com/JosephWen___/status/1755606584863113480?s=20 https://twitter.com/JosephWen___/status/1673052927269961728?s=20",
+        "說明": "82集團軍輕型合成第196旅 66481部隊 別稱：忠誠猛士 榮譽稱號：勢如破竹十九團 摩步十連榮譽稱號：大青山模範守備連（駐於此營區） 某連榮譽稱號：鞏固部隊模範紅星警一連、紅三連  車牌號：LZ36   北京市房山區大石窩鎮   https://x.com/JosephWen___/status/2064740097048916352?s=20   https://x.com/JosephWen___/status/1803767874068333008   https://x.com/JosephWen___/status/1783917741847749094 https://x.com/JosephWen___/status/1755606584863113480?s=20 https://twitter.com/JosephWen___/status/1673052927269961728?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -75303,7 +75763,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 東昌基地",
+        "名稱": "北部戰區 東昌營區",
         "說明": "78集團軍輕型第48合成旅  65367部隊  榮譽稱號：先鋒輕騎  車牌號：LB12  吉林省通化市東昌區張家村     https://x.com/JosephWen___/status/1770374646434836640?s=20   https://x.com/JosephWen___/status/1757776147402895631?s=20   https://tv.cctv.com/2023/08/21/VIDEVry64rDTbNCOkhNZeiSn230821.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.3",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -76449,7 +76909,7 @@
         ]
       },
       "properties": {
-        "名稱": "新疆軍區 第十一綜合訓練基地(北)",
+        "名稱": "新疆軍區 第十一綜合訓練基地",
         "說明": "新疆軍區第十一綜合訓練基地 32161部隊  車牌號：LJ72 新疆庫爾勒經濟技術開發區東環路591號   https://x.com/JosephWen___/status/1751985793114190305?s=20   https://x.com/JosephWen___/status/1731011375101800863?s=20   https://x.com/JosephWen___/status/1729694477436989733?s=20   https://x.com/JosephWen___/status/1706205601486028981?s=20    https://tv.cctv.com/2025/11/04/VIDEom6GQOVbHxDBOsjnHKQy251104.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.23",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -76596,7 +77056,7 @@
       },
       "properties": {
         "名稱": "東部戰區 湖濱村營區",
-        "說明": "71集團軍炮兵旅 73101部隊  5營（遠火1營）2連  旅榮譽稱號：太行勁旅  5營（遠火1營）2連榮譽稱號：矢志打贏鋼二連、利劍二連、一等功連  車牌號：LD21  福建省福州市長樂市湖濱村。央視曾於2024年2月15日報導該旅5營（遠火1營）2連PHL-03於春節期間在此開展全要素全流程戰備拉動演練。 央視於2026年5月20日報導顯示，此單位已換裝PHL-191。 https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20   https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://mp.weixin.qq.com/s/hXK86NpH1JSUaS-NlL_v8A          https://mp.weixin.qq.com/s/3yZo5-iYaNBhw1OXAiTF_w?fbclid=IwAR1MdljsvxcUIjHXtkol3DV8qd6mgSsMEgMGt-lNo-52_Isqq1YVOzdYcGE&mibextid=xfxF2i    https://www.bidcenter.com.cn/newscontent-48804959-1.html    https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
+        "說明": "71集團軍炮兵旅 73101部隊  5營（遠火1營）2連  旅榮譽稱號：太行勁旅  5營（遠火1營）2連榮譽稱號：矢志打贏鋼二連、利劍二連、一等功連  車牌號：LD21  福建省福州市長樂市湖濱村。央視曾於2024年2月15日報導該旅5營（遠火1營）2連PHL-03於春節期間在此開展全要素全流程戰備拉動演練。 央視於2026年5月20日報導顯示，此單位已換裝PHL-191。   https://x.com/JosephWen___/status/2057295102444486962?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20    https://x.com/JosephWen___/status/1826499353319452964   https://x.com/JosephWen___/status/1800912171729322411   https://x.com/JosephWen___/status/1800559617258426875   https://x.com/JosephWen___/status/1763101518541271349?s=20   https://x.com/JosephWen___/status/1758130908148932637?s=20   https://x.com/JosephWen___/status/1748209583989149824?s=20 https://x.com/JosephWen___/status/1717200030770311296?s=20 https://twitter.com/JosephWen___/status/1691853473644687452?s=20 https://mp.weixin.qq.com/s/hXK86NpH1JSUaS-NlL_v8A          https://mp.weixin.qq.com/s/3yZo5-iYaNBhw1OXAiTF_w?fbclid=IwAR1MdljsvxcUIjHXtkol3DV8qd6mgSsMEgMGt-lNo-52_Isqq1YVOzdYcGE&mibextid=xfxF2i    https://www.bidcenter.com.cn/newscontent-48804959-1.html    https://tv.cctv.com/2024/07/25/VIDE6CSjQxV5ERw6SAESHWTN240725.shtml?spm=C53074552346.PAqoOHgVGHZg.0.0",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -76930,20 +77390,6 @@
       },
       "properties": {
         "名稱": "北部戰區 黑山屯彈藥庫",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          118.3637284,
-          31.4465636
-        ]
-      },
-      "properties": {
-        "名稱": "東部戰區 四山村基地",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -78711,7 +79157,7 @@
         ]
       },
       "properties": {
-        "名稱": "北部戰區 立業村基地",
+        "名稱": "北部戰區 立業村營區",
         "說明": "78集團軍炮兵旅  65334部隊  車牌號：LB21  榮譽稱號：長白雄獅  6營3連榮譽稱號：董存瑞生前所在連  吉林省四平市鐵東區北山路999號   https://x.com/JosephWen___/status/1894783502828372214    https://tv.cctv.com/2025/05/25/VIDEa9nvGz1HXoyAMQVxjTbn250525.shtml?spm=C52346.PiumOrlYLNUM.E0VXtwLj8YU7.16",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
@@ -82395,7 +82841,7 @@
       },
       "properties": {
         "名稱": "中部戰區 官廳水庫浮橋架設訓場",
-        "說明": "2024年9月5日，央視曾報導82集團軍工兵旅（32141部隊）舟橋分隊自該旅駐地（北京市昌平區陽坊鎮沙陽路12號）移地至此（河北省張家口市懷來縣 官廳水庫一帶）遂行浮橋架設演訓。   https://x.com/JosephWen___/status/1833174072064454923",
+        "說明": "2024年9月5日，央視曾報導82集團軍工兵旅（32141部隊）舟橋分隊自該旅駐地（北京市昌平區陽坊鎮沙陽路12號）移地至此（河北省張家口市懷來縣 官廳水庫一帶）遂行浮橋架設演訓。   https://x.com/JosephWen___/status/2124166908773892435?a=g--0I2PGjuLgdCP8dsk&s=20   https://x.com/JosephWen___/status/1833174072064454923",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -83557,8 +84003,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          103.8746005,
-          30.6145353
+          103.8755232,
+          30.6141752
         ]
       },
       "properties": {
@@ -86083,7 +86529,7 @@
       },
       "properties": {
         "名稱": "東部戰區 海門灣訓場",
-        "說明": "央視《砺剑》於2025年11月27日發布之“20251127 超视距打击”節目前半段搭配「粤航警231/25」顯示：71集團軍炮兵旅（73101部隊）5營曾於2025年8月21日此遂行PHL-03實彈射擊訓練。廣東省揭陽市惠來縣海門灣。   https://x.com/JosephWen___/status/1994805717103215017?s=20  https://www.msa.gov.cn/page/article.do?articleId=4b5a5412-f4d9-4874-8c33-372597cad20c&channelId=1E478D40-9E85-4918-BF12-478B8A19F4A8",
+        "說明": "央視《砺剑》於2025年11月27日發布之“20251127 超视距打击”節目前半段搭配「粤航警231/25」顯示：71集團軍炮兵旅（73101部隊）5營曾於2025年8月21日此遂行PHL-03實彈射擊訓練。廣東省揭陽市惠來縣海門灣。   https://x.com/JosephWen___/status/2111435715481661618?s=20   https://x.com/JosephWen___/status/1994805717103215017?s=20  https://www.msa.gov.cn/page/article.do?articleId=4b5a5412-f4d9-4874-8c33-372597cad20c&channelId=1E478D40-9E85-4918-BF12-478B8A19F4A8",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -86584,7 +87030,7 @@
       },
       "properties": {
         "名稱": "東部戰區 鏡洋鎮陸航場站",
-        "說明": "福建省福州市福清市鏡洋鎮長征村。央視2026年3月16日報導顯示，72集團軍火箭炮兵第1旅（31622部隊）1營2連PHL-191曾於此遂行訓練。     https://x.com/JosephWen___/status/2034099057724104888?s=20",
+        "說明": "福建省福州市福清市鏡洋鎮長征村。央視2026年3月16日報導顯示，72集團軍火箭炮兵第1旅（31622部隊）1營2連PHL-191曾於此遂行訓練。央視於2026年8月1日報導亦顯示71集團軍炮兵旅（73101部隊）曾於此地接裝PHL-191，故有合理理由推測此營區可能全部，或部分設施撥交予東南沿海之遠火部隊使用。    https://x.com/JosephWen___/status/2083774010748285043?s=20    https://x.com/JosephWen___/status/2034099057724104888?s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -87139,21 +87585,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          118.7859869,
-          32.0550916
-        ]
-      },
-      "properties": {
-        "名稱": "32075部隊",
-        "說明": "32075部隊  江蘇省南京市玄武區進香河路22號‌",
-        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           92.2761121,
           28.4321831
         ]
@@ -87233,6 +87664,398 @@
       "properties": {
         "名稱": "新疆軍區 河尾灘地導陣地",
         "說明": "裝備：HQ-16   https://x.com/sfx_ewss/status/2077038523199410644?s=20",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.5012145,
+          32.2596347
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 如皋無人機場站",
+        "說明": "東部戰區陸軍直屬無人偵察機第137旅 31621部隊 裝備：CH-4、BZK-005(不確定單位)   https://x.com/JosephWen___/status/2088333192281645529?s=20    https://x.com/JosephWen___/status/2022258065375182968?s=20 https://x.com/JosephWen___/status/1835703098935058877 https://twitter.com/JosephWen___/status/1628572870204076033?s=20 https://twitter.com/JosephWen___/status/1610561737224515585?s=20&t=NIJk1S9Fl4h4p7pm2n5Alg https://twitter.com/JosephWen___/status/1610323255864487942?s=20&t=DVseKAbSRrKw2mkAoMhGsQ",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.5240935,
+          30.0274949
+        ]
+      },
+      "properties": {
+        "名稱": "西藏軍區 瓦澤營區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.5918097,
+          30.0733609
+        ]
+      },
+      "properties": {
+        "名稱": "西藏軍區 麥巴營區",
+        "說明": "https://x.com/JosephWen___/status/2093596476601729227?s=20",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.8452062,
+          39.9634429
+        ]
+      },
+      "properties": {
+        "名稱": "中部戰區 山海關防空陣地/基地",
+        "說明": "81集團軍防空旅 66109部隊 車牌號：LZ22 註：2026年8月8日曾有防空火炮於此停放集結。",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.7383402,
+          25.4656134
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 南寨營區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.0588188,
+          28.8714859
+        ]
+      },
+      "properties": {
+        "名稱": "永康市民兵訓練基地",
+        "說明": "浙江省永康市黃棠工業區西南工業區二路南   https://x.com/JosephWen___/status/2098697492137447455?s=20      https://baijiahao.baidu.com/s?id=1743690362935829545&wfr=spider&for=pc",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          109.2080794,
+          18.7141319
+        ]
+      },
+      "properties": {
+        "名稱": "桂林聯勤保障中心 樂東綜合倉庫",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.8890479,
+          37.1620262
+        ]
+      },
+      "properties": {
+        "名稱": "新疆軍區 巴格完營區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.888702,
+          37.1671403
+        ]
+      },
+      "properties": {
+        "名稱": "西寧聯勤保障中心 巴格完油庫/鐵路運輸站",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.7750728,
+          32.5456091
+        ]
+      },
+      "properties": {
+        "名稱": "中部戰區 小丁莊訓場(西)",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.790981,
+          25.548242
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 鹽田靶場",
+        "說明": "福建省福州市平潭縣鹽田村",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.7896912,
+          25.5489854
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 鹽田營區(南)",
+        "說明": "福建省福州市平潭縣鹽田村",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.7896521,
+          25.5503495
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 鹽田遠火陣地",
+        "說明": "福建省福州市平潭縣鹽田村",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.7059439,
+          25.4923335
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 建海營區",
+        "說明": "福建省福州市平潭縣先建村",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.7888384,
+          25.5530537
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 鹽田營區(北)",
+        "說明": "福建省福州市平潭縣鹽田村",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.2780566,
+          25.564337
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 安香營區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.7925656,
+          38.3268421
+        ]
+      },
+      "properties": {
+        "名稱": "新疆軍區 喀什訓場",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.4304591,
+          39.3490424
+        ]
+      },
+      "properties": {
+        "名稱": "中央軍委國防動員部 山西省軍區 朔州軍分區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.5130149,
+          36.0885706
+        ]
+      },
+      "properties": {
+        "名稱": "中央軍委國防動員部 山西省軍區 臨汾軍分區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.6029117,
+          37.8350627
+        ]
+      },
+      "properties": {
+        "名稱": "中部戰區 閻家峰營區",
+        "說明": "山西省太原市迎澤區南十方街。此營區至2026年5月止已基本修建完成，但彼時尚未有軍方進駐。",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.9933548,
+          29.5835307
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 牛屁股遠火陣地",
+        "說明": "浙江省寧波市象山縣塗茨鎮牛屁股",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.7688011,
+          23.9146783
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 六鰲鎮遠火陣地",
+        "說明": "福建省漳州市漳浦縣六鰲鎮。央視曾於2026年9月27日和10月10日報導74集團軍炮兵旅（31629部隊）PHL-03分隊至此開展實彈射擊演訓。   https://x.com/JosephWen___/status/2111435715481661618?s=20   https://x.com/JosephWen___/status/2108986700202713565?s=20   https://tv.cctv.com/2026/09/27/VIDEwo5XvWKlqqRXyF7rMa93260927.shtml?spm=C52346.PFFUsJDNPMAY.Ecv1YmkHWv7j.6",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.3904702,
+          38.9819605
+        ]
+      },
+      "properties": {
+        "名稱": "瀋陽聯勤保障中心 薑山子油料倉庫",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.3363189,
+          24.6114308
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 盧青營區",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.4151462,
+          24.6099231
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 石井營區",
+        "說明": "73集團軍炮兵旅（73146部隊）某連  榮譽稱號：海峡前哨神炮連  福建省泉州市南安市石井鎮仙景村景南小區   https://x.com/JosephWen___/status/2114554184058241069?s=20   https://weibo.com/1240246333/Rojwc0Psa?refer_flag=1001030103_    https://mp.weixin.qq.com/s?__biz=Mzg5NjUxODg4MQ==&mid=2248273575&idx=1&sn=c8b0ecea329c1c869cd4651cb7973e9e&chksm=c22ebbc4d652a4b929cfc4efaad0cce81aecde91bccb754c807b1e8cc4e8f02b1210d765d021&scene=27",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.3610326,
+          31.4351979
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 馬褐山訓場",
+        "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.7121774,
+          23.7767045
+        ]
+      },
+      "properties": {
+        "名稱": "東部戰區 紅嶼海島起降訓場",
+        "說明": "央視於2026年11月3日報導顯示，73集團軍陸航旅（73159部隊）於此地遂行海島起降訓練科目。自該旅之漳浦場站啟用以來，由紅嶼、菜嶼、橫嶼等島嶼組成的萊嶼列島便開始作為其海島起降、炸射等科目之訓場至今。    https://x.com/JosephWen___/status/2117502150377107631?a=NlhJqLHIOlojxt4yXhI&s=20",
         "layer": "解放軍陸軍、陸軍防空單位、聯勤保障設施、預備役部隊(部分設施為個人推斷)"
       }
     },
@@ -87322,7 +88145,7 @@
       },
       "properties": {
         "名稱": "火箭軍六十一基地615旅 梅州營區",
-        "說明": "火箭軍六十一基地615旅  96715部隊 裝備： DF-11A(第2個東風-11A旅)、DF -17  廣東省梅州市梅縣區仙湖村\nhttps://x.com/JosephWen___/status/1929036448360997355    https://x.com/JosephWen___/status/1794022393834578209   https://twitter.com/JosephWen___/status/1644650866149064704?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-11%E7%9F%AD%E7%A8%8B%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9   https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-17%E9%AB%98%E8%B6%85%E9%9F%B3%E9%80%9F%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9",
+        "說明": "火箭軍六十一基地615旅  96715部隊 裝備： DF-11A(第2個東風-11A旅)、DF -17  廣東省梅州市梅縣區仙湖村\nhttps://x.com/JosephWen___/status/2108970411291734370?s=20  https://x.com/JosephWen___/status/1929036448360997355    https://x.com/JosephWen___/status/1794022393834578209   https://twitter.com/JosephWen___/status/1644650866149064704?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-11%E7%9F%AD%E7%A8%8B%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9   https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-17%E9%AB%98%E8%B6%85%E9%9F%B3%E9%80%9F%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9",
         "layer": "解放軍火箭軍"
       }
     },
@@ -87441,7 +88264,7 @@
         ]
       },
       "properties": {
-        "名稱": "火箭軍六十二基地625旅 建水基地",
+        "名稱": "火箭軍六十二基地625旅 建水營區",
         "說明": "96725部隊 裝備：裝備：DF-26（有核）車牌號：JN90  雲南省紅河縣建水縣   https://x.com/JosephWen___/status/1735287325922640177?s=20   https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%8C%E5%9F%BA%E5%9C%B0   https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-26%E4%B8%AD%E7%A8%8B%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9",
         "layer": "解放軍火箭軍"
       }
@@ -87457,7 +88280,7 @@
       },
       "properties": {
         "名稱": "火箭軍六十二基地626旅 清遠營區",
-        "說明": "96726部隊 裝備：DF-26(有核)  廣東省清遠市清城區羊咩寮   https://twitter.com/JosephWen___/status/1678349057176252416?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%8C%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-26%E4%B8%AD%E7%A8%8B%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9",
+        "說明": "96726部隊 裝備：DF-26(有核)  廣東省清遠市清城區羊咩寮  https://x.com/JosephWen___/status/2108978911266890112?s=20    https://twitter.com/JosephWen___/status/1678349057176252416?s=20    https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%8C%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E4%B8%9C%E9%A3%8E-26%E4%B8%AD%E7%A8%8B%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9",
         "layer": "解放軍火箭軍"
       }
     },
@@ -89704,7 +90527,7 @@
       },
       "properties": {
         "名稱": "火箭軍參謀部 巡航導彈任務規劃中心",
-        "說明": "96941部隊 https://www.airuniversity.af.edu/Portals/10/CASI/documents/Research/PLARF/2022-10-24%20PLARF%20Organization.pdf",
+        "說明": "96941部隊 https://www.reuters.com/world/asia-pacific/chinese-military-researchers-tap-us-ai-models-train-defence-systems-2026-07-31/   https://www.airuniversity.af.edu/Portals/10/CASI/documents/Research/PLARF/2022-10-24%20PLARF%20Organization.pdf",
         "layer": "解放軍火箭軍"
       }
     },
@@ -92908,7 +93731,7 @@
       },
       "properties": {
         "名稱": "火箭軍六十五基地656旅 河東營區",
-        "說明": "火箭軍六十五基地656旅  96756部隊 裝備：長劍-100（DF-100）山東省臨沂市河東區長春東路 https://x.com/JosephWen___/status/2027455196788564200?s=20   https://x.com/JosephWen___/status/1952747135948009699   https://x.com/JosephWen___/status/1952743972167700946   https://twitter.com/JosephWen___/status/1625325042035986434?s=20&t=WDA0rw4HZXI1UKBzI_XbXw https://x.com/pir34/status/2027997557939405290?s=20  https://weibo.com/1699432410/QDFTjofAN?refer_flag=1001030103_    https://twitter.com/benreuter_IMINT/status/1612141229856415745?s=20&t=y8M_YRxCfJTieU3J2xjE9Q https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E6%9D%B1%E9%A2%A8-31%E6%B4%B2%E9%9A%9B%E5%BD%88%E9%81%93%E5%B0%8E%E5%BD%88 https://www.airuniversity.af.edu/Portals/10/CASI/documents/Research/PLARF/2022-10-24%20PLARF%20Organization.pdf",
+        "說明": "火箭軍六十五基地656旅  96756部隊 裝備：長劍-100（DF-100）山東省臨沂市河東區長春東路 https://x.com/JosephWen___/status/2118022366496526658?a=5nVHKrfVIY8MPtlMtAc&s=20   https://x.com/JosephWen___/status/2027455196788564200?s=20   https://x.com/JosephWen___/status/1952747135948009699   https://x.com/JosephWen___/status/1952743972167700946   https://twitter.com/JosephWen___/status/1625325042035986434?s=20&t=WDA0rw4HZXI1UKBzI_XbXw https://x.com/pir34/status/2027997557939405290?s=20  https://weibo.com/1699432410/QDFTjofAN?refer_flag=1001030103_    https://twitter.com/benreuter_IMINT/status/1612141229856415745?s=20&t=y8M_YRxCfJTieU3J2xjE9Q https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E7%81%AB%E7%AE%AD%E5%86%9B%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E5%9F%BA%E5%9C%B0 https://zh.wikipedia.org/wiki/%E6%9D%B1%E9%A2%A8-31%E6%B4%B2%E9%9A%9B%E5%BD%88%E9%81%93%E5%B0%8E%E5%BD%88 https://www.airuniversity.af.edu/Portals/10/CASI/documents/Research/PLARF/2022-10-24%20PLARF%20Organization.pdf",
         "layer": "解放軍火箭軍"
       }
     },
@@ -93043,6 +93866,34 @@
       },
       "properties": {
         "名稱": "火箭軍 龍尾訓場",
+        "layer": "解放軍火箭軍"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.0319871,
+          39.469991
+        ]
+      },
+      "properties": {
+        "名稱": "火箭軍 吉蘭泰訓練基地 肯德山溝營區",
+        "layer": "解放軍火箭軍"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          108.295974,
+          40.0841149
+        ]
+      },
+      "properties": {
+        "名稱": "火箭軍 鄂爾多斯營區",
         "layer": "解放軍火箭軍"
       }
     },
@@ -95112,6 +95963,21 @@
       "properties": {
         "名稱": "武裝警察部隊工程大學 訓練基地",
         "說明": "https://aistudy.baidu.com/site/wjzsorv8/8cd47d9a-7797-42f3-9306-b902ded71161?qaId=14067133&categoryLv1=%E6%95%99%E8%82%B2%E5%9F%B9%E8%AE%AD&efs=1&ch=54&srcid=10014&source=natural&category=%E6%9C%AC%E7%A7%91&eduFrom=136&botSourceType=46",
+        "layer": "解放軍軍事院校、教育單位"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.6618054,
+          39.5271154
+        ]
+      },
+      "properties": {
+        "名稱": "陸軍航空兵學院 郎坊校區",
+        "說明": "河北省廊坊市安次區愛民西道北側    https://x.com/nuwangzi/status/2116768488878436543?a=jE_Pg1jrhRmR4XMwfBU&s=20",
         "layer": "解放軍軍事院校、教育單位"
       }
     },
