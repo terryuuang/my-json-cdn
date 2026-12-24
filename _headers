@@ -1,5 +1,5 @@
-# Cloudflare Pages 標頭設定。每次部署會自動清除邊緣快取，因此 s-maxage 可以放長；
-# 瀏覽器端的 max-age 保守，避免使用者拿到過期資產。
+# Cloudflare Pages 標頭設定。部署不保證清除自訂網域的邊緣快取，
+# 因此檔名不含版本的程式與樣式不可設定長效 s-maxage。
 
 # GitHub Pages 過去無條件回傳此標頭，其他專案可能跨網域取用這些資料檔。
 /*
@@ -22,11 +22,12 @@
 /static/geojson/*
   Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
 
+# 新版 sw.js 安裝時會預載這些檔案；邊緣若仍送舊檔，舊程式會被鎖進新版離線殼層。
 /static/js/*
-  Cache-Control: public, max-age=3600, s-maxage=2592000
+  Cache-Control: public, max-age=0, must-revalidate
 
 /static/css/*
-  Cache-Control: public, max-age=3600, s-maxage=2592000
+  Cache-Control: public, max-age=0, must-revalidate
 
 /static/assets/*
   Cache-Control: public, max-age=604800, s-maxage=2592000
