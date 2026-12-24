@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
@@ -16,9 +17,21 @@ OUTPUT = Path(__file__).resolve().parents[1] / 'data/mnd_activity.json'
 AGENT = {'User-Agent': 'APEINTEL-Atlas-public-data/0.8.0'}
 
 
+RETRY_DELAYS = (5, 15)
+
+
 def fetch(url):
-    with urlopen(Request(url, headers=AGENT), timeout=30) as response:
-        return response.read().decode('utf-8')
+    # 官網偶爾回 403、5xx 或讀取逾時，稍後重試通常會成功；其他 4xx 直接失敗
+    for delay in (*RETRY_DELAYS, None):
+        try:
+            with urlopen(Request(url, headers=AGENT), timeout=30) as response:
+                return response.read().decode('utf-8')
+        except (URLError, TimeoutError, ConnectionError) as error:
+            permanent = isinstance(error, HTTPError) and error.code < 500 and error.code not in (403, 408, 429)
+            if permanent or delay is None:
+                raise
+            print(f'Retrying in {delay}s after {error!r}: {url}')
+            time.sleep(delay)
 
 
 class ReportParser(HTMLParser):
@@ -82,10 +95,13 @@ def parse_report(html, url):
         aircraft = 0
     if vessels is None and '未偵獲共艦' in text:
         vessels = 0
-    if aircraft is None or vessels is None:
+    # 通報可能完全不提某一類（例如只列共艦），此時記為 null 而非 0；
+    # 有提到卻讀不出數字代表格式改變，兩類皆無代表不是通報內容，都必須失敗
+    unreadable = (aircraft is None and '共機' in text) or (vessels is None and '共艦' in text)
+    if unreadable or (aircraft is None and vessels is None):
         raise ValueError(f'Missing aircraft or vessel total: {url}')
     crossings = number(r'[（(][^）)]*(?:逾越|越過|進入)[^）)]*?([\d,]+)架')
-    if crossings is not None and crossings > aircraft:
+    if crossings is not None and (aircraft is None or crossings > aircraft):
         raise ValueError(f'Inconsistent aircraft totals: {url}')
     return {
         'date': end, 'periodStart': start, 'periodEnd': end,

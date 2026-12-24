@@ -123,10 +123,24 @@
     } catch (_) { return null; }
   }
 
+  // 通報可能只提到共機或共艦其中一類；未提及的為 null，不可視為 0
+  function isReportRow(row) {
+    const counts = [row.aircraft, row.vessels];
+    return /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
+      counts.every(count => count === null || (Number.isInteger(count) && count >= 0)) &&
+      counts.some(count => count !== null);
+  }
+
+  // 合計只加總有數字的日數，並註明未提供的日數
+  function summarizeCounts(rows, key, unit) {
+    const known = rows.filter(row => row[key] !== null);
+    const total = `${known.reduce((sum, row) => sum + row[key], 0)} ${unit}`;
+    return known.length === rows.length ? total : `${total}（${rows.length - known.length} 日未提供）`;
+  }
+
   function renderReport(data) {
     if (!Array.isArray(data.reports) || !data.reports.length) throw new Error('沒有可用通報');
-    const reports = data.reports.filter(row => /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
-      Number.isInteger(row.aircraft) && row.aircraft >= 0 && Number.isInteger(row.vessels) && row.vessels >= 0);
+    const reports = data.reports.filter(isReportRow);
     if (!reports.length) throw new Error('通報格式不符');
     content.replaceChildren();
     const latest = reports[0];
@@ -190,7 +204,7 @@
     function renderHistory() {
       const cutoff = Date.parse(`${latest.date}T00:00:00Z`) - (Number(range.value) - 1) * 86400000;
       const rows = reports.filter(row => Date.parse(`${row.date}T00:00:00Z`) >= cutoff);
-      history.replaceChildren(node('p', `以最新通報日回溯 · ${rows.length} 日有資料；共機 ${rows.reduce((sum, row) => sum + row.aircraft, 0)} 架次、共艦 ${rows.reduce((sum, row) => sum + row.vessels, 0)} 艘次。缺日不計為零。`));
+      history.replaceChildren(node('p', `以最新通報日回溯 · ${rows.length} 日有資料；共機 ${summarizeCounts(rows, 'aircraft', '架次')}、共艦 ${summarizeCounts(rows, 'vessels', '艘次')}。缺日不計為零。`));
       const table = node('table');
       table.append(node('caption', '每日通報（點日期查看當日資料）'));
       const head = node('tr');
@@ -394,5 +408,5 @@
       content.replaceChildren(node('p', navigator.onLine ? '資料暫時無法載入，請按「更新」重試。' : '目前離線，請連線後再更新資料。'));
     } finally { clearTimeout(timer); }
   }
-  window.OsintData = { open, close, parseCsv, parseSheetRows };
+  window.OsintData = { open, close, parseCsv, parseSheetRows, isReportRow, summarizeCounts };
 })();

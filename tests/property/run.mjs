@@ -1050,6 +1050,22 @@ function loadOsintData() {
   return ctx.window.OsintData;
 }
 
+await property('MND: 未提及的類別保留為 null，合計只加總有數字的日數並註明缺漏', { iterations: 200 }, (r) => {
+  const { isReportRow, summarizeCounts } = loadOsintData();
+  const count = () => r.pick([null, 0, r.int(1, 90)]);
+  const rows = Array.from({ length: r.int(1, 30) }, () => ({ date: '2026-12-21', aircraft: count(), vessels: count() }));
+  for (const row of rows) {
+    assert(isReportRow(row) === (row.aircraft !== null || row.vessels !== null), '至少一類有數字才是有效通報');
+  }
+  for (const bad of [-1, 1.5, '3', undefined, NaN]) {
+    assert(!isReportRow({ date: '2026-12-21', aircraft: bad, vessels: 5 }), '非法數值不應視為未提供 ' + bad);
+  }
+  const known = rows.map(row => row.aircraft).filter(n => n !== null);
+  const missing = rows.length - known.length;
+  const expected = known.reduce((a, b) => a + b, 0) + ' 架次' + (missing ? '（' + missing + ' 日未提供）' : '');
+  assert(summarizeCounts(rows, 'aircraft', '架次') === expected, '合計或缺漏日數錯誤');
+});
+
 const gvQuote = s => `"${String(s).replace(/"/g, '""')}"`;
 
 await property('SHEET: 空 C 欄列永不變成 0 架次（Number("")===0 陷阱）；合法列逐筆等值保留（缺日不計為零）', { iterations: 200 }, (r) => {

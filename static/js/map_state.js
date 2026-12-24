@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月24日',
+    description: 'v0.8.9：國防部通報未載明共機或共艦時仍顯示當日資料，並標示為未提供。'
+  },
+  {
+    date: '2026年12月24日',
     description: 'v0.8.8：確保更新後載入最新程式，修正部分裝置仍無法點擊線段開啟資訊視窗的問題。'
   },
   {

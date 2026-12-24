@@ -1,6 +1,8 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest import mock
+from urllib.error import HTTPError
 
 spec = importlib.util.spec_from_file_location('mnd', Path(__file__).resolve().parents[1] / 'scripts/update_mnd_activity.py')
 mnd = importlib.util.module_from_spec(spec)
@@ -33,6 +35,17 @@ class ReportParsingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.report('<p>共機2架（進入空域共3架）、共艦1艘</p>')
 
+    def test_unmentioned_category_is_null_but_unreadable_count_fails(self):
+        row = self.report('<p>偵獲共艦5艘及公務船1艘，持續在臺海周邊活動。中共空飄氣球計偵獲1顆。</p>')
+        self.assertIsNone(row['aircraft'])
+        self.assertEqual((row['vessels'], row['officialShips']), (5, 1))
+        row = self.report('<p>偵獲共機3架次。</p>')
+        self.assertEqual(row['aircraft'], 3)
+        self.assertIsNone(row['vessels'])
+        for body in ('共機若干架次、共艦5艘', '共機3架次、共艦若干', '公務船1艘'):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                self.report(f'<p>{body}</p>')
+
     def test_external_images_are_not_republished(self):
         row = self.report('<p>共機1架、共艦1艘</p><img src="https://example.com/tracker"><img src="/NewUpload/report.jpg">')
         self.assertEqual(row['imageUrl'], 'https://www.mnd.gov.tw/NewUpload/report.jpg')
@@ -55,6 +68,27 @@ class ReportParsingTests(unittest.TestCase):
             mnd.parse_report(
                 '<div class="maincontent"><p>115年12月10日6時至115年12月9日6時，共機5架次、共艦2艘次。</p></div>',
                 'https://www.mnd.gov.tw/news/plaact/87779')
+
+
+class FetchTests(unittest.TestCase):
+    def run_fetch(self, *outcomes):
+        with mock.patch.object(mnd, 'urlopen', side_effect=outcomes) as opened, \
+                mock.patch.object(mnd.time, 'sleep'), mock.patch('builtins.print'):
+            try:
+                return mnd.fetch('https://www.mnd.gov.tw/'), opened.call_count
+            except Exception as error:
+                return error, opened.call_count
+
+    def test_transient_errors_are_retried_and_permanent_ones_are_not(self):
+        def http(code):
+            return HTTPError('https://www.mnd.gov.tw/', code, 'error', {}, None)
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = '通報'.encode()
+        self.assertEqual(self.run_fetch(http(403), TimeoutError(), ok), ('通報', 3))
+        error, calls = self.run_fetch(http(403), http(403), http(403))
+        self.assertEqual((error.code, calls), (403, 3))
+        error, calls = self.run_fetch(http(404))
+        self.assertEqual((error.code, calls), (404, 1))
 
 
 if __name__ == '__main__':
