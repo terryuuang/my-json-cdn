@@ -22,9 +22,8 @@
 
     try {
       // 繁體（台灣）→ 簡體（中國大陸）
+      // 反向的簡轉繁字典等 simplified2Traditional 第一次用到才建，縮短單次佔用
       t2sConverter = OpenCC.Converter({ from: 'tw', to: 'cn' });
-      // 簡體（中國大陸）→ 繁體（台灣）
-      s2tConverter = OpenCC.Converter({ from: 'cn', to: 'tw' });
       return true;
     } catch (error) {
       console.error('[Search] OpenCC 初始化失敗:', error);
@@ -71,8 +70,10 @@
   function simplified2Traditional(text) {
     if (!text) return '';
 
-    if (s2tConverter) {
+    if (t2sConverter) {
       try {
+        // 簡體（中國大陸）→ 繁體（台灣）
+        s2tConverter ||= OpenCC.Converter({ from: 'cn', to: 'tw' });
         return s2tConverter(text);
       } catch (error) {
         console.error('[Search] OpenCC 轉換錯誤:', error);
@@ -223,8 +224,8 @@
   //
   // 每次敲鍵盤都做上萬次 OpenCC 轉換是搜尋輸入卡頓的根源（v0.8.0 前每次
   // 按鍵 6,678 個點位 × 每個欄位都轉換一次，實測 ~11ms/按鍵）。改为：
-  //   1. 資料載入後建立一次索引——每個欄位只做一次「小寫＋繁轉簡」正規化
-  //      （全量 ~53ms，在載入尾端的 requestIdleCallback 做）；
+  //   1. 地圖就緒後建立一次索引——每個欄位只做一次「小寫＋繁轉簡」正規化
+  //      （由 prepareSearchIndexWhenIdle 切成小段，不佔住主執行緒）；
   //   2. 每次按鍵只正規化「查詢字串」一次，之後是純 includes() 掃描；
   //   3. OpenCC 延後載入完成時自動重建索引，語意（繁簡通配）完全不變。
   // ==========================================================
@@ -239,32 +240,54 @@
   let searchIndex = null;   // { source, entries, converted }
   let indexWanted = null;   // 尚未建立（等 OpenCC）時記下要索引的陣列
 
-  // entries: [{ feature, coords, displayName, layer, fields: {field: 正規化字串}, all }]
+  // { feature, coords, displayName, layer, fields: {field: 正規化字串}, all }；不可搜尋者為 null
+  function buildSearchEntry(feature) {
+    if (!feature.properties || feature.geometry?.type !== 'Point') return null;
+    if (!feature.geometry.coordinates?.slice(0, 2).every(Number.isFinite)) return null;
+    const fields = Object.create(null);
+    let all = '';
+    for (const field of SEARCH_INDEX_FIELDS) {
+      const value = feature.properties[field];
+      if (!value) continue;
+      const normalized = normalizeForSearch(value);
+      fields[field] = normalized;
+      all += normalized + '\u0000';
+    }
+    return {
+      feature,
+      coords: feature.geometry.coordinates,
+      displayName: feature.properties['名稱'] || feature.properties.name || '未命名',
+      layer: feature.properties.layer || '未分類',
+      fields,
+      all
+    };
+  }
+
   function buildSearchIndex(features) {
     const converted = t2sConverter !== null;
+    return { source: features, entries: features.map(buildSearchEntry).filter(Boolean), converted };
+  }
+
+  // 等 OpenCC 就緒後才分段建立索引，每段約 8ms，讓點擊與拖曳能插隊。
+  // 全部完成才換上 searchIndex；在那之前搜尋走逐筆路徑，結果相同
+  async function prepareSearchIndexWhenIdle(features) {
+    indexWanted = features;
+    await ensureOpenCC();
+    const converted = t2sConverter !== null;
     const entries = [];
-    for (const feature of features) {
-      if (!feature.properties || feature.geometry?.type !== 'Point') continue;
-      if (!feature.geometry.coordinates?.slice(0, 2).every(Number.isFinite)) continue;
-      const fields = Object.create(null);
-      let all = '';
-      for (const field of SEARCH_INDEX_FIELDS) {
-        const value = feature.properties[field];
-        if (!value) continue;
-        const normalized = normalizeForSearch(value);
-        fields[field] = normalized;
-        all += normalized + '\u0000';
-      }
-      entries.push({
-        feature,
-        coords: feature.geometry.coordinates,
-        displayName: feature.properties['名稱'] || feature.properties.name || '未命名',
-        layer: feature.properties.layer || '未分類',
-        fields,
-        all
+    for (let i = 0; i < features.length;) {
+      await new Promise(resolve => {
+        if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 500 });
+        else setTimeout(resolve, 16);
       });
+      if (indexWanted !== features) return; // 已換成另一份資料
+      const until = performance.now() + 8;
+      do {
+        const entry = buildSearchEntry(features[i++]);
+        if (entry) entries.push(entry);
+      } while (i < features.length && performance.now() < until);
     }
-    return { source: features, entries, converted };
+    searchIndex = { source: features, entries, converted };
   }
 
   // 資料載入後呼叫；OpenCC 尚未載入時先以原文建索引，載入完成後自動重建
@@ -467,6 +490,8 @@
     searchCombined,
     highlightMatch,
     prepareSearchIndex,
+    prepareSearchIndexWhenIdle,
+    ensureOpenCC,
     // 提供 OpenCC 狀態檢查
     isOpenCCReady: () => t2sConverter !== null
   };

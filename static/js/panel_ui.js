@@ -58,6 +58,7 @@ async function copyTextToClipboard(text) {
     } else if (window.Notes && typeof window.Notes.showToast === 'function') {
       window.Notes.showToast('網址已複製');
     }
+    return true;
   } catch (error) {
     console.error('[Map] 複製網址失敗:', error);
     if (window.IslandActivity) {
@@ -65,6 +66,7 @@ async function copyTextToClipboard(text) {
     } else if (window.Notes && typeof window.Notes.showToast === 'function') {
       window.Notes.showToast('複製網址失敗', 'error');
     }
+    return false;
   }
 }
 
@@ -80,7 +82,8 @@ async function copyCurrentUrl() {
   await copyTextToClipboard(url);
 }
 
-// 「分享目前畫面」按鈕：完整重建分享連結並複製
+// 「分享目前畫面」按鈕：完整重建分享連結並複製。
+// 只有走剪貼簿時才回傳成敗（布林值），系統分享選單自有回饋
 async function shareCurrentView() {
   const url = buildShareUrl();
   if (navigator.share) {
@@ -91,12 +94,17 @@ async function shareCurrentView() {
       if (error.name === 'AbortError') return;
     }
   }
-  await copyTextToClipboard(url);
+  return copyTextToClipboard(url);
 }
 
 // 手機版的半透明遮罩：面板展開時蓋住地圖，點一下即可關閉（#panelBackdrop 的 onclick）
 function setPanelBackdrop(visible) {
   document.getElementById('panelBackdrop')?.classList.toggle('show', visible);
+}
+
+// 面板版型必須與樣式表的斷點一致；用 UA 判斷會讓橫放的手機套到桌面版型卻少了 hidden，面板關不掉
+function isMobileLayout() {
+  return window.matchMedia('(max-width: 768px)').matches;
 }
 
 // 隱藏/顯示控制面板
@@ -107,7 +115,7 @@ function closeControlPanel() {
 
   panel.classList.remove('show-mobile');
   setPanelBackdrop(false);
-  if (isMobileDevice()) {
+  if (isMobileLayout()) {
     panel.classList.remove('hidden');
   } else {
     panel.classList.add('hidden');
@@ -126,7 +134,7 @@ function togglePanel() {
     window.map.closePopup();
   }
 
-  if (isMobileDevice()) {
+  if (isMobileLayout()) {
     // 手機版使用 show-mobile class
     panel.classList.toggle('show-mobile');
     const open = panel.classList.contains('show-mobile');
@@ -156,12 +164,12 @@ let panelLayoutIsMobile = null;
 
 // 初始化面板顯示狀態
 function initializePanelState() {
-  panelLayoutIsMobile = isMobileDevice();
+  panelLayoutIsMobile = isMobileLayout();
   const panel = document.getElementById('controlPanel');
   const mobileHint = document.getElementById('mobileHint');
   const toggleBtn = document.querySelector('.toggle-panel:not(.toggle-panel-mobile)');
 
-  if (isMobileDevice()) {
+  if (isMobileLayout()) {
     // 手機版預設隱藏
     panel.classList.remove('show-mobile');
     setPanelBackdrop(false);
@@ -188,7 +196,7 @@ function initializePanelState() {
 
 // 監聽視窗大小變化
 function handleResize() {
-  const mobile = isMobileDevice();
+  const mobile = isMobileLayout();
   // 軟鍵盤、網址列與同一版型內旋轉不應重新打開面板並遮住搜尋。
   if (mobile === panelLayoutIsMobile) return;
   closeControlPanel();

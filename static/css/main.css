@@ -1655,17 +1655,18 @@ select.input-field:hover{
     gap: 16px;
     box-sizing: border-box;
     padding: 24px;
-    background: var(--color-surface-solid, #f8fafc);
-    color: var(--color-label, #0f172a);
+    /* 與 iOS 啟動圖、manifest 的 background_color 同色，啟動到載入之間不閃色 */
+    background: #30404a;
+    color: #f1f5f7;
     text-align: center;
 }
-.loading .app-loading-mark{ width: 64px; height: 64px; margin: 0; border-radius: 16px; }
+.loading .app-loading-mark{ width: 148px; height: 148px; margin: 0; }
 .loading strong{ font-size: 15px; font-weight: 600; letter-spacing: .08em; }
-.loading > div{ font-size: 13px; color: var(--color-label-secondary, #64748b); }
-.loading progress{ width: 160px; height: 4px; border: 0; border-radius: 4px; overflow: hidden; accent-color: #176f69; }
-.loading progress::-webkit-progress-bar{ background: var(--color-separator, #e2e8f0); border-radius: 4px; }
-.loading progress::-webkit-progress-value{ background: #176f69; border-radius: 4px; }
-.loading progress::-moz-progress-bar{ background: #176f69; border-radius: 4px; }
+.loading > div{ font-size: 13px; color: #b9c8d0; }
+.loading progress{ width: 160px; height: 4px; border: 0; border-radius: 4px; overflow: hidden; background: #ffffff26; accent-color: #6cc9be; }
+.loading progress::-webkit-progress-bar{ background: #ffffff26; border-radius: 4px; }
+.loading progress::-webkit-progress-value{ background: #6cc9be; border-radius: 4px; }
+.loading progress::-moz-progress-bar{ background: #6cc9be; border-radius: 4px; }
 
 /* 隱藏控制面板的按鈕（統一樣式，與 control-panel 同一套毛玻璃語言） */
 .toggle-panel{

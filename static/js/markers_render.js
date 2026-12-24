@@ -298,8 +298,18 @@ function buildFeaturePopupParts(feature) {
 function addMarkersForFeatures(features, targetCoords = null, selectedLayer = null, radiusKm = null) {
   // 優化：分批載入標記以提升效能
   const featuresToShow = features || [];
-  const batchSize = isMobileDevice() ? 50 : 100;
+  const mobile = isMobileDevice();
+  const batchSize = mobile ? 50 : 100;
   let currentBatch = 0;
+  // 尺寸選項整輪只算一次：讀 innerWidth 會強制重算版面，而每加入一個標記版面就失效一次，
+  // 逐點計算曾佔掉開站近三分之一的主執行緒時間。實際尺寸仍由 popupopen 依當下視窗重算。
+  const popupOptions = { className: 'custom-popup', ...popupSizeOptions() };
+  if (mobile) {
+    Object.assign(popupOptions, {
+      autoPan: true, autoPanPadding: [10, 10], closeButton: true,
+      keepInView: true, autoClose: false, closeOnEscapeKey: true
+    });
+  }
 
   const addMarkersBatch = () => {
     const start = currentBatch * batchSize;
@@ -339,16 +349,8 @@ function addMarkersForFeatures(features, targetCoords = null, selectedLayer = nu
           mainHtml += parts.linksHtml + parts.notesHtml;
           const popupContent = `${parts.headerHtml}<div class="popup-split">${parts.satHtml}<div class="popup-split-main">${mainHtml}</div></div>`;
 
-          const popupOptions = { className: 'custom-popup', ...popupSizeOptions() };
-          if (isMobileDevice()) {
-            popupOptions.autoPan = true;
-            popupOptions.autoPanPadding = [10, 10];
-            popupOptions.closeButton = true;
-            popupOptions.keepInView = true;
-            popupOptions.autoClose = false;
-            popupOptions.closeOnEscapeKey = true;
-          }
-          layer.bindPopup(popupContent, popupOptions);
+          // popupopen 會改寫各 popup 自己的尺寸，因此每個標記都要有獨立的一份
+          layer.bindPopup(popupContent, { ...popupOptions });
           if (parts.equipmentText && window.equipmentParser) {
             // 延後到使用者實際打開 popup 時才觸發 Wikipedia 查詢，避免大範圍搜尋時
             // 一次對數十個 marker 同時發出網路請求（processEquipmentAsync 內部仍有

@@ -291,6 +291,18 @@ async function performSearch({ online = false } = {}) {
     const options = { searchFields: ['名稱', 'name', '說明', 'layer'], maxResults: isMobileDevice() ? 20 : 50 };
     const local = window.searchUtils.searchFeatures(allFeatures, query, options);
     displaySearchResults([...catalog, ...local], query);
+    // 開站後立刻搜尋時繁簡字典可能還沒到：先顯示原文結果，字典就緒後補上漏掉的項目
+    if (!window.searchUtils.isOpenCCReady()) {
+      const ready = window.searchUtils.ensureOpenCC();
+      await (online ? Promise.race([ready, new Promise(resolve => setTimeout(resolve, 2000))]) : ready);
+      if (currentRequestId !== searchRequestId) return;
+      const freshCatalog = getSearchCatalog(query);
+      const fresh = window.searchUtils.searchFeatures(allFeatures, query, options);
+      if (freshCatalog.length !== catalog.length || fresh.length !== local.length) {
+        catalog.splice(0, catalog.length, ...freshCatalog);
+        displaySearchResults([...catalog, ...fresh], query);
+      }
+    }
     // Nominatim 不支援自動完成；只有使用者明確送出才查詢外部地名。
     if (online && navigator.onLine) {
       const results = await window.searchUtils.searchCombined(allFeatures, query, { ...options, includeNominatim: true, nominatimMaxResults: 5 });

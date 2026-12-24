@@ -16,6 +16,7 @@ showLoading();
 try {
     // 初始化地圖
     initializeMap();
+    window.MobileUI?.attachMap(map);
     // 工具已在 initializeMap 內初始化
     
     // 初始化面板狀態（手機版預設隱藏）
@@ -59,11 +60,9 @@ try {
     allFeatures = geojsonData.features;
     layerIndex = buildLayerIndex(allFeatures);
     // 搜尋索引：一次正規化（含繁簡轉換），之後每次按鍵只做純字串掃描。
-    // 空閒時建立；使用者在建立完成前開始打字會走原本的逐筆比對路徑，結果不變
+    // 等地圖可操作後才在背景分段建立；完成前開始打字會走逐筆比對路徑
     if (window.searchUtils) {
-      const buildIndex = () => window.searchUtils.prepareSearchIndex(allFeatures);
-      if ('requestIdleCallback' in window) requestIdleCallback(buildIndex, { timeout: 2000 });
-      else setTimeout(buildIndex, 300);
+      setTimeout(() => window.searchUtils.prepareSearchIndexWhenIdle(allFeatures), 1500);
     }
 
     const hasAisSnapshot = window.AISSnapshot && typeof window.AISSnapshot.hasAisHash === 'function'
@@ -100,6 +99,7 @@ try {
     
     // 延後初始化繪圖工具（不影響地圖資料顯示）
     requestAnimationFrame(() => {
+      window.MobileUI?.setupDrawToggle();
       setupMapTools();
       if (window.PLATheater) window.PLATheater.init(map);
       if (window.ADIZ) window.ADIZ.init(map);
@@ -127,6 +127,9 @@ try {
     if (!map) {
     initializeMap();
     }
+} finally {
+    // 首次造訪的離線預載排在地圖之後（見 pwa.js），不與主資料搶頻寬
+    window.dispatchEvent(new Event('atlas-ready'));
 }
 }
 

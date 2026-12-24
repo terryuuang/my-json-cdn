@@ -16,79 +16,81 @@
   background: var(--color-surface);
   color: var(--color-label);
   box-shadow: var(--shadow-md);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
   font: 600 14px/1.3 system-ui, sans-serif;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-.app-launcher img { border-radius: 50%; }
+.app-launcher img { border-radius: 7px; }
 .app-launcher.is-offline::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #be741c; }
+/* 面板與遮罩都不用 backdrop-filter：底下是持續變動的地圖，模糊會讓每次開關都重算整個畫面。 */
 .app-sheet {
+  --app-group: #ffffff;
+  --app-tint: #176f69;
+  --app-pressed: #e6eef0;
+  --app-danger: #c62828;
   padding: 0;
-  border: 1px solid var(--color-panel-border);
-  border-radius: 28px;
+  border: 0;
+  border-radius: 20px;
   width: min(440px, calc(100vw - 32px));
   max-height: calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  background: var(--color-bg, #f8fafc);
+  background: #f1f5f7;
   color: var(--color-label);
-  box-shadow: 0 24px 100px #0006;
+  box-shadow: 0 12px 40px #0004;
   overflow: hidden;
   overscroll-behavior: contain;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-user-select: text;
   user-select: text;
 }
-.app-sheet::backdrop { background: #09121d70; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-.app-sheet[open] { animation: app-appear 180ms ease-out; }
-.app-sheet-body { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
-.app-loading-mark { display: block; margin: 0 auto 16px; border-radius: 16px; }
-.app-close {
-  z-index: 2;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid #ffffff30;
-  background: #182631c9;
-  color: white;
-  cursor: pointer;
-}
-.app-art { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #30404a; }
-.app-sheet-content { padding: 24px; }
-.app-eyebrow { color: var(--color-label-secondary); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
-.app-sheet h1 { font-size: clamp(23px, 6vw, 29px); line-height: 1.25; letter-spacing: -.025em; margin: 10px 0; }
-.app-sheet h2 { margin: 0 0 12px; font-size: 15px; font-weight: 650; }
-.app-sheet p { font-size: 13px; line-height: 1.7; color: var(--color-label-secondary); }
-.app-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.app-badges span { font-size: 11px; padding: 5px 9px; border: 1px solid var(--color-separator); border-radius: 20px; }
-.app-badges .is-offline { color: var(--color-danger); }
-.app-sheet button { font-family: inherit; font-size: 14px; touch-action: manipulation; }
-.app-primary { display: block; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 14px; background: #176f69; color: white; font-weight: 650; cursor: pointer; }
-.app-card { padding: 18px; margin-top: 20px; border: 1px solid var(--color-separator); border-radius: 18px; background: var(--color-surface); }
-.app-card strong { font-size: 13px; }
-.app-card p:last-of-type { margin-bottom: 8px; }
-.app-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.app-actions button { padding: 10px; min-height: 48px; border: 1px solid var(--color-separator); border-radius: 14px; color: var(--color-label); background: var(--color-surface); cursor: pointer; }
-.app-text-button { min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--color-accent); cursor: pointer; }
-.app-sheet .app-version { text-align: center; font-size: 11px; margin: 20px 0 0; }
-.app-sheet button:active, .app-launcher:active { transform: scale(.97); }
-.app-sheet button:disabled { opacity: .55; cursor: wait; }
-.app-sheet :focus-visible, .app-launcher:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+/* display 只能寫在 [open]，否則會蓋掉瀏覽器對關閉中 dialog 的隱藏 */
+.app-sheet[open] { display: flex; flex-direction: column; animation: app-appear 180ms ease-out; }
+.app-sheet::backdrop { background: #09121d8c; }
+.app-header { flex: none; display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; }
+.app-heading { flex: 1; min-width: 0; }
+.app-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 16px 20px; }
+.app-sheet .app-sheet-body > * + * { margin-top: 12px; }
+.app-close { flex: none; align-self: flex-start; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--color-label); }
+.app-art { flex: none; width: 72px; height: 72px; border-radius: 16px; background: #424e56; }
+.app-art .ape { display: block; width: 100%; height: 100%; }
+.app-sheet h1 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
+.app-sheet h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; font-weight: 650; }
+.app-sheet p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--color-label-secondary); }
+.app-sheet .app-status { display: flex; flex-wrap: wrap; column-gap: 10px; margin-top: 2px; font-size: 12px; }
+.app-status .is-offline { color: var(--app-danger); font-weight: 600; }
+.app-group { padding: 14px 16px; border-radius: 14px; background: var(--app-group); }
+.app-group strong { font-size: 13px; }
+.app-group p + p { margin-top: 8px; }
+.app-update { outline: 2px solid var(--app-tint); outline-offset: -2px; }
+.app-update .app-primary { margin-top: 12px; }
+.app-sheet button { font-family: inherit; font-size: 15px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease-out; }
+.app-primary { display: block; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 14px; background: #176f69; color: white; font-weight: 650; }
+.app-sheet .app-help { padding: 0 4px; color: var(--color-label); }
+.app-rows { padding: 0; overflow: hidden; }
+.app-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 10px 16px; border: 0; background: transparent; color: var(--color-label); text-align: left; }
+.app-row + .app-row { border-top: 1px solid var(--color-separator); }
+.app-row i { font-size: 17px; color: var(--app-tint); }
+.app-row small { margin-left: auto; font-size: 13px; color: var(--color-label-secondary); }
+.app-row[aria-busy="true"] i { animation: app-spin 900ms linear infinite; }
+.app-text-button { display: block; min-height: 44px; margin: 4px 0 -10px -8px; padding: 8px; border: 0; border-radius: 10px; background: transparent; color: var(--app-danger); }
+/* 按下立即變色，放開才淡出：回饋不等動畫 */
+.app-sheet button:active { transition-duration: 0s; background-color: var(--app-pressed); }
+.app-sheet .app-primary:active { background-color: #0f534e; }
+.app-launcher:active { transform: scale(.97); }
+.app-sheet button:disabled { opacity: .6; cursor: wait; }
+.app-sheet :focus-visible, .app-launcher:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.app-rows :focus-visible { outline-offset: -3px; border-radius: 14px; }
 .app-feedback, .app-offline { position: fixed; z-index: 10000; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 10px 16px; box-sizing: border-box; border: 1px solid #ffffff30; border-radius: 14px; background: #263842f2; color: white; font: 13px/1.5 system-ui, sans-serif; text-align: center; pointer-events: none; }
 .app-feedback { bottom: calc(86px + env(safe-area-inset-bottom)); }
 .app-offline { top: calc(65px + env(safe-area-inset-top)); font-size: 11px; }
 /* A modal's top layer also contains its own status feedback. */
 .app-sheet .app-feedback { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); }
-[hidden].app-primary, [hidden].app-update, [hidden].app-offline, [hidden].app-feedback { display: none; }
+[hidden].app-primary, [hidden].app-help, [hidden].app-update, [hidden].app-offline, [hidden].app-feedback { display: none; }
+@keyframes app-spin { to { transform: rotate(360deg); } }
 @keyframes app-appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 768px) {
-  .app-sheet { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - 12px); border-radius: 28px 28px 0 0; border-bottom: 0; }
-  .app-sheet-content { padding: 22px max(22px, env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
-  .app-art { max-height: 210px; object-position: center 55%; }
+  .app-sheet { margin: auto 0 0; width: 100%; max-width: none; max-height: calc(100dvh - env(safe-area-inset-top) - 12px); border-radius: 20px 20px 0 0; }
+  .app-sheet-body { padding: 2px max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
   .control-panel { top: calc(8px + env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overscroll-behavior: contain; }
   .toggle-panel.toggle-panel-mobile { top: calc(10px + env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); min-width: 44px; min-height: 44px; }
   .leaflet-top { top: env(safe-area-inset-top); }
@@ -100,14 +102,15 @@
   .leaflet-control-zoom a { min-width: 44px; min-height: 44px; display: grid !important; place-items: center; }
   input, textarea, select { font-size: max(16px, 1rem); }
 }
-@media (prefers-color-scheme: dark) { .app-sheet { background: #17232d; } }
-@media (prefers-reduced-motion: reduce) { .app-sheet[open] { animation: none; } .app-sheet button:active, .app-launcher:active { transform: none; } }
+@media (prefers-color-scheme: dark) { .app-sheet { --app-group: #202f3a; --app-tint: #6cc9be; --app-pressed: #2c3e4a; --app-danger: #ff8a80; background: #17232d; } }
+@media (prefers-reduced-motion: reduce) { .app-sheet[open], .app-row[aria-busy="true"] i { animation: none; } .app-launcher:active { transform: none; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .app-launcher, .app-card, .app-actions button { background: var(--color-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .app-sheet::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: #09121dcc; }
+  .app-launcher { background: var(--color-surface-solid); }
+  .app-sheet::backdrop { background: #09121dcc; }
 }
 
 .app-launcher.has-update::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
+.app-changelog-history { margin-bottom: -8px; }
 .app-changelog-history summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; font-weight: 600; }
 .app-changelog-history summary::after { content: "+"; margin-left: auto; }
 .app-changelog-history[open] summary::after { content: "−"; }
@@ -121,3 +124,44 @@
 .app-changelog-entry:first-child { border-top: 0; padding-top: 4px; }
 .app-changelog-entry time { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--color-label); }
 .app-sheet .app-changelog-entry p { margin: 0; overflow-wrap: anywhere; }
+
+/* 標誌動畫：看地圖的猩猩。只動 transform／opacity；座標即 SVG 的 viewBox 座標。
+   載入畫面與 App 面板隱藏時是 display:none，動畫自動停止。 */
+.ape :is(.ape-head, .ape-hand) { transform-box: view-box; transform-origin: 700px 470px; }
+.ape .ape-node { transform-box: fill-box; transform-origin: center; }
+/* 開場：封面朝上的地圖翻開，等高線畫出、節點與放大鏡就位 */
+.ape-leaf { animation: ape-unfold .8s .1s both; }
+.ape-cover { animation: ape-cover .8s .1s step-end both; }
+.ape-flap { transform-box: view-box; transform-origin: 200px 408px; animation: ape-flap .35s .55s ease-out both; }
+.ape-contours path { stroke-dasharray: 1; animation: ape-draw .7s .7s ease-out both; }
+.ape-net { animation: ape-show .3s 1s both; }
+.ape-lens { animation: ape-show .3s 1.1s both; }
+.ape-head { animation: ape-read 5.6s ease-in-out infinite; }
+.ape-pupil { animation: ape-gaze 5.6s ease-in-out infinite; }
+.ape-lid { animation: ape-blink 4.4s step-end infinite; }
+.is-scanning .ape-lens { animation: ape-show .3s 1.1s both, ape-scan 3.2s 1.4s ease-in-out infinite; }
+.is-scanning .ape-node { animation: ape-ping 3.2s 1.4s ease-in-out infinite; }
+.is-scanning .ape-node:nth-child(2) { animation-delay: 1.8s; }
+.is-scanning .ape-node:nth-child(3) { animation-delay: 2.5s; }
+.is-scanning .ape-node:nth-child(4) { animation-delay: 2.9s; }
+.is-scanning .ape-node:nth-child(5) { animation-delay: 3.3s; }
+/* App 面板裡地圖已經翻開，按下檢查更新要立刻開始掃描，不必等開場 */
+.app-art .is-scanning .ape-lens { animation-delay: 1.1s, 0s; }
+.app-art .is-scanning .ape-node:nth-child(n) { animation-delay: calc(var(--ping, 0) * 1s); }
+.app-art .ape-node:nth-child(2) { --ping: .4; }
+.app-art .ape-node:nth-child(3) { --ping: 1.1; }
+.app-art .ape-node:nth-child(4) { --ping: 1.5; }
+.app-art .ape-node:nth-child(5) { --ping: 1.9; }
+.is-nodding .ape-head { animation: ape-nod 2.4s ease-in-out infinite; }
+@keyframes ape-unfold { 0% { transform: scaleX(-1); animation-timing-function: ease-in; } 50% { transform: scaleX(0); animation-timing-function: ease-out; } 100% { transform: none; } }
+@keyframes ape-cover { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes ape-flap { from { transform: scaleY(0); } }
+@keyframes ape-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ape-show { from { opacity: 0; } }
+@keyframes ape-read { 0%, 100% { transform: none; } 45%, 60% { transform: rotate(-2.5deg) translateY(4px); } }
+@keyframes ape-gaze { 0%, 12%, 100% { transform: translate(2px, 0); } 30% { transform: translate(-6px, 2px); } 55%, 70% { transform: translate(-3px, 5px); } }
+@keyframes ape-blink { 0%, 100% { opacity: 0; } 62% { opacity: 1; } 65.5% { opacity: 0; } 69% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes ape-scan { 0%, 100% { transform: none; } 24% { transform: translate(-96px, 78px); } 50% { transform: translate(14px, 184px); } 76% { transform: translate(62px, 262px); } }
+@keyframes ape-ping { 0%, 28%, 100% { transform: none; } 12% { transform: scale(1.55); } }
+@keyframes ape-nod { 0%, 50%, 100% { transform: none; } 12%, 36% { transform: rotate(-5deg) translateY(6px); } 24% { transform: rotate(1deg); } }
+@media (prefers-reduced-motion: reduce) { .ape * { animation: none !important; } }

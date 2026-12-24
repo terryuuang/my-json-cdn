@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月24日',
+    description: 'v0.9.0：手機版全面改版，加入底部導覽列、可下拉關閉的面板與點位資訊卡；標誌重繪為向量圖並加上翻開地圖的動畫；開站與按鈕反應更快，原有功能不變。'
+  },
+  {
+    date: '2026年12月24日',
     description: 'v0.8.9：國防部通報未載明共機或共艦時仍顯示當日資料，並標示為未提供。'
   },
   {

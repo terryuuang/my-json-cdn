@@ -421,6 +421,49 @@ await property('SEARCH: 索引未建立/非索引陣列時退回逐筆路徑，�
   assert(a.length === b.length && a.every((x, i) => x.feature === b[i].feature && x.matchScore === b[i].matchScore));
 });
 
+await property('SEARCH: 分段建立的索引與一次建立的結果逐字相同', { iterations: 12 }, async (r) => {
+  const make = () => {
+    const ctx = createContext();
+    ctx.sandbox.OpenCC = { Converter: () => text => text.replaceAll('機', '机').replaceAll('軍', '军') };
+    load(ctx, 'search_utils.js');
+    return ctx.window.searchUtils;
+  };
+  const sync = make();
+  const sliced = make();
+  const features = Array.from({ length: r.int(0, 60) }, () => randomFeature(r));
+  sync.prepareSearchIndex(features);
+  await sliced.prepareSearchIndexWhenIdle(features);
+  const opts = { searchFields: ['名稱', 'name', '說明', 'layer'], maxResults: 50 };
+  for (const query of ['機', '机', '军', 'Site', '不存在XYZ']) {
+    const a = sync.searchFeatures(features, query, opts);
+    const b = sliced.searchFeatures(features, query, opts);
+    assert(a.length === b.length && a.every((x, i) => x.feature === b[i].feature &&
+      x.matchScore === b[i].matchScore && x.matchedField === b[i].matchedField), `結果不同（q=${query}）`);
+  }
+});
+
+await property('MARKERS: 視窗尺寸讀取次數與點位數量無關，各 popup 選項互不共用', { iterations: 20 }, (r) => {
+  const ctx = loadApp();
+  let reads = 0;
+  Object.defineProperty(ctx.window, 'innerWidth', { get() { reads++; return 390; } });
+  const bound = [];
+  ctx.sandbox.L.marker = () => ({ bindPopup(_html, options) { bound.push(options); }, once() {} });
+  ctx.sandbox.L.geoJSON = ({ features }, options) => features.forEach(feature => {
+    options.onEachFeature(feature, options.pointToLayer(feature, {}));
+  });
+  Object.assign(ctx.sandbox, {
+    currentMarkers: { addLayer() {}, addTo() {} }, map: null, updateInfoPanel() {},
+    createCustomIcon: () => ({}), getLayerIcon: () => ({ svg: '', color: '#000', colorDark: '#fff' })
+  });
+  const features = Array.from({ length: r.int(2, 50) }, () => ({
+    type: 'Feature', properties: { 名稱: 'A', layer: 'B' }, geometry: { type: 'Point', coordinates: [120, 25] }
+  }));
+  ctx.sandbox.addMarkersForFeatures(features);
+  assert(bound.length === features.length, `只綁定 ${bound.length}/${features.length}`);
+  assert(reads <= 6, `讀取視窗寬度 ${reads} 次`);
+  assert(new Set(bound).size === bound.length, 'popup 選項被共用');
+});
+
 // ----------------------------------------------------------
 // 7) 文字處理（popup 破版/實體跳脫相關修復）
 // ----------------------------------------------------------
@@ -1191,6 +1234,59 @@ await property('圖形: 點擊任一邊線感應層都會開啟所屬圖形的 p
     assert(opened.length === count && opened.every((v, i) => v === i), '邊線點擊未在點擊處開啟所屬 popup');
     assert(stopped === count, '點擊應停止冒泡，避免地圖隨即關閉 popup');
   }
+});
+
+await property('MOBILE: popup 在卡片與一般模式間切換後，選項恆等於原始設定', { iterations: 30 }, (r) => {
+  const between = (min, max) => min + r.next() * (max - min);
+  const ctx = createContext();
+  ctx.sandbox.MutationObserver = class { observe() {} };
+  load(ctx, 'mobile_ui.js');
+  const { resolvePopupOptions, shouldDismiss } = ctx.window.MobileUI;
+  const base = { pane: r.pick(['popupPane', 'tooltipPane']), autoPan: r.bool(), autoClose: r.bool() };
+  const options = { ...base };
+  for (let i = 0; i < 6; i++) {
+    const card = r.bool();
+    Object.assign(options, resolvePopupOptions(base, card));
+    if (card) assert(options.pane === 'cardPane' && options.autoPan === false && options.autoClose === true, '卡片模式選項錯誤');
+    else assert(Object.keys(base).every(key => options[key] === base[key]), '一般模式未還原原始選項');
+  }
+  // 下拉關閉：微小位移永不關閉、拉得夠遠必關閉，且距離愈遠不會反而不關
+  const speed = between(-2, 2);
+  const distance = between(0, 300);
+  assert(!shouldDismiss(between(0, 24), speed), '輕觸標題列不應關閉面板');
+  assert(shouldDismiss(between(91, 800), speed), '拉過門檻應關閉面板');
+  if (shouldDismiss(distance, speed)) assert(shouldDismiss(distance + between(0, 200), speed), '關閉判定不單調');
+});
+
+await property('PANEL: 控制面板的手機模式只由版面寬度決定，與裝置類型無關', { iterations: 1 }, () => {
+  for (const userAgent of ['node', 'Mozilla/5.0 (iPhone) Mobile']) {
+    for (const matches of [true, false]) {
+      const ctx = loadApp({ userAgent });
+      load(ctx, 'panel_ui.js');
+      ctx.window.matchMedia = () => ({ matches });
+      assert(ctx.sandbox.isMobileLayout() === matches, `UA=${userAgent} 寬度判定=${matches} 結果不符`);
+    }
+  }
+});
+
+await property('ASSETS: 載入畫面標誌與原始 SVG 相同，圖示與啟動圖存在且尺寸相符', { iterations: 1 }, () => {
+  const root = new URL('../../', import.meta.url);
+  const read = name => readFileSync(new URL(name, root), 'utf8');
+  const index = read('index.html');
+  // 只比較圖形內容，忽略註解、排版空白與最外層標籤的屬性
+  const shapes = svg => svg.replace(/<!--[\s\S]*?-->/g, '').replace(/^[\s\S]*?<svg\b[^>]*>|<\/svg>[\s\S]*$/g, '').replace(/>\s+</g, '><').trim();
+  const inline = index.match(/<svg\b[^>]*app-loading-mark[\s\S]*?<\/svg>/)?.[0];
+  assert(inline && shapes(inline) === shapes(read('static/assets/atlas-logo.svg')), '內嵌標誌與 atlas-logo.svg 不同步');
+  const size = name => {
+    const png = readFileSync(new URL(name, root));
+    return `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+  };
+  for (const { src, sizes, type } of JSON.parse(read('manifest.json')).icons) {
+    if (type === 'image/png') assert(size(src.replace(/^\//, '')) === sizes, `圖示尺寸不符 ${src}`);
+  }
+  const launch = [...index.matchAll(/static\/assets\/start-(\d+x\d+)\.png/g)];
+  assert(launch.length > 0, '找不到 iOS 啟動圖');
+  for (const [name, expected] of launch) assert(size(name) === expected, `啟動圖尺寸不符 ${name}`);
 });
 
 await property('SW: 頁面所需資產已預載，殼層版本與頁面版本同步', { iterations: 1 }, () => {

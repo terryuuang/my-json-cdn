@@ -8,7 +8,8 @@
 - `static/js/url_params.js`: `window.UrlParams` — merged `?`/`#` parameter reads and side-preserving write-back. Must load before every other app script.
 - `static/js/shape_utils.js`: Shared helpers for shape parsing, geodesic calculations, colour normalisation, and KML building.
 - `static/js/shape_color.js`: Runtime colour customisation for shape overlays (popup picker, URL sync). Depends on `shape_utils.js`.
-- `static/css/main.css`: UI styles for map, popups, controls, and mobile.
+- `static/css/main.css`: UI styles for map, popups, and controls.
+- `static/js/mobile_ui.js` / `static/css/mobile.css`: Mobile shell at 768px and below (bottom tabs, draggable sheets, popup cards, collapsible draw tools). It derives which sheet is open from the DOM; panel content stays in the owning module. `mobile.css` loads last.
 - Data: `joseph_w.geojson` at the repo root (CDN copy); the live app reads `geojson/joseph_w.geojson`, `geojson/PLA_Theater_Commands.geojson`, and `geojson/submarinecablemap.json`.
 - Utilities: `download_googlemap.js` (bookmarklet to export Google Maps data as GeoJSON), `classify_layer.py` (lists GeoJSON layer names).
 - Assets: `static/assets/`, `favicon.ico`, `robots.txt`.
@@ -64,7 +65,8 @@
 - App shells are versioned separately from downloaded local datasets. Do not cache live APIs, analytics or Google map tiles. Dataset cache is bounded to the main GeoJSON plus 24 optional local files.
 - Updates wait for explicit activation or closure of all previous tabs. Only the tab requesting an update reloads. Cache clearing must preserve the shell and IndexedDB notes.
 - `static/js/pwa.js` and `static/css/pwa.css` implement the App dialog, installation guidance, connectivity feedback and update controls. Use text or Bootstrap Icons, not decorative Emoji.
-- `static/assets/atlas-companion.webp` is AI-generated artwork derived from `APP_LOGO_512x512.png` (2026-09-08, approximately 44 KB). `app-maskable.svg` embeds the unchanged logo inside the maskable safe circle; `app-maskable-512.png` is its rendered manifest icon. `launch-*.png` are branded iOS startup screens matched by device-size media queries in `index.html`.
+- `static/assets/atlas-logo.svg` is the master logo (the ape reading a map, redrawn as vector from `APP_LOGO_512x512.png`). The same markup is inlined in `#loading` in `index.html` so it can animate before any request; edit both together (a property test compares them). Its animations live in `pwa.css` and are disabled under reduced motion. `atlas-mark.svg` is the simplified small-size version (favicon, App button).
+- `atlas-icon-*.png` are rendered from the logo. `start-WxH.png` are iOS startup images showing the map still folded, the first frame of the loading animation; iOS only accepts static PNG. Assets are cached at the edge for 30 days, so publish changed artwork under a new filename. `APP_LOGO_*`, `app-maskable*`, `launch-*` and `atlas-companion.webp` are the previous artwork, kept for older installs.
 - Serve over HTTPS (localhost is supported for development). See `PWA.md` for offline limits and manual device QA.
 
 ## OSINT Data Maintenance
