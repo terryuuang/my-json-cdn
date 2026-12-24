@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月24日',
+    description: 'v0.9.1：小標誌與 App 面板標誌改為去背，深色與淺色模式都能融入畫面。'
+  },
+  {
+    date: '2026年12月24日',
     description: 'v0.9.0：手機版全面改版，加入底部導覽列、可下拉關閉的面板與點位資訊卡；標誌重繪為向量圖並加上翻開地圖的動畫；開站與按鈕反應更快，原有功能不變。'
   },
   {

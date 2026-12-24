@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-<clipPath id="tile"><rect width="1024" height="1024" rx="232"/></clipPath>
-<g clip-path="url(#tile)">
-<path fill="#dfe8ea" d="M0 0H1024V1024H0Z"/>
-<g transform="translate(-866 -376) scale(2.12)" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="398 186 530 530">
+<!-- 去背小標誌：淺色描邊在淺底上不可見，在深底上襯出深色輪廓 -->
+<g stroke-linejoin="round">
+<path fill="#e6eef0" stroke="#e6eef0" stroke-width="44" d="M440 516L720 500L640 600ZM708 214C660 198 605 200 568 220C530 242 500 284 494 320C478 327 472 338 472 350C472 364 482 374 494 380C484 400 478 420 476 440C464 460 460 476 462 492C472 520 500 544 535 546L600 536L600 700H880C880 590 850 500 812 452C808 440 802 430 797 418C780 372 765 325 750 285C740 262 720 243 700 233ZM438 526L560 566L712 516V700H438Z"/>
 <path fill="#1d2e42" d="M440 516L720 500L640 600Z"/>
 <path fill="#1d2e42" d="M708 214C660 198 605 200 568 220C530 242 500 284 494 320C478 327 472 338 472 350C472 364 482 374 494 380C484 400 478 420 476 440C464 460 460 476 462 492C472 520 500 544 535 546L600 536L600 700H880C880 590 850 500 812 452C808 440 802 430 797 418C780 372 765 325 750 285C740 262 720 243 700 233Z"/>
 <path fill="#84c165" d="M516 318C532 280 555 252 590 238C620 226 645 225 672 229L664 240C700 250 716 270 726 292L700 400Z"/>
@@ -26,6 +25,6 @@
 <path fill="#c3d2d8" stroke="#1d2e42" stroke-width="22" d="M560 566L712 516V700H560Z"/>
 <path fill="none" stroke="#1d2e42" stroke-width="13" d="M494 586L560 622L640 578"/>
 <circle cx="494" cy="586" r="18" fill="#ee6440"/><circle cx="640" cy="580" r="18" fill="#239a6e"/>
-</g>
+<path fill="none" stroke="#1d2e42" stroke-width="22" stroke-linecap="round" d="M560 700H869"/>
 </g>
 </svg>

@@ -21,7 +21,6 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.app-launcher img { border-radius: 7px; }
 .app-launcher.is-offline::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #be741c; }
 /* 面板與遮罩都不用 backdrop-filter：底下是持續變動的地圖，模糊會讓每次開關都重算整個畫面。 */
 .app-sheet {
@@ -51,7 +50,7 @@
 .app-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 16px 20px; }
 .app-sheet .app-sheet-body > * + * { margin-top: 12px; }
 .app-close { flex: none; align-self: flex-start; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--color-label); }
-.app-art { flex: none; width: 72px; height: 72px; border-radius: 16px; background: #424e56; }
+.app-art { flex: none; width: 72px; height: 72px; }
 .app-art .ape { display: block; width: 100%; height: 100%; }
 .app-sheet h1 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 700; }
 .app-sheet h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; font-weight: 650; }
