@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月24日',
+    description: 'v0.8.8：確保更新後載入最新程式，修正部分裝置仍無法點擊線段開啟資訊視窗的問題。'
+  },
+  {
+    date: '2026年12月24日',
     description: 'v0.8.7：修正點擊線段或圖形邊線時無法開啟資訊視窗的問題。'
   },
   {
