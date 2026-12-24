@@ -159,47 +159,56 @@ function buildShapePopupOptions() {
   };
 }
 
-// 建立單條邊的透明互動線段，hover 時顯示該邊長度
-function makeEdgeLine(latA, lngA, latB, lngB) {
+// 透明互動層疊在圖形上方會攔截點擊，因此把點擊轉交給所屬圖形開啟 popup
+function forwardEdgeClick(edge, ownerLayer) {
+  return edge.on('click', (e) => {
+    L.DomEvent.stop(e);
+    ownerLayer.openPopup(e.latlng);
+  });
+}
+
+// 建立單條邊的透明互動線段，hover 時顯示該邊長度，點擊時開啟所屬圖形的 popup
+function makeEdgeLine(latA, lngA, latB, lngB, ownerLayer) {
   const distKm = calculateDistance(latA, lngA, latB, lngB);
   const ttContent = `<table style="font-size:12px;line-height:1.7;border-collapse:collapse">` +
     `<tr><td style="font-weight:600">邊長</td></tr>` +
     `<tr><td style="white-space:nowrap">${fmtDist(distKm)}</td></tr></table>`;
-  return L.polyline([[latA, lngA], [latB, lngB]], {
+  const edge = L.polyline([[latA, lngA], [latB, lngB]], {
     color: '#ef4444', opacity: 0.001, weight: 14, interactive: true, className: NFZ_SHAPE_PATH_CLASS
   }).bindTooltip(ttContent, { sticky: true, direction: 'top', className: 'shape-hover-tooltip' });
+  return forwardEdgeClick(edge, ownerLayer);
 }
 
 // 為閉合多邊形的每條邊加透明互動層（latlngs: [[lat,lng],...]，自動首尾相連）
-function addPolygonEdgeLines(latlngs, layerGroup) {
+function addPolygonEdgeLines(latlngs, layerGroup, ownerLayer) {
   const n = latlngs.length;
   for (let i = 0; i < n; i++) {
     const a = latlngs[i];
     const b = latlngs[(i + 1) % n];
-    layerGroup.addLayer(makeEdgeLine(a[0], a[1], b[0], b[1]));
+    layerGroup.addLayer(makeEdgeLine(a[0], a[1], b[0], b[1], ownerLayer));
   }
 }
 
 // 為折線的每段加透明互動層（open polyline）
-function addPolylineEdgeLines(latlngs, layerGroup) {
+function addPolylineEdgeLines(latlngs, layerGroup, ownerLayer) {
   for (let i = 0; i < latlngs.length - 1; i++) {
     const a = latlngs[i];
     const b = latlngs[i + 1];
-    layerGroup.addLayer(makeEdgeLine(a[0], a[1], b[0], b[1]));
+    layerGroup.addLayer(makeEdgeLine(a[0], a[1], b[0], b[1], ownerLayer));
   }
 }
 
 // 為扇形加透明互動層：兩條直邊 + 整段弧（hover 弧顯示弧長）
-function addSectorEdgeLines(latlngs, radiusKm, angleDeg, layerGroup) {
+function addSectorEdgeLines(latlngs, radiusKm, angleDeg, layerGroup, ownerLayer) {
   // latlngs[0] = center, latlngs[1..N] = arc points
   const center = latlngs[0];
   const arcPts = latlngs.slice(1);
   if (arcPts.length === 0) return;
 
   // 直邊 1：center → 弧起點
-  layerGroup.addLayer(makeEdgeLine(center[0], center[1], arcPts[0][0], arcPts[0][1]));
+  layerGroup.addLayer(makeEdgeLine(center[0], center[1], arcPts[0][0], arcPts[0][1], ownerLayer));
   // 直邊 2：弧終點 → center
-  layerGroup.addLayer(makeEdgeLine(arcPts[arcPts.length - 1][0], arcPts[arcPts.length - 1][1], center[0], center[1]));
+  layerGroup.addLayer(makeEdgeLine(arcPts[arcPts.length - 1][0], arcPts[arcPts.length - 1][1], center[0], center[1], ownerLayer));
 
   // 弧（整段，顯示弧長）
   const PI = Math.PI;
@@ -207,9 +216,9 @@ function addSectorEdgeLines(latlngs, radiusKm, angleDeg, layerGroup) {
   const arcContent = `<table style="font-size:12px;line-height:1.7;border-collapse:collapse">` +
     `<tr><td style="font-weight:600">弧長</td></tr>` +
     `<tr><td style="white-space:nowrap">${fmtDist(arcLen)}</td></tr></table>`;
-  L.polyline(arcPts, { color: '#ef4444', opacity: 0.001, weight: 14, interactive: true, className: NFZ_SHAPE_PATH_CLASS })
-    .bindTooltip(arcContent, { sticky: true, direction: 'top', className: 'shape-hover-tooltip' })
-    .addTo(layerGroup);
+  const arc = L.polyline(arcPts, { color: '#ef4444', opacity: 0.001, weight: 14, interactive: true, className: NFZ_SHAPE_PATH_CLASS })
+    .bindTooltip(arcContent, { sticky: true, direction: 'top', className: 'shape-hover-tooltip' });
+  layerGroup.addLayer(forwardEdgeClick(arc, ownerLayer));
 }
 
 // 根據 shape 規格渲染禁航區與附近點位
@@ -511,7 +520,7 @@ function renderShapeMode(shapeSpec, selectedLayer = null, options = {}) {
         }, lineGeometry, colorContext);
         pl.bindPopup(linePopup, popupOptions);
         nfzLayerGroup.addLayer(pl);
-        addPolylineEdgeLines(latlngs, nfzLayerGroup);
+        addPolylineEdgeLines(latlngs, nfzLayerGroup, pl);
         extendBounds(latlngs);
         registerShapeColor(s, shapeColor, (color) => pl.setStyle(shapeStrokeStyle(color)));
       } else if (s.type === 'polygon') {
@@ -540,7 +549,7 @@ function renderShapeMode(shapeSpec, selectedLayer = null, options = {}) {
         }, polygonGeometry, colorContext);
         poly.bindPopup(polyPopup, popupOptions);
         nfzLayerGroup.addLayer(poly);
-        addPolygonEdgeLines(latlngs, nfzLayerGroup);
+        addPolygonEdgeLines(latlngs, nfzLayerGroup, poly);
         extendBounds(latlngs);
         const perimeter = ensureClosedPolyline(s.coords.map(p => ({ lat: p.lat, lng: p.lng })));
         s._bufferPolyline = perimeter;
@@ -573,7 +582,7 @@ function renderShapeMode(shapeSpec, selectedLayer = null, options = {}) {
         }, rectGeometry, colorContext);
         rect.bindPopup(rectPopup, popupOptions);
         nfzLayerGroup.addLayer(rect);
-        addPolygonEdgeLines(latlngs, nfzLayerGroup);
+        addPolygonEdgeLines(latlngs, nfzLayerGroup, rect);
         extendBounds(latlngs);
         const perimeter = ensureClosedPolyline(latlngs.map(([lat, lng]) => ({ lat, lng })));
         s._bufferPolyline = perimeter;
@@ -623,7 +632,7 @@ function renderShapeMode(shapeSpec, selectedLayer = null, options = {}) {
         sec.bindPopup(sectorPopup, popupOptions);
         nfzLayerGroup.addLayer(sec);
         const sectorAngleDeg = (((s.endDeg - s.startDeg) + 360) % 360) || 360;
-        addSectorEdgeLines(latlngs, s.radiusKm, sectorAngleDeg, nfzLayerGroup);
+        addSectorEdgeLines(latlngs, s.radiusKm, sectorAngleDeg, nfzLayerGroup, sec);
         extendBounds(latlngs);
         const perimeter = ensureClosedPolyline(latlngs.map(([lat, lng]) => ({ lat, lng })));
         s._bufferPolyline = perimeter;

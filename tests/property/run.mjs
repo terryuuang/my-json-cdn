@@ -1148,6 +1148,35 @@ await property('OSM: 零座標保留於圖層、彈窗連結與筆記，外部�
     popup.includes('maps?q=' + lat + ',' + lon), '地圖連結與筆記應保留有效座標和原始名稱');
 });
 
+await property('圖形: 點擊任一邊線感應層都會開啟所屬圖形的 popup', { iterations: 60 }, (r) => {
+  const ctx = loadApp();
+  const { L, addPolylineEdgeLines, addPolygonEdgeLines, addSectorEdgeLines } = ctx.sandbox;
+  L.polyline = () => ({
+    handlers: {},
+    bindTooltip() { return this; },
+    on(type, fn) { this.handlers[type] = fn; return this; }
+  });
+  let stopped = 0;
+  L.DomEvent.stop = () => { stopped++; };
+  const points = Array.from({ length: r.int(3, 12) }, () => [r.int(-80, 80), r.int(-179, 179)]);
+  const cases = [
+    [points.length - 1, (group, owner) => addPolylineEdgeLines(points, group, owner)],
+    [points.length, (group, owner) => addPolygonEdgeLines(points, group, owner)],
+    [3, (group, owner) => addSectorEdgeLines(points, 50, 90, group, owner)]
+  ];
+  for (const [count, build] of cases) {
+    const opened = [];
+    const group = L.layerGroup();
+    build(group, { openPopup: latlng => opened.push(latlng) });
+    const edges = group.getLayers();
+    assert(edges.length === count, '感應層數量不符 ' + edges.length + ' !== ' + count);
+    stopped = 0;
+    edges.forEach((edge, i) => edge.handlers.click?.({ latlng: i }));
+    assert(opened.length === count && opened.every((v, i) => v === i), '邊線點擊未在點擊處開啟所屬 popup');
+    assert(stopped === count, '點擊應停止冒泡，避免地圖隨即關閉 popup');
+  }
+});
+
 await property('SW: 頁面所需資產已預載，殼層版本與頁面版本同步', { iterations: 1 }, () => {
   const root = new URL('../../', import.meta.url);
   const read = name => readFileSync(new URL(name, root), 'utf8');
