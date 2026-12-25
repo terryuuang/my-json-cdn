@@ -18,7 +18,7 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月24日',
-    description: 'v0.9.1：小標誌與 App 面板標誌改為去背，深色與淺色模式都能融入畫面。'
+    description: 'v0.9.2：修正以空域底圖連結開啟時，底圖按鈕仍標示為海域。'
   },
   {
     date: '2026年12月24日',

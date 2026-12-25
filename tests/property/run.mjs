@@ -1289,6 +1289,31 @@ await property('ASSETS: 載入畫面標誌與原始 SVG 相同，圖示與啟動
   for (const [name, expected] of launch) assert(size(name) === expected, `啟動圖尺寸不符 ${name}`);
 });
 
+await property('MAP: 開站時底圖按鈕與 base 參數一致', { iterations: 1 }, () => {
+  // 任何屬性存取與呼叫都回傳自身，代替與本性質無關的 Leaflet 物件
+  const stub = new Proxy(function () {}, { get: (_, key) => (key === Symbol.toPrimitive ? () => '' : stub), apply: () => stub, construct: () => stub });
+  for (const [search, expected] of [['', 'sea'], ['?base=sea', 'sea'], ['?base=bogus', 'sea'], ['?base=air', 'air'], ['#base=air', 'air']]) {
+    const ctx = createContext(search.startsWith('#') ? { hash: search } : { search });
+    const buttons = ['sea', 'air'].map(layer => {
+      const classes = new Set(layer === 'sea' ? ['active'] : []);   // index.html 的初始標示
+      return { dataset: { layer }, classes, classList: {
+        add: name => classes.add(name), remove: name => classes.delete(name),
+        toggle: (name, on) => (on ? classes.add(name) : classes.delete(name))
+      } };
+    });
+    ctx.document.querySelectorAll = selector => (selector === '.layer-toggle-btn' ? buttons : []);
+    ctx.document.addEventListener = () => {};   // 事件派發中才註冊的同事件監聽器不會被呼叫
+    let shown;
+    ctx.sandbox.L = new Proxy({}, { get: (_, key) => (key === 'tileLayer'
+      ? url => ({ addTo() { shown = url.includes('lyrs=m') ? 'air' : 'sea'; } }) : stub) });
+    for (const file of ['url_params.js', 'shape_utils.js', 'map_state.js', 'map_init.js']) load(ctx, file);
+    ctx.sandbox.isMobileDevice = () => false;
+    ctx.sandbox.initializeMap();
+    const active = buttons.filter(b => b.classes.has('active')).map(b => b.dataset.layer).join();
+    assert(shown === expected && active === expected, `${search || '(無參數)'}：底圖 ${shown}、按鈕 ${active}，應為 ${expected}`);
+  }
+});
+
 await property('SW: 頁面所需資產已預載，殼層版本與頁面版本同步', { iterations: 1 }, () => {
   const root = new URL('../../', import.meta.url);
   const read = name => readFileSync(new URL(name, root), 'utf8');
