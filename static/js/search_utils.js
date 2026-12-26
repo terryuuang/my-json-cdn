@@ -12,6 +12,8 @@
   let t2sConverter = null;
   let s2tConverter = null;
   let openccPromise = null;
+  let openccFailures = 0;
+  const MAX_OPENCC_FAILURES = 2; // 首次＋重試兩次，與 MND 抓取 N3 同一口徑
 
   // 初始化 OpenCC 轉換器
   function initOpenCC() {
@@ -42,7 +44,12 @@
         script.onerror = () => resolve(false);
         document.head.appendChild(script);
       });
-      openccPromise.then(ready => { if (ready) rebuildSearchIndex(); });
+      openccPromise.then(ready => {
+        if (ready) { openccFailures = 0; rebuildSearchIndex(); }
+        // 暫時性 CDN 失敗不得永久化：清掉快取讓下次需要轉換時重試，
+        // 否則一次抖動就讓繁簡搜尋整個工作階段報廢（含分段索引永遠停在未轉換態）。
+        else if (openccFailures++ < MAX_OPENCC_FAILURES) openccPromise = null;
+      });
     }
     return openccPromise;
   }

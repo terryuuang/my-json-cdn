@@ -442,6 +442,47 @@ await property('SEARCH: 分段建立的索引與一次建立的結果逐字相�
   }
 });
 
+await property('SEARCH: OpenCC 暫時載入失敗可重試，成功即恢復繁簡轉換（不把一次抖動永久化）', { iterations: 1 }, async () => {
+  const ctx = createContext();
+  const injected = [];
+  ctx.document.createElement = () => {
+    const el = { style: {}, setAttribute() {}, addEventListener() {} };
+    injected.push(el);
+    return el;
+  };
+  ctx.document.head.appendChild = el => setTimeout(() => el.onerror(new Error('CDN down')), 0);
+  load(ctx, 'search_utils.js');
+  const utils = ctx.window.searchUtils;
+  assert(!await utils.ensureOpenCC(), '首次載入失敗應降級為原文');
+  assert(injected.length === 1, '首次失敗只注入一支腳本');
+  // 下一次需要轉換時應重新注入腳本，而不是帶著 false 快取棄權到重新整理為止
+  const retry = utils.ensureOpenCC();
+  assert(injected.length === 2, '暫時失敗後下次使用必須重試');
+  ctx.sandbox.OpenCC = { Converter: () => text => text };
+  injected[1].onload();
+  assert(await retry, '重試成功應轉為就緒');
+  assert(utils.isOpenCCReady());
+  await utils.ensureOpenCC();
+  assert(injected.length === 2, '就緒後不再注入');
+});
+
+await property('SEARCH: OpenCC 連續失敗達上限後停止重試，不轟炸頻寬（350KB 腳本）', { iterations: 1 }, async () => {
+  const ctx = createContext();
+  const injected = [];
+  ctx.document.createElement = () => {
+    const el = { style: {}, setAttribute() {}, addEventListener() {} };
+    injected.push(el);
+    return el;
+  };
+  ctx.document.head.appendChild = el => setTimeout(() => el.onerror(new Error('CDN down')), 0);
+  load(ctx, 'search_utils.js');
+  const utils = ctx.window.searchUtils;
+  for (let round = 1; round <= 5; round++) {
+    assert(!await utils.ensureOpenCC());
+  }
+  assert(injected.length === 3, '首次＋重試兩次後必須停止（N3 同口徑）');
+});
+
 await property('MARKERS: 視窗尺寸讀取次數與點位數量無關，各 popup 選項互不共用', { iterations: 20 }, (r) => {
   const ctx = loadApp();
   let reads = 0;
