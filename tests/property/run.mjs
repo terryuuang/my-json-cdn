@@ -442,6 +442,76 @@ await property('SEARCH: 分段建立的索引與一次建立的結果逐字相�
   }
 });
 
+// 可控制時鐘與腳本載入成敗的 OpenCC 環境
+function makeOpenCCLoader() {
+  const ctx = createContext();
+  const env = { now: 1e12, scripts: [] };
+  ctx.sandbox.Date = class extends Date { static now() { return env.now; } };
+  ctx.document.createElement = () => ({ style: {}, setAttribute() {}, addEventListener() {} });
+  ctx.document.head.appendChild = el => env.scripts.push(el);
+  env.succeed = el => {
+    ctx.sandbox.OpenCC = { Converter: () => text => text.replaceAll('東', '东') };
+    el.onload();
+  };
+  load(ctx, 'search_utils.js');
+  env.utils = ctx.window.searchUtils;
+  return env;
+}
+const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+const eastFeatures = count => Array.from({ length: count }, (_, i) => ({
+  type: 'Feature', properties: { 名稱: `東部${i}`, 說明: '測'.repeat(200) }, geometry: { type: 'Point', coordinates: [121, 24] }
+}));
+
+await property('SEARCH: OpenCC 載入失敗於冷卻後重試，冷卻期間不重複下載', { iterations: 1 }, async () => {
+  const env = makeOpenCCLoader();
+  const { utils, scripts } = env;
+  for (let failures = 1; failures <= 4; failures++) {
+    const attempt = utils.ensureOpenCC();
+    assert(utils.ensureOpenCC() === attempt, '下載中應共用同一個 promise');
+    assert(scripts.length === failures, '冷卻結束後應重試一次');
+    scripts.at(-1).onerror();
+    assert(!await attempt);
+    // 建索引會密集觸發轉換，不得消耗重試機會
+    await utils.prepareSearchIndexWhenIdle(eastFeatures(50));
+    env.now += 29999;
+    assert(!await utils.ensureOpenCC() && scripts.length === failures, '冷卻期間不得重新下載');
+    env.now += 1;
+  }
+  const retry = utils.ensureOpenCC();
+  env.succeed(scripts.at(-1));
+  assert(await retry && utils.isOpenCCReady(), '重試成功後應就緒');
+  env.now += 60000;
+  await utils.ensureOpenCC();
+  assert(scripts.length === 5, '就緒後不再下載');
+});
+
+await property('SEARCH: 字典在建索引途中或完成後才就緒，繁簡查詢皆不漏結果', { iterations: 1 }, async () => {
+  for (const midway of [true, false]) {
+    const env = makeOpenCCLoader();
+    const { utils, scripts } = env;
+    const features = eastFeatures(midway ? 20000 : 300);
+    const building = utils.prepareSearchIndexWhenIdle(features);
+    scripts[0].onerror();
+    if (midway) await new Promise(resolve => setTimeout(resolve, 40)); // 已完成部分分段
+    else await building;
+    env.now += 30000;
+    const retry = utils.ensureOpenCC();
+    env.succeed(scripts[1]);
+    await retry;
+    const check = stage => {
+      for (const query of ['東部', '东部']) {
+        const hits = utils.searchFeatures(features, query, { maxResults: Infinity }).length;
+        assert(hits === features.length, `${midway ? '途中' : '完成後'}就緒、${stage}：${query} 只找到 ${hits}/${features.length}`);
+      }
+    };
+    check('重建期間');
+    await building;
+    for (let i = 0; i < 20; i++) await tick();
+    await new Promise(resolve => setTimeout(resolve, 100));
+    check('重建後');
+  }
+});
+
 await property('MARKERS: 視窗尺寸讀取次數與點位數量無關，各 popup 選項互不共用', { iterations: 20 }, (r) => {
   const ctx = loadApp();
   let reads = 0;
