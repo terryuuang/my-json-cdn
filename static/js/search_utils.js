@@ -12,8 +12,9 @@
   let t2sConverter = null;
   let s2tConverter = null;
   let openccPromise = null;
-  let openccFailures = 0;
-  const MAX_OPENCC_FAILURES = 2; // 首次＋重試兩次，與 MND 抓取 N3 同一口徑
+  let openccRetryAt = Infinity;
+  // 失敗後的冷卻時間。建索引會連續觸發上千次轉換，只限次數會在數十毫秒內把機會用完
+  const OPENCC_RETRY_MS = 30000;
 
   // 初始化 OpenCC 轉換器
   function initOpenCC() {
@@ -36,7 +37,8 @@
   // 第一次需要繁簡轉換時才下載 OpenCC；載入完成後重建尚未轉換過的搜尋索引
   function ensureOpenCC() {
     if (t2sConverter) return Promise.resolve(true);
-    if (!openccPromise) {
+    if (!openccPromise || Date.now() >= openccRetryAt) {
+      openccRetryAt = Infinity;
       openccPromise = new Promise(resolve => {
         const script = document.createElement('script');
         script.src = OPENCC_CDN;
@@ -45,10 +47,8 @@
         document.head.appendChild(script);
       });
       openccPromise.then(ready => {
-        if (ready) { openccFailures = 0; rebuildSearchIndex(); }
-        // 暫時性 CDN 失敗不得永久化：清掉快取讓下次需要轉換時重試，
-        // 否則一次抖動就讓繁簡搜尋整個工作階段報廢（含分段索引永遠停在未轉換態）。
-        else if (openccFailures++ < MAX_OPENCC_FAILURES) openccPromise = null;
+        if (ready) rebuildSearchIndex();
+        else openccRetryAt = Date.now() + OPENCC_RETRY_MS;
       });
     }
     return openccPromise;
@@ -234,7 +234,7 @@
   //   1. 地圖就緒後建立一次索引——每個欄位只做一次「小寫＋繁轉簡」正規化
   //      （由 prepareSearchIndexWhenIdle 切成小段，不佔住主執行緒）；
   //   2. 每次按鍵只正規化「查詢字串」一次，之後是純 includes() 掃描；
-  //   3. OpenCC 延後載入完成時自動重建索引，語意（繁簡通配）完全不變。
+  //   3. OpenCC 延後載入完成時自動分段重建索引，語意（繁簡通配）完全不變。
   // ==========================================================
 
   const SEARCH_INDEX_FIELDS = ['名稱', 'name', '說明', 'layer'];
@@ -280,14 +280,19 @@
   async function prepareSearchIndexWhenIdle(features) {
     indexWanted = features;
     await ensureOpenCC();
-    const converted = t2sConverter !== null;
-    const entries = [];
+    let converted = t2sConverter !== null;
+    let entries = [];
     for (let i = 0; i < features.length;) {
       await new Promise(resolve => {
         if (window.requestIdleCallback) window.requestIdleCallback(resolve, { timeout: 500 });
         else setTimeout(resolve, 16);
       });
       if (indexWanted !== features) return; // 已換成另一份資料
+      if (!converted && t2sConverter) { // 字典在建立途中才就緒：從頭來過，避免混入未轉換的項目
+        converted = true;
+        entries = [];
+        i = 0;
+      }
       const until = performance.now() + 8;
       do {
         const entry = buildSearchEntry(features[i++]);
@@ -306,7 +311,8 @@
 
   function rebuildSearchIndex() {
     if (indexWanted && searchIndex && !searchIndex.converted) {
-      searchIndex = buildSearchIndex(indexWanted);
+      searchIndex = null; // 重建期間走逐筆路徑，不拿轉換後的查詢比對原文索引
+      prepareSearchIndexWhenIdle(indexWanted);
     }
   }
 

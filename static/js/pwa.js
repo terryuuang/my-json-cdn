@@ -5,7 +5,7 @@
   let updateRequested = false;
   let dataOffline = false;
   let installedThisSession = false;
-  let version = '0.9.2';
+  let version = '0.9.3';
   let checking = false;
   let updateReady = false;
   let lastFocus;

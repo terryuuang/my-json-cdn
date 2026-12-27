@@ -18,6 +18,10 @@ const GEOJSON_FILENAME = 'joseph_w.geojson';
 const CHANGELOG = [
   {
     date: '2026年12月28日',
+    description: 'v0.9.3：繁簡字典因網路不穩載入失敗時會自動重試，不必重新整理即可恢復繁簡互通搜尋。'
+  },
+  {
+    date: '2026年12月28日',
     description: 'v0.9.2：修正以空域底圖連結開啟時，底圖按鈕仍標示為海域。'
   },
   {
