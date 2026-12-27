@@ -86,10 +86,9 @@ window.switchBaseLayer = function(layerName) {
 // 若初始化時就是空域（來自分享連結），確保按鈕狀態與控制項色調一致
 if (currentBaseLayer === 'air') {
   map.getContainer().classList.add('map-light-controls');
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.layer-toggle-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.layer === 'air');
-    });
+  // 本函式由 DOMContentLoaded 的處理函式呼叫，此時再註冊同一事件不會被觸發，須直接更新
+  document.querySelectorAll('.layer-toggle-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.layer === 'air');
   });
 }
 
